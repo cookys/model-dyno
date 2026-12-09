@@ -1,0 +1,1 @@
+[{"backend":"local","display_slug":"results-cuda-qwen38-27b-dflash2-local-Qwen3.8-27B-NVFP4-57088d077d50","evaluation_mode":"capability","harness":"scripts/run-swe-personal.py@11","model":"qwen3.8-27b","policy":"dashboard-public-feed","subject_digest":"b369f2d1ea5430df0904aee89959718bcabbde643b0df90fb9b018ff2f95728f"}]

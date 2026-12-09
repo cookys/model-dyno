@@ -8791,10 +8791,234 @@
         "thinking": "on",
         "tool_channel": "text"
       }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-_data_models_Inkling-2-Mini-0a25f4e30d9b/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "cuda-inkling2-mini-nospec",
+      "machine": "cookys-cuda",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "vllm",
+        "lineage": "official",
+        "placement": "local",
+        "quant": "NVFP4-MXFP8"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-qwen38-27b-dflash2-local-Qwen3.8-27B-NVFP4-57088d077d50/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "Qwen3.8-27B",
+      "machine": "cookys-cuda",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "dflash2-k8",
+        "engine": "sglang",
+        "lineage": "abliterated",
+        "placement": "local",
+        "quant": "NVFP4"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-_data_models_Inkling-2-Mini-5c140af18cc3/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "cuda-inkling2-mini-dspark",
+      "machine": "cookys-cuda",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "dspark-k8",
+        "engine": "sglang",
+        "lineage": "official",
+        "placement": "local",
+        "quant": "NVFP4-MXFP8"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-hwlab-local-Qwen3.8-27B-Q4_K_M-cb028a109085/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        1.0,
+        1.0
+      ],
+      "id": "34t-199acc57",
+      "label": "Qwen3.8-27B",
+      "machine": "cachyos-max395",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp-cuda-b12986",
+        "kv": "q8_0",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "Q4_K_M",
+        "role": "vendor-settings",
+        "thinking": "on-low"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-ud-iq3xxs-hwlab-local-qwen4-35b-a3b-ud-iq3xxs-f722d9d1bb6d/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        1.0,
+        1.0
+      ],
+      "id": "34t-199acc57",
+      "label": "qwen4-35b-a3b-ud-iq3xxs-hwlab",
+      "machine": "cachyos-max395",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp-cuda-b12986",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-IQ3_XXS",
+        "role": "candidate",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-ud-iq4xs-hwlab-local-qwen4-35b-a3b-ud-iq4xs-79f412d4d611/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 3.0,
+        "trunc_pct": 3.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.9411764705882353,
+        0.9705882352941176
+      ],
+      "id": "34t-199acc57",
+      "label": "qwen4-35b-a3b-ud-iq4xs-hwlab",
+      "machine": "cachyos-max395",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp-cuda-b12986",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-IQ4_XS",
+        "role": "candidate",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-inkling2-mini-q4kxl-hwlab-local-Inkling-2-Mini-UD-Q4_K_XL-c313309e838b/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 2.9,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 3.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "inkling2-mini-q4kxl-hwlab",
+      "machine": "cachyos-max395",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp-cuda-b12986",
+        "lineage": "unsloth-gguf",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL"
+      }
     }
   ],
   "comparable_min": 31,
-  "content_digest": "eb270b8298bc0c1b6249db203eb303c303c63cf5b4c8722254dadb7ff396774c",
+  "content_digest": "6810476843dc7032d619e30119fc96e1e4d17154cacc4aa643fa1c86a23eea9e",
   "current_exam": "34t-5da1edf9",
   "current_exam_label": "cookys-frontier v1.1.2",
   "current_exam_n_tasks": 34,
@@ -8829,16 +9053,34 @@
       "version": "34t-559c010f"
     },
     {
-      "version": "34t-5da1edf9",
-      "label": "cookys-frontier v1.1.2",
-      "name": "cookys-frontier",
+      "current": true,
       "date": "2026-11-19",
-      "note": "題庫在 2026-11-19 換版(移除 15 題私有題)，新舊 exam id 的分數不可直接比較",
+      "label": "cookys-frontier v1.1.2",
       "n_tasks": 34,
-      "current": true
+      "name": "cookys-frontier",
+      "note": "題庫在 2026-11-19 換版(移除 15 題私有題)，新舊 exam id 的分數不可直接比較",
+      "version": "34t-5da1edf9"
+    },
+    {
+      "current": false,
+      "date": "2026-11-22",
+      "label": "cookys-frontier v1.2",
+      "n_tasks": 34,
+      "name": "cookys-frontier",
+      "note": "MINOR of v1.1.2 (membership change, exam size stays 34). The 8 tasks whose verification specs had been redacted (refused before any clone, so only 26 of 34 were gradable) are replaced by 8 newly authored, de-identified seeded tasks (5 python, 3 shell; flip-validated: broken tree FAIL, fixed tree PASS). The other 26 tasks are unchanged and remain comparable across v1.1.2 to v1.2; the 8 new tasks have no history under any earlier version.",
+      "version": "34t-34f2284b"
+    },
+    {
+      "current": false,
+      "date": "2026-11-24",
+      "label": "cookys-frontier v1.3",
+      "n_tasks": 34,
+      "name": "cookys-frontier",
+      "note": "MINOR of v1.2 (membership change, exam size stays 34). The 26 remaining non-seeded tasks are replaced by 26 newly authored, de-identified seeded tasks (14 rust, 3 go, 3 markdown, 2 js, 2 shell, 1 bash, 1 vue; written by non-Anthropic engines; flip-validated: broken tree FAIL, fixed tree PASS, wrong fixes FAIL; test files checksum-pinned). The 8 seeded tasks of v1.2 are unchanged. Scores under v1.2 and earlier are NOT comparable for the 26 replaced tasks; only the 8 unchanged tasks carry across.",
+      "version": "34t-199acc57"
     }
   ],
-  "generated_at": "2026-11-20T00:25:06Z",
+  "generated_at": "2026-12-09T22:43:49Z",
   "n_canon": 34,
   "n_exam": 34,
   "schema_version": "dashboard_public_bundle_feed.v1",

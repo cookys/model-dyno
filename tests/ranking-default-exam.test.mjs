@@ -1,6 +1,6 @@
 /**
  * Regression: when feed current_exam is a subset-only exam (34t-5da1edf9),
- * Ranking / Pick-for-me must still default to the prior full exam (34t-559c010f).
+ * Ranking / Pick-for-me must still default to the prior full exam (34t-199acc57).
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -9,7 +9,7 @@ import test from 'node:test'
 import ts from 'typescript'
 
 const root = new URL('..', import.meta.url).pathname
-const FULL_EXAM = '34t-559c010f'
+const FULL_EXAM = '34t-199acc57'
 const SUBSET_EXAM = '34t-5da1edf9'
 const MIN_GRADED = 8
 
@@ -85,7 +85,7 @@ test('pickSelectedExam defaults to the full-exam version when current_exam is su
   assert.equal(pickSelectedExam(null, versions, SUBSET_EXAM, null), SUBSET_EXAM)
 })
 
-test('default Ranking scope matches full-exam 34t-559c010f row count (data-derived)', async () => {
+test('default Ranking scope matches full-exam 34t-199acc57 row count (data-derived)', async () => {
   const { projection } = await loadCommittedSnapshot()
   const { pickSelectedExam } = await importTsModule('src/lib/examSelect.ts')
   const folding = await importTsModule('src/lib/modelFolding.ts')

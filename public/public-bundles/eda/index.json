@@ -1,0 +1,87 @@
+{
+  "bundles": [
+    {
+      "base_url": "./qwen3.8-27b-q4km-128k-def9bbc89bbc/",
+      "model": "qwen3.8-27b-q4km-128k",
+      "n_error": 0,
+      "n_fail": 1,
+      "n_pass": 3,
+      "n_tasks": 4,
+      "partial": false,
+      "pass_rate": 0.75,
+      "run_time": "2026-12-06T18:18:16Z",
+      "slug": "qwen3.8-27b-q4km-128k-def9bbc89bbc",
+      "status": "COMPLETE"
+    },
+    {
+      "base_url": "./qwen3.8-flash-next-iq3s-strata-15924c15373e/",
+      "model": "qwen3.8-flash-next-iq3s-strata",
+      "n_error": 0,
+      "n_fail": 2,
+      "n_pass": 2,
+      "n_tasks": 4,
+      "partial": false,
+      "pass_rate": 0.5,
+      "run_time": "2026-12-05T02:43:56Z",
+      "slug": "qwen3.8-flash-next-iq3s-strata-15924c15373e",
+      "status": "COMPLETE"
+    },
+    {
+      "base_url": "./qwen4-35b-a3b-ud-iq3xxs-mtp-128k-acd8d843d1d2/",
+      "model": "qwen4-35b-a3b-ud-iq3xxs-mtp-128k",
+      "n_error": 0,
+      "n_fail": 1,
+      "n_pass": 3,
+      "n_tasks": 4,
+      "partial": false,
+      "pass_rate": 0.75,
+      "run_time": "2026-12-06T13:53:24Z",
+      "slug": "qwen4-35b-a3b-ud-iq3xxs-mtp-128k-acd8d843d1d2",
+      "status": "COMPLETE"
+    },
+    {
+      "base_url": "./qwen4-35b-a3b-ud-iq4xs-mtp-128k-fe864572b768/",
+      "model": "qwen4-35b-a3b-ud-iq4xs-mtp-128k",
+      "n_error": 0,
+      "n_fail": 1,
+      "n_pass": 3,
+      "n_tasks": 4,
+      "partial": false,
+      "pass_rate": 0.75,
+      "run_time": "2026-12-06T11:43:02Z",
+      "slug": "qwen4-35b-a3b-ud-iq4xs-mtp-128k-fe864572b768",
+      "status": "COMPLETE"
+    },
+    {
+      "base_url": "./qwen4-35b-a3b-ud-iq4xs-nothink-128k-2d61f1c3689a/",
+      "model": "qwen4-35b-a3b-ud-iq4xs-nothink-128k",
+      "n_error": 0,
+      "n_fail": 4,
+      "n_pass": 0,
+      "n_tasks": 4,
+      "partial": false,
+      "pass_rate": 0.0,
+      "run_time": "2026-12-06T14:37:17Z",
+      "slug": "qwen4-35b-a3b-ud-iq4xs-nothink-128k-2d61f1c3689a",
+      "status": "COMPLETE"
+    },
+    {
+      "base_url": "./qwen4-35b-a3b-ud-q4kxl-4807286c4a82/",
+      "model": "qwen4-35b-a3b-ud-q4kxl",
+      "n_error": 0,
+      "n_fail": 1,
+      "n_pass": 3,
+      "n_tasks": 4,
+      "partial": false,
+      "pass_rate": 0.75,
+      "run_time": "2026-12-05T05:42:23Z",
+      "slug": "qwen4-35b-a3b-ud-q4kxl-4807286c4a82",
+      "status": "COMPLETE"
+    }
+  ],
+  "exam_id": "8t-523c89b0",
+  "exam_label": "eda-exam v0.2",
+  "exam_name": "eda-exam",
+  "schema_version": "eda_exam_public_feed.v1",
+  "task_count": 4
+}

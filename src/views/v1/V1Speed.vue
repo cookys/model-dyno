@@ -18,7 +18,18 @@ import {
   concurrencyRecords,
   scorecardSweMeta,
 } from '@/lib/store'
-import { machineExplorerBoards, benchBoards, codingHarnessRows, benchVsRealRows, benchVsRealSummary, sortHarnessRows, type HarnessSortKey } from '@/lib/speedFrontier'
+import {
+  machineExplorerBoards,
+  benchBoards,
+  benchBoardForMachine,
+  benchOnlyBoardsFor,
+  codingHarnessRows,
+  benchVsRealRows,
+  benchVsRealSummary,
+  sortHarnessRows,
+  type HarnessSortKey,
+} from '@/lib/speedFrontier'
+import { machineTokens, sameMachine } from '@/lib/machineMatch'
 import ScorePill from '@/components/v1/ScorePill.vue'
 import ExamBadge from '@/components/v1/ExamBadge.vue'
 import ExamCoverageChip from '@/components/v1/ExamCoverageChip.vue'
@@ -33,7 +44,6 @@ import {
 } from 'lucide-vue-next'
 
 const MACHINE_TAB_MAX = 5
-const GENERIC_MACHINE_TOKENS = new Set(['cookys', 'linux', 'windows', 'macos', 'mac'])
 
 const { locale } = useI18n()
 const router = useRouter()
@@ -85,19 +95,13 @@ const activeLocalBoard = computed(
 )
 
 const machineShortLabel = (profile: string): string => {
-  const tokens = profile
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((t) => t && !GENERIC_MACHINE_TOKENS.has(t))
+  const tokens = machineTokens(profile)
   return tokens.join('-') || profile
 }
 
 const machineInfo = (profile: string): string | null => {
-  const tokens = new Set(profile.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean))
   const m = fleetMachines.value.find((fm) =>
-    [fm.profile, ...fm.aliases].some((a) =>
-      (a ?? '').toLowerCase().split(/[^a-z0-9]+/).some((t) => t && tokens.has(t) && !['cookys', 'linux', 'windows'].includes(t)),
-    ),
+    [fm.profile, ...fm.aliases].some((a) => sameMachine(a, profile)),
   )
   if (!m) return null
   const vram = m.vram_pool_gb ?? m.vram_total_gb ?? m.vram_per_gpu_gb
@@ -110,19 +114,12 @@ const bench = computed(() => benchBoards(dashboardRecords.value))
 
 // Machines that only have raw bench rows (no SWE exam cells) — their board is
 // not reachable through the machine explorer, so list them explicitly.
-const benchOnlyBoards = computed(() => {
-  const coveredMachines = localBoards.value.map((b) => b.machine)
-  return bench.value.filter((board) => {
-    if (board.profile === '—') return false
-    const bt = machineTokens(board.profile)
-    return !coveredMachines.some((m) => {
-      if (board.profile === m) return true
-      const mt = machineTokens(m)
-      for (const t of bt) if (mt.has(t)) return true
-      return false
-    })
-  })
-})
+const benchOnlyBoards = computed(() =>
+  benchOnlyBoardsFor(
+    bench.value,
+    localBoards.value.map((b) => b.machine),
+  ),
+)
 
 // Concurrent-serving receipts grouped by machine (newest first per group).
 const concurrencyGroups = computed(() => {
@@ -144,22 +141,9 @@ const concurrencyGroups = computed(() => {
     .sort((a, b) => b.rows.length - a.rows.length)
 })
 
-const activeBenchBoard = computed(() => {
-  if (!activeLocalBoard.value) return null
-  const m = activeLocalBoard.value.machine
-  return bench.value.find((b) => {
-    const tokens = machineTokens(b.profile)
-    const mt = machineTokens(m)
-    for (const t of tokens) if (mt.has(t)) return true
-    return b.profile === m
-  }) ?? null
-})
-
-function machineTokens(s: string): Set<string> {
-  return new Set(
-    s.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t && !GENERIC_MACHINE_TOKENS.has(t)),
-  )
-}
+const activeBenchBoard = computed(() =>
+  benchBoardForMachine(bench.value, activeLocalBoard.value?.machine),
+)
 
 const ttftGroups = computed(() => {
   const groups = new Map<string, { machine: string; config: string; cold: number | null; hot: number | null; note: string | null }>()

@@ -20,6 +20,12 @@ import {
 import { classifyCell } from '@/lib/runClass'
 import { resolveExamMeta } from '@/lib/examMeta'
 import { subsetCoverageLabel, subsetDenomForExam } from '@/lib/examDisplay'
+import {
+  nextRankSort,
+  sortRankRows,
+  type RankSortKey,
+  type SortDir,
+} from '@/lib/rankSort'
 import { sweRate, sweCI, num } from '@/components/CellHelpers'
 import ScorePill from '@/components/v1/ScorePill.vue'
 import ExamBadge from '@/components/v1/ExamBadge.vue'
@@ -38,6 +44,19 @@ const { locale } = useI18n()
 const router = useRouter()
 
 const scope = ref<'all' | 'local' | 'cloud'>('all')
+const sortKey = ref<RankSortKey>('score')
+const sortDir = ref<SortDir>('desc')
+
+function toggleSort(col: RankSortKey) {
+  const next = nextRankSort(sortKey.value, sortDir.value, col)
+  sortKey.value = next.key
+  sortDir.value = next.dir
+}
+
+function ariaSort(col: RankSortKey): 'ascending' | 'descending' | 'none' {
+  if (sortKey.value !== col) return 'none'
+  return sortDir.value === 'asc' ? 'ascending' : 'descending'
+}
 
 const MIN_GRADED = 8
 const examMeta = computed(() => resolveExamMeta(scorecardSweMeta.value))
@@ -61,6 +80,7 @@ interface RankRow {
   priceKnown: boolean
   billing: string | null
   scoredAt: string | null
+  isScoreLeader: boolean
   tie: boolean
   examVersion: string | null
   nRuns: number | null
@@ -111,6 +131,7 @@ function toRankRow(c: any, key: string, variants: number): RankRow {
     priceKnown: c.price_known === true,
     billing: c.billing ?? null,
     scoredAt: c.scored_at ? c.scored_at.slice(0, 10) : null,
+    isScoreLeader: false,
     tie: false,
     examVersion: c.canonical_version ?? null,
     nRuns: c.n_runs ?? null,
@@ -137,17 +158,26 @@ const scoped = computed(() =>
   }),
 )
 
-const rankedRows = computed(() => {
-  const rows = scoped.value.filter((r) => r.rankable).sort((a, b) => b.rankScore - a.rankScore)
+const scoreRankedRows = computed(() => {
+  const rows = sortRankRows(
+    scoped.value.filter((r) => r.rankable),
+    'score',
+    'desc',
+  )
   const top = rows[0]
-  if (top?.ci) {
-    for (const r of rows) {
-      if (r === top || !r.ci) continue
-      r.tie = Math.max(r.ci[0], top.ci[0]) <= Math.min(r.ci[1], top.ci[1])
-    }
-  }
-  return rows
+  return rows.map((r, idx) => {
+    const isScoreLeader = idx === 0
+    const tie = !isScoreLeader
+      && !!top?.ci
+      && !!r.ci
+      && Math.max(r.ci[0], top.ci[0]) <= Math.min(r.ci[1], top.ci[1])
+    return { ...r, isScoreLeader, tie }
+  })
 })
+
+const rankedRows = computed(() =>
+  sortRankRows(scoreRankedRows.value, sortKey.value, sortDir.value),
+)
 
 /** Subset-only exam: no comparable full-exam cell in scope — list every cell (no fold). */
 const subsetOnlyExam = computed(() => {
@@ -254,37 +284,110 @@ const pct = (v: number) => `${Math.round(v * 100)}%`
           <thead class="border-b border-border bg-muted/40 text-xs text-muted-foreground">
             <tr>
               <th class="px-3 py-2.5 text-left w-10">#</th>
-              <th class="px-3 py-2.5 text-left">{{ locale === 'zh' ? '模型' : 'Model' }}</th>
-              <th class="px-3 py-2.5 text-right">
-                {{ locale === 'zh' ? '解題成績' : 'Score' }}
+              <th class="p-0 text-left cursor-pointer" :aria-sort="ariaSort('model')">
+                <button
+                  type="button"
+                  class="flex items-center justify-start gap-1 w-full px-3 py-2.5 cursor-pointer select-none font-semibold hover:text-foreground transition-colors"
+                  :class="sortKey === 'model' ? 'text-foreground' : ''"
+                  @click="toggleSort('model')"
+                >
+                  <span>{{ locale === 'zh' ? '模型' : 'Model' }}</span>
+                  <span v-if="sortKey === 'model'" aria-hidden="true" class="shrink-0 text-brand font-bold text-[10px]">{{ sortDir === 'asc' ? '▲' : '▼' }}</span>
+                  <span v-else aria-hidden="true" class="shrink-0 text-muted-foreground/40 text-[10px] font-normal">⇅</span>
+                </button>
               </th>
-              <th class="px-3 py-2.5 text-right hidden md:table-cell">
-                {{ locale === 'zh' ? '每題耗時（中位）' : 'Time per task (median)' }}
+              <th class="p-0 text-right cursor-pointer" :aria-sort="ariaSort('score')">
+                <button
+                  type="button"
+                  class="flex items-center justify-end gap-1 w-full px-3 py-2.5 cursor-pointer select-none font-semibold hover:text-foreground transition-colors"
+                  :class="sortKey === 'score' ? 'text-foreground' : ''"
+                  @click="toggleSort('score')"
+                >
+                  <span>{{ locale === 'zh' ? '解題成績' : 'Score' }}</span>
+                  <span v-if="sortKey === 'score'" aria-hidden="true" class="shrink-0 text-brand font-bold text-[10px]">{{ sortDir === 'asc' ? '▲' : '▼' }}</span>
+                  <span v-else aria-hidden="true" class="shrink-0 text-muted-foreground/40 text-[10px] font-normal">⇅</span>
+                </button>
               </th>
-              <th class="px-3 py-2.5 text-right hidden lg:table-cell" :title="locale === 'zh' ? '每小時解掉幾題（含失敗題耗時）— 能力×速度的實用指標' : 'Tasks solved per wall-clock hour (fail time included) — capability × speed'">
-                {{ locale === 'zh' ? '解題/小時' : 'Solved/hr' }}
+              <th class="p-0 text-right hidden md:table-cell cursor-pointer" :aria-sort="ariaSort('time')">
+                <button
+                  type="button"
+                  class="flex items-center justify-end gap-1 w-full px-3 py-2.5 cursor-pointer select-none font-semibold hover:text-foreground transition-colors"
+                  :class="sortKey === 'time' ? 'text-foreground' : ''"
+                  @click="toggleSort('time')"
+                >
+                  <span>{{ locale === 'zh' ? '每題耗時（中位）' : 'Time per task (median)' }}</span>
+                  <span v-if="sortKey === 'time'" aria-hidden="true" class="shrink-0 text-brand font-bold text-[10px]">{{ sortDir === 'asc' ? '▲' : '▼' }}</span>
+                  <span v-else aria-hidden="true" class="shrink-0 text-muted-foreground/40 text-[10px] font-normal">⇅</span>
+                </button>
               </th>
               <th
-                class="px-3 py-2.5 text-right hidden xl:table-cell"
+                class="p-0 text-right hidden lg:table-cell cursor-pointer"
+                :aria-sort="ariaSort('solvedPerHour')"
+                :title="locale === 'zh' ? '每小時解掉幾題（含失敗題耗時）— 能力×速度的實用指標' : 'Tasks solved per wall-clock hour (fail time included) — capability × speed'"
+              >
+                <button
+                  type="button"
+                  class="flex items-center justify-end gap-1 w-full px-3 py-2.5 cursor-pointer select-none font-semibold hover:text-foreground transition-colors"
+                  :class="sortKey === 'solvedPerHour' ? 'text-foreground' : ''"
+                  @click="toggleSort('solvedPerHour')"
+                >
+                  <span>{{ locale === 'zh' ? '解題/小時' : 'Solved/hr' }}</span>
+                  <span v-if="sortKey === 'solvedPerHour'" aria-hidden="true" class="shrink-0 text-brand font-bold text-[10px]">{{ sortDir === 'asc' ? '▲' : '▼' }}</span>
+                  <span v-else aria-hidden="true" class="shrink-0 text-muted-foreground/40 text-[10px] font-normal">⇅</span>
+                </button>
+              </th>
+              <th
+                class="p-0 text-right hidden xl:table-cell cursor-pointer"
+                :aria-sort="ariaSort('tokPerSolved')"
                 :title="locale === 'zh'
                   ? '每解一題花的輸出 token（中位以外的完整加總 ÷ 解出題數）。用輸出而非輸入：沒有 cache 折抵的路線輸入會膨脹，拿來比會冤枉本地模型。'
                   : 'Output tokens burned per solved task. Output, not input: input is inflated on routes without a cache discount, which would penalise local cells for a billing reason rather than a model one.'"
               >
-                {{ locale === 'zh' ? 'token/題' : 'tok/solved' }}
+                <button
+                  type="button"
+                  class="flex items-center justify-end gap-1 w-full px-3 py-2.5 cursor-pointer select-none font-semibold hover:text-foreground transition-colors"
+                  :class="sortKey === 'tokPerSolved' ? 'text-foreground' : ''"
+                  @click="toggleSort('tokPerSolved')"
+                >
+                  <span>{{ locale === 'zh' ? 'token/題' : 'tok/solved' }}</span>
+                  <span v-if="sortKey === 'tokPerSolved'" aria-hidden="true" class="shrink-0 text-brand font-bold text-[10px]">{{ sortDir === 'asc' ? '▲' : '▼' }}</span>
+                  <span v-else aria-hidden="true" class="shrink-0 text-muted-foreground/40 text-[10px] font-normal">⇅</span>
+                </button>
               </th>
               <th
-                class="px-3 py-2.5 text-right hidden xl:table-cell"
+                class="p-0 text-right hidden xl:table-cell cursor-pointer"
+                :aria-sort="ariaSort('usdPerSolved')"
                 :title="locale === 'zh'
                   ? '每解一題的現金成本(list price × 實測用量)。訂閱制標 ~ 表示名目值,真實限制是額度;沒有牌價的格顯示 — ,那是資料缺口而非免費。'
                   : 'Cash per solved task (list price × measured usage). ~ marks a subscription cell, where the figure is notional and the real constraint is quota. — means no published rate: a data gap, never free.'"
               >
-                {{ locale === 'zh' ? '$/題' : '$/solved' }}
+                <button
+                  type="button"
+                  class="flex items-center justify-end gap-1 w-full px-3 py-2.5 cursor-pointer select-none font-semibold hover:text-foreground transition-colors"
+                  :class="sortKey === 'usdPerSolved' ? 'text-foreground' : ''"
+                  @click="toggleSort('usdPerSolved')"
+                >
+                  <span>{{ locale === 'zh' ? '$/題' : '$/solved' }}</span>
+                  <span v-if="sortKey === 'usdPerSolved'" aria-hidden="true" class="shrink-0 text-brand font-bold text-[10px]">{{ sortDir === 'asc' ? '▲' : '▼' }}</span>
+                  <span v-else aria-hidden="true" class="shrink-0 text-muted-foreground/40 text-[10px] font-normal">⇅</span>
+                </button>
               </th>
               <th class="px-3 py-2.5 text-left hidden lg:table-cell">{{ locale === 'zh' ? '考卷' : 'Exam' }}</th>
               <th class="px-3 py-2.5 text-center hidden md:table-cell">
                 <Term k="gates" :label="locale === 'zh' ? '可信度' : 'Credibility'" />
               </th>
-              <th class="px-3 py-2.5 text-right hidden sm:table-cell">{{ locale === 'zh' ? '實測日' : 'Date' }}</th>
+              <th class="p-0 text-right hidden sm:table-cell cursor-pointer" :aria-sort="ariaSort('date')">
+                <button
+                  type="button"
+                  class="flex items-center justify-end gap-1 w-full px-3 py-2.5 cursor-pointer select-none font-semibold hover:text-foreground transition-colors"
+                  :class="sortKey === 'date' ? 'text-foreground' : ''"
+                  @click="toggleSort('date')"
+                >
+                  <span>{{ locale === 'zh' ? '實測日' : 'Date' }}</span>
+                  <span v-if="sortKey === 'date'" aria-hidden="true" class="shrink-0 text-brand font-bold text-[10px]">{{ sortDir === 'asc' ? '▲' : '▼' }}</span>
+                  <span v-else aria-hidden="true" class="shrink-0 text-muted-foreground/40 text-[10px] font-normal">⇅</span>
+                </button>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -311,7 +414,7 @@ const pct = (v: number) => `${Math.round(v * 100)}%`
                   <span v-if="r.variants > 0" class="text-[10px] text-muted-foreground">
                     +{{ r.variants }} {{ locale === 'zh' ? '變體' : 'variants' }}
                   </span>
-                  <Trophy v-if="i === 0 || r.tie" class="h-3.5 w-3.5 text-amber-500" :title="locale === 'zh' ? '與第一名統計並列' : 'Tied with #1'" />
+                  <Trophy v-if="r.isScoreLeader || r.tie" class="h-3.5 w-3.5 text-amber-500" :title="locale === 'zh' ? '與第一名統計並列' : 'Tied with #1'" />
                 </div>
               </td>
               <td class="px-3 py-2.5 text-right">

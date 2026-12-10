@@ -7,6 +7,7 @@
 import { computed } from 'vue'
 import { useI18n } from '@/lib/i18n'
 import { fleetMachines, dashboardRecords } from '@/lib/store'
+import { sameMachine } from '@/lib/machineMatch'
 import { Cpu, MemoryStick, MonitorCog, Microchip } from 'lucide-vue-next'
 
 const props = defineProps<{ profile: string }>()
@@ -14,30 +15,12 @@ const props = defineProps<{ profile: string }>()
 const { locale } = useI18n()
 const zh = computed(() => locale.value === 'zh')
 
-const GENERIC = new Set(['cookys', 'linux', 'windows', 'macos', 'mac'])
-const tokens = (s: string | null | undefined) =>
-  (s ?? '').toLowerCase().split(/[^a-z0-9]+/).filter((t) => t && !GENERIC.has(t))
-
-/** Exact profile/alias match first; fall back to best token overlap. */
+/** Exact profile/alias match first; then canonical hardware-key match (OS qualifiers stripped). */
 function bestMatch<T>(candidates: T[], namesOf: (c: T) => (string | null | undefined)[]): T | null {
   const want = props.profile.toLowerCase()
   const exact = candidates.find((c) => namesOf(c).some((n) => (n ?? '').toLowerCase() === want))
   if (exact) return exact
-  const mine = new Set(tokens(props.profile))
-  if (!mine.size) return null
-  let best: T | null = null
-  let bestScore = 0
-  for (const c of candidates) {
-    const score = namesOf(c).reduce(
-      (acc, n) => Math.max(acc, tokens(n).filter((t) => mine.has(t)).length),
-      0,
-    )
-    if (score > bestScore) {
-      bestScore = score
-      best = c
-    }
-  }
-  return best
+  return candidates.find((c) => namesOf(c).some((n) => sameMachine(n, props.profile))) ?? null
 }
 
 const machine = computed(() =>

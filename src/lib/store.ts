@@ -1,8 +1,6 @@
 import { computed, ref } from 'vue'
 import {
   loadPublicBundleDashboardFeed,
-  fetchPublicJson,
-  resolvePublicPath,
   type DepthFinding,
   type ConcurrencyRecord,
   type Finding,
@@ -422,12 +420,6 @@ export const qualificationFeedError = ref<string | null>(null)
 export const loading = computed<boolean>(() => speedLoading.value || sweLoading.value)
 export const error = ref<string | null>(null)
 
-async function fetchDashboardJson<T>(url: string): Promise<T> {
-  const data = await fetchPublicJson<T>(url, { missingOk: true })
-  if (data == null) throw new Error(`HTTP 404 fetching ${resolvePublicPath(url)}`)
-  return data
-}
-
 import { pickSelectedExam } from './examSelect'
 export {
   orderedExamVersions,
@@ -464,23 +456,10 @@ export async function loadAllData() {
   sweLoading.value = true
   error.value = null
 
-  // Optional private/local speed aggregates (INDEX + COMP-INDEX). Present when
-  // build-dashboard.py copies compatibility projections into dashboard/public/,
-  // absent on the public Pages deploy (PublicBundle-only). 404 must not fail
-  // the page or set error — fall back to PublicBundle projections below.
-  try {
-    const [speedIndex, speedCompIndex] = await Promise.all([
-      fetchDashboardJson<Record<string, unknown>>('./INDEX.json'),
-      fetchDashboardJson<CompIndex>('./COMP-INDEX.json'),
-    ])
-    const loadedSpeedRecords = speedIndex['records']
-    speedRecords.value = Array.isArray(loadedSpeedRecords) ? loadedSpeedRecords as SpeedRecord[] : []
-    speedComp.value = Array.isArray(speedCompIndex.cells) ? speedCompIndex : null
-  } catch {
-    speedRecords.value = []
-    speedComp.value = null
-  }
-
+  // Public model-dyno is PublicBundle-only: fleet-private compatibility
+  // aggregates (./INDEX.json and ./COMP-INDEX.json) are retired from the public
+  // deploy and never shipped, so do not fire guaranteed 404 requests for them.
+  // Speed routes read directly from the PublicBundle snapshot projections below.
   try {
     const publicDashboard = await loadPublicBundleDashboardFeed()
     if (!publicDashboard.loaded) {
@@ -504,22 +483,14 @@ export async function loadAllData() {
     taskDomains.value = publicDashboard.taskDomains
     generatedAt.value = publicDashboard.generatedAt
     nowMs.value = generatedAt.value ? Date.parse(generatedAt.value) || Date.now() : Date.now()
+    speedComp.value = publicDashboard.comp ?? null
+    speedRecords.value = publicDashboard.records
     try {
       qualificationFeed.value = await loadQualificationFeed()
       qualificationFeedError.value = null
     } catch (qe: any) {
       qualificationFeed.value = null
       qualificationFeedError.value = qe?.message ?? String(qe)
-    }
-
-    // Production model-dyno has no *-INDEX.json. Keep speed routes rendering
-    // from the PublicBundle projection (metrics may be blank until plan 051
-    // perf ABI); private fleets keep the richer COMP-INDEX numbers when present.
-    if (!speedComp.value && publicDashboard.comp) {
-      speedComp.value = publicDashboard.comp
-    }
-    if (!speedRecords.value.length && publicDashboard.records.length) {
-      speedRecords.value = publicDashboard.records
     }
   } catch (e: any) {
     publicBundleFeedLoaded.value = false
@@ -530,6 +501,8 @@ export async function loadAllData() {
     publicBundleNorm.value = null
     publicBundleComp.value = null
     publicBundleDomainIndex.value = null
+    speedRecords.value = []
+    speedComp.value = null
     fleetMachines.value = []
     modelRegistry.value = []
     runConfigs.value = []

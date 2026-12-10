@@ -186,7 +186,7 @@ test('browser dashboard hydrates PublicBundle data from one materialized request
   }
 })
 
-test('dashboard store requires PublicBundle for SWE and dedicated aggregates for speed views', () => {
+test('dashboard store loads PublicBundle directly and does not request retired *-INDEX.json on public Pages', () => {
   const store = readFileSync(join(root, 'src/lib/store.ts'), 'utf8')
   const scorecard = readFileSync(join(root, 'src/views/SweScorecard.vue'), 'utf8')
   const examBar = readFileSync(join(root, 'src/components/ExamVersionBar.vue'), 'utf8')
@@ -194,21 +194,19 @@ test('dashboard store requires PublicBundle for SWE and dedicated aggregates for
   const ignore = readFileSync(join(root, '.gitignore'), 'utf8')
 
   assert.match(store, /import \{\s*\n?\s*loadPublicBundleDashboardFeed,?[\s\S]{0,400}?\} from '\.\/publicBundle'/)
-  assert.match(store, /const \[speedIndex, speedCompIndex\] = await Promise\.all/)
   assert.match(store, /const publicDashboard = await loadPublicBundleDashboardFeed\(\)/)
-  // Aggregates are optional: public Pages has no *-INDEX.json. Fall back to
-  // PublicBundle projections so speed routes still render (plan 051 P0).
-  assert.match(store, /if \(!speedComp\.value && publicDashboard\.comp\)/)
-  assert.match(store, /if \(!speedRecords\.value\.length && publicDashboard\.records\.length\)/)
+  // Public Pages is PublicBundle-only: fleet-private *-INDEX.json files are
+  // retired from public deploys and must not be fetched (avoids two 404s on load).
+  assert.match(store, /speedComp\.value = publicDashboard\.comp \?\? null/)
+  assert.match(store, /speedRecords\.value = publicDashboard\.records/)
   assert.match(store, /PublicBundle dashboard snapshot missing/)
   assert.match(store, /export const dashboardRecords = computed/)
   assert.match(store, /export const dashboardComp = computed/)
   assert.match(store, /export const dashboardSpeedComp = computed/)
   assert.match(store, /export const speedLoading = ref<boolean>\(true\)/)
   assert.match(store, /export const dashboardDomainIndex = computed/)
-  assert.match(store, /fetchDashboardJson<Record<string, unknown>>\('\.\/INDEX\.json'\)/)
-  assert.match(store, /fetchDashboardJson<CompIndex>\('\.\/COMP-INDEX\.json'\)/)
-  assert.doesNotMatch(store, /fetchDashboardJson.*(?:SWE-INDEX|SWE-SHARED-INDEX|NORM-INDEX|DOMAIN-INDEX)/)
+  assert.doesNotMatch(store, /fetchDashboardJson|'\.\/INDEX\.json'|'\.\/COMP-INDEX\.json'/)
+  assert.doesNotMatch(store, /SWE-INDEX|SWE-SHARED-INDEX|NORM-INDEX|DOMAIN-INDEX/)
   assert.doesNotMatch(store, /publicBundleFeedLoaded\.value \?/)
   assert.match(loader, /snapshotUrl = '\.\/public-bundles\/dashboard-snapshot\.json'/)
   assert.match(loader, /dashboard_public_bundle_snapshot\.v1/)

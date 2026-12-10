@@ -103,7 +103,10 @@ test('default Ranking scope matches full-exam 34t-559c010f row count (data-deriv
   const fullRanked = rankableFoldedCount(fullCells, projection.meta, folding, runClass, examMeta)
 
   assert.equal(defaultRanked, fullRanked)
-  assert.ok(defaultRanked > 0, 'default ranking must not be empty')
+  // Regression guard (01M9GS7ES6JX37SPA66FMA3W8X): b83fae1e overwrote intact
+  // 34-task 34t-559c010f bundles with degraded 25-26/34 builds, collapsing
+  // the default ranking from 59 folded models down to 1 (which still passed `> 0`).
+  assert.ok(defaultRanked >= 50, `default ranking collapsed to ${defaultRanked} rows (expected >= 50)`)
 
   const subsetCells = cells.filter((c) => c.canonical_version === SUBSET_EXAM)
   const subsetRanked = rankableFoldedCount(subsetCells, projection.meta, folding, runClass, examMeta)

@@ -54,6 +54,10 @@ test('published PublicBundle snapshot is complete, hashed, and raw-private-data 
   const actual = new Set(
     readdirSync(publicRoot).filter((name) => statSync(join(publicRoot, name)).isDirectory()),
   )
+  // eda/ is the eda-exam feed with its own index (build-dashboard.py
+  // run_eda_exam_feed: "its own index; never mixed into the SWE feed"),
+  // so it is intentionally absent from index.json's referenced set.
+  actual.delete('eda')
   assert.deepEqual(actual, referenced, 'feed and snapshot directory sets match')
 })
 

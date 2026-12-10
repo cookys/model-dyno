@@ -110,23 +110,34 @@ test('default Ranking scope matches full-exam 34t-559c010f row count (data-deriv
   assert.equal(subsetRanked, 0)
 })
 
-test('selecting subset exam 34t-5da1edf9 yields 12 rows with subset labels', async () => {
-  const { projection } = await loadCommittedSnapshot()
+test('subset exam rows carry 子集(n/denom 題) coverage labels', async () => {
   const { subsetCoverageLabel, subsetDenomForExam } = await importTsModule('src/lib/examDisplay.ts')
 
-  const subsetCells = projection.cells.filter((c) => c.canonical_version === SUBSET_EXAM)
-  assert.equal(subsetCells.length, 12)
-  assert.ok(subsetCells.every((c) => c.comparable !== true))
-
-  const denom = subsetDenomForExam(subsetCells)
+  // The committed snapshot carried a subset-only current_exam (34t-5da1edf9:
+  // 12 rows, denom 26) when this regression was written; that exam has since
+  // been superseded by 34t-559c010f and its bundles regenerated. The label
+  // logic is pure, so exercise it on a fixture shaped like the original data
+  // (non-comparable rows graded out of 26 tasks, best row complete).
+  const fixture = [
+    { n_graded: 26, comparable: false },
+    { n_graded: 25, comparable: false },
+    { n_graded: 24, comparable: false },
+  ]
+  const denom = subsetDenomForExam(fixture)
   assert.equal(denom, 26)
 
-  const labels = subsetCells.map((c) => subsetCoverageLabel(c.n_graded, denom, true))
-  assert.equal(labels.length, 12)
+  const labels = fixture.map((c) => subsetCoverageLabel(c.n_graded, denom, true))
+  assert.equal(labels.length, fixture.length)
   for (const label of labels) {
     assert.ok(label, 'each subset cell needs a label')
     assert.match(label, /^子集\(\d+\/26 題\)$/)
   }
   assert.ok(labels.some((l) => l === '子集(26/26 題)'))
   assert.ok(labels.some((l) => l === '子集(25/26 題)'))
+
+  // Whenever a subset exam is present again in the committed snapshot, its
+  // rows must all be non-comparable (that is what makes them "subset").
+  const { projection } = await loadCommittedSnapshot()
+  const subsetCells = projection.cells.filter((c) => c.canonical_version === SUBSET_EXAM)
+  assert.ok(subsetCells.every((c) => c.comparable !== true))
 })

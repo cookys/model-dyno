@@ -149,7 +149,10 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
   assert.equal(slugs.size, 2)
   const drafts = new Set(cells.map((e) => e.tags && e.tags.draft))
   assert.deepEqual([...drafts].sort(), ['mtp', 'none'])
-  assert.ok(cells.every((e) => e.machine === 'itx-5950x'))
+  // Bundle entries carry the hardware description in `machine` since
+  // 66b61236 (machine column -> hardware descriptions); the profile key
+  // remains 'itx-5950x' on snap.machines / spec_decode_findings.
+  assert.ok(cells.every((e) => e.machine === '1×RTX 2080 Ti 22G mod'))
   assert.ok(cells.every((e) => e.tags && e.tags.quant === 'IQ4_XS'))
 
   const jcReg = snap.model_registry.find((m) => m.alias === 'Qwen3.8-27B-Uncensored-IQ4_XS')
@@ -165,7 +168,7 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
   ].filter((e) => (e.base_url || '').includes('jc-iq4-2080ti'))
   const jcSlugs = new Set(jcCells.map((e) => e.base_url))
   assert.equal(jcSlugs.size, 2, 'JC IQ4 nospec + mtp SWE cells')
-  assert.ok(jcCells.every((e) => e.machine === 'itx-5950x'))
+  assert.ok(jcCells.every((e) => e.machine === '1×RTX 2080 Ti 22G mod'))
   assert.ok(jcCells.every((e) => e.tags && e.tags.lineage === 'abliterated'))
   const jcDrafts = new Set(jcCells.map((e) => e.tags && e.tags.draft))
   assert.deepEqual([...jcDrafts].sort(), ['mtp', 'none'])

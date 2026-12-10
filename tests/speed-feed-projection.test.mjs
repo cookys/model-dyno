@@ -82,7 +82,10 @@ test('published speed rows name the card that produced them', () => {
   const missing = snap.speed_records.filter((r) => !r.gpu_summary).length
   // Was 45/82 while the aggregator read only host_caps and ignored gpu_state_before.
   assert.ok(missing <= 10, `${missing} rows still publish no GPU identity`)
-  const fourNinety = snap.speed_records.filter((r) => r.profile === 'cookys-gentoo')
+  // speed rows carry the hardware description in profile since 01M9FKM2ER; join via the
+  // machine's aliases (the same exact-match list the front end uses).
+  const gentoo = snap.machines.find((m) => m.profile === 'cookys-gentoo')
+  const fourNinety = snap.speed_records.filter((r) => gentoo.aliases.includes(r.profile))
   assert.ok(fourNinety.length > 0)
   assert.ok(fourNinety.every((r) => r.gpu_summary && r.vram_total_gb === 24),
     'every 4090 row names the card and its 24GB')
@@ -127,12 +130,13 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
   assert.ok(iq4, 'IQ4_XS registry row')
   assert.equal(iq4.quant, 'IQ4_XS')
 
-  const speed = snap.speed_records.filter((r) => r.profile === 'itx-5950x')
+  // profile/machine carry hardware descriptions since 01M9FKM2ER; join via aliases.
+  const speed = snap.speed_records.filter((r) => itx.aliases.includes(r.profile))
   assert.ok(speed.length > 0, 'speed row for itx-5950x')
   assert.ok(speed.every((r) => r.model_alias === 'Qwen3.8-27B-IQ4_XS'))
   assert.ok(speed.every((r) => r.tg128_tps === 35.55))
 
-  const findings = snap.spec_decode_findings.filter((f) => f.machine === 'itx-5950x')
+  const findings = snap.spec_decode_findings.filter((f) => itx.aliases.includes(f.machine))
   assert.ok(findings.length > 0, 'spec-decode finding for itx-5950x')
   assert.ok(findings.every((f) => f.method === 'mtp' && f.verdict === 'win'))
 

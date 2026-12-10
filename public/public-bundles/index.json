@@ -6567,19 +6567,19 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-glm47flash-local-GLM-4.7-Flash-Q4_K_M.gguf-20260517-095011.nonrtr-superseded-75716f6e1326/",
+      "base_url": "./public-bundles/results-bake-off-glm47flash-local-_data_models_GLM-4.7-Flash-Q4_GLM-4.7-Flash-Q-b3fcc6f8865be0cb-5d56f235f20d/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 100.0,
+        "maxstep_pct": 95.0,
         "noop_pct": 0.0,
-        "trunc_pct": 4.0,
+        "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
       "id": "34t-559c010f",
       "label": "GLM-4.7-Flash",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
@@ -6596,19 +6596,19 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-glm47flash-local-_data_models_GLM-4.7-Flash-Q4_GLM-4.7-Flash-Q-b3fcc6f8865be0cb-5d56f235f20d/",
+      "base_url": "./public-bundles/results-bake-off-glm47flash-local-GLM-4.7-Flash-Q4_K_M.gguf-20260517-095011.nonrtr-superseded-75716f6e1326/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 95.0,
+        "maxstep_pct": 100.0,
         "noop_pct": 0.0,
-        "trunc_pct": 0.0,
+        "trunc_pct": 4.0,
         "verdict": "CAPPED"
       },
       "id": "34t-559c010f",
       "label": "GLM-4.7-Flash",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
@@ -6853,7 +6853,7 @@
     }
   ],
   "comparable_min": 31,
-  "content_digest": "5c90a07d5f2022136550f51783ba8d1999fcea1d7610931eccd2176f3b043867",
+  "content_digest": "863f417c526afe4dd3ea488da479757c2da0417a82faab3ff2ef03ce2b2844b8",
   "current_exam": "34t-559c010f",
   "current_exam_label": "cookys-frontier v1.1.1",
   "current_exam_n_tasks": 34,
@@ -6915,7 +6915,7 @@
       "version": "34t-199acc57"
     }
   ],
-  "generated_at": "2026-12-10T09:09:21Z",
+  "generated_at": "2026-12-10T10:29:24Z",
   "n_canon": 34,
   "n_exam": 34,
   "schema_version": "dashboard_public_bundle_feed.v1",

@@ -2,6 +2,148 @@
   "bundles": [
     {
       "access_label": "local",
+      "base_url": "./public-bundles/results-bake-off-huihui-abliterated-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-86b6054f7fd6/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.5652173913043478,
+        1.0
+      ],
+      "id": "34t-559c010f",
+      "label": "Qwen3.6-27B · huihui",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "mtp",
+        "effort": "n/a",
+        "engine": "llama.cpp",
+        "lineage": "abliterated",
+        "placement": "local",
+        "quant": "Q4_K",
+        "temp": "0",
+        "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinking-on-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-4b0a03665113/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.6956521739130435,
+        1.0
+      ],
+      "id": "34t-559c010f",
+      "label": "Qwen3.6-27B · huihui",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "mtp",
+        "engine": "llama.cpp",
+        "lineage": "abliterated",
+        "placement": "local",
+        "quant": "Q4_K",
+        "temp": "0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinkoff-v2-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-ba2be4a1f8f7/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.6521739130434783,
+        1.0
+      ],
+      "id": "34t-559c010f",
+      "label": "Qwen3.6-27B · huihui",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "mtp",
+        "effort": "n/a",
+        "engine": "llama.cpp",
+        "lineage": "abliterated",
+        "placement": "local",
+        "quant": "Q4_K",
+        "temp": "0",
+        "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-bake-off-huihui-thinking-on-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-15578d14883b/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.6521739130434783,
+        1.0
+      ],
+      "id": "34t-559c010f",
+      "label": "Qwen3.6-27B · huihui",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp",
+        "lineage": "abliterated",
+        "placement": "local",
+        "quant": "Q4_K",
+        "temp": "0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
       "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinking-off-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-c255b43ba63d/",
       "billing": "local",
       "current": true,
@@ -49,6 +191,40 @@
       },
       "headline_range": [
         0.5217391304347826,
+        1.0
+      ],
+      "id": "34t-559c010f",
+      "label": "Qwen3.6-27B · qwopus",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "mtp",
+        "engine": "llama.cpp",
+        "lineage": "merged",
+        "placement": "local",
+        "temp": "0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinkon-v2-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-b18107498242/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.5652173913043478,
         1.0
       ],
       "id": "34t-559c010f",
@@ -138,7 +314,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinking-on-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-4b0a03665113/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-n16-nvfp4kv-vendor-local-Qwen3-7db9ada10c2d7859-1ea774b61fb1/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -148,203 +324,28 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "headline_range": [
-        0.6956521739130435,
-        1.0
-      ],
       "id": "34t-559c010f",
-      "label": "Qwen3.6-27B · huihui",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 2,
+      "label": "Qwen3.8-27B",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "mtp",
-        "engine": "llama.cpp",
-        "lineage": "abliterated",
-        "placement": "local",
-        "quant": "Q4_K",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-thinking-on-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-15578d14883b/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "headline_range": [
-        0.6521739130434783,
-        1.0
-      ],
-      "id": "34t-559c010f",
-      "label": "Qwen3.6-27B · huihui",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 2,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
       "tags": {
         "draft": "none",
-        "engine": "llama.cpp",
-        "lineage": "abliterated",
-        "placement": "local",
-        "quant": "Q4_K",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinkoff-v2-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-ba2be4a1f8f7/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "headline_range": [
-        0.6521739130434783,
-        1.0
-      ],
-      "id": "34t-559c010f",
-      "label": "Qwen3.6-27B · huihui",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 2,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "mtp",
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "lineage": "abliterated",
-        "placement": "local",
-        "quant": "Q4_K",
-        "temp": "0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinkon-v2-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-b18107498242/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "headline_range": [
-        0.5652173913043478,
-        1.0
-      ],
-      "id": "34t-559c010f",
-      "label": "Qwen3.6-27B · qwopus",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 2,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "mtp",
-        "engine": "llama.cpp",
-        "lineage": "merged",
-        "placement": "local",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-abliterated-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-86b6054f7fd6/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "headline_range": [
-        0.5652173913043478,
-        1.0
-      ],
-      "id": "34t-559c010f",
-      "label": "Qwen3.6-27B · huihui",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 2,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "mtp",
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "lineage": "abliterated",
-        "placement": "local",
-        "quant": "Q4_K",
-        "temp": "0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-v4-flash-opencode-deepseek-v4-flash-bc4edf5c982c/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 8.0,
-        "verdict": "CLEAN"
-      },
-      "headline_range": [
-        0.32,
-        1.0
-      ],
-      "id": "34t-559c010f",
-      "label": "deepseek-v4-flash · OpenCode",
-      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
-      "n_runs": 3,
-      "operator": "OpenCode",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "DeepSeek",
-      "publisher_url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "tags": {
-        "draft": "none",
-        "engine": "n/a",
+        "draft_n": "n/a",
+        "draft_packaging": "n/a",
+        "draft_quant": "n/a",
+        "effort": "low",
+        "engine": "1cat-vllm-main",
+        "kv": "nvfp4",
         "lineage": "base",
-        "placement": "cloud",
-        "quant": "none",
-        "role": "candidate",
-        "temp": "0",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
         "thinking": "on"
       }
     },
@@ -382,39 +383,38 @@
       }
     },
     {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-n16-nvfp4kv-vendor-local-Qwen3-7db9ada10c2d7859-1ea774b61fb1/",
-      "billing": "local",
+      "access_label": "OpenCode",
+      "base_url": "./public-bundles/results-v4-flash-opencode-deepseek-v4-flash-bc4edf5c982c/",
+      "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 0.0,
+        "trunc_pct": 8.0,
         "verdict": "CLEAN"
       },
+      "headline_range": [
+        0.32,
+        1.0
+      ],
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
-      "n_runs": 1,
-      "operator": "自架",
+      "label": "deepseek-v4-flash · OpenCode",
+      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
+      "n_runs": 3,
+      "operator": "OpenCode",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "DeepSeek",
+      "publisher_url": "https://api-docs.deepseek.com/quick_start/pricing",
       "tags": {
         "draft": "none",
-        "draft_n": "n/a",
-        "draft_packaging": "n/a",
-        "draft_quant": "n/a",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "kv": "nvfp4",
+        "engine": "n/a",
         "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
+        "placement": "cloud",
+        "quant": "none",
+        "role": "candidate",
+        "temp": "0",
         "thinking": "on"
       }
     },
@@ -518,6 +518,39 @@
     },
     {
       "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-_data_models_Inkling-2-Mini-2784f216bf25/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.9230769230769231,
+        0.9230769230769231
+      ],
+      "id": "34t-559c010f",
+      "label": "cuda-inkling2-mini-nospec",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "vllm",
+        "lineage": "official",
+        "placement": "local",
+        "quant": "NVFP4-MXFP8"
+      }
+    },
+    {
+      "access_label": "local",
       "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-basalt072-20261210-fa4e7f0fe364/",
       "billing": "local",
       "current": true,
@@ -543,76 +576,6 @@
         "lineage": "official",
         "placement": "local",
         "quant": "NVFP4-MXFP8"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-mtp-262k-low-local-qwen3.8-flash-next-9bf9273e762c/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "sglang",
-        "kv": "fp8_e4m3",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n5-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-d946f4c3f85f/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "effort": "low",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
       }
     },
     {
@@ -648,6 +611,31 @@
         "role": "head",
         "temp": "1.0",
         "thinking": "on"
+      }
+    },
+    {
+      "access_label": "qoder-global-cli",
+      "base_url": "./public-bundles/results-qoder-global-deepseek-v4.1-flash-1017-7b6ea7deb13d/",
+      "billing": null,
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "deepseek-v4.1-flash · qoder-global-cli",
+      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
+      "n_runs": 1,
+      "operator": "Qoder",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "DeepSeek",
+      "publisher_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "tags": {
+        "engine": "n/a"
       }
     },
     {
@@ -759,33 +747,8 @@
       }
     },
     {
-      "access_label": "qoder-global-cli",
-      "base_url": "./public-bundles/results-qoder-global-deepseek-v4.1-flash-1017-7b6ea7deb13d/",
-      "billing": null,
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "deepseek-v4.1-flash · qoder-global-cli",
-      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
-      "n_runs": 1,
-      "operator": "Qoder",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "DeepSeek",
-      "publisher_url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
       "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-_data_models_Inkling-2-Mini-2784f216bf25/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-mtp-262k-low-local-qwen3.8-flash-next-9bf9273e762c/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -795,25 +758,62 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "headline_range": [
-        0.9230769230769231,
-        0.9230769230769231
-      ],
       "id": "34t-559c010f",
-      "label": "cuda-inkling2-mini-nospec",
+      "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 2,
+      "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "none",
-        "engine": "vllm",
-        "lineage": "official",
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "sglang",
+        "kv": "fp8_e4m3",
+        "lineage": "base",
         "placement": "local",
-        "quant": "NVFP4-MXFP8"
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n5-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-d946f4c3f85f/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "effort": "low",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
       }
     },
     {
@@ -850,35 +850,46 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkon-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-4b9c4ddfa728/",
+      "base_model": "zai-org/GLM-5.3-Flash-BF16",
+      "base_model_url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
+      "base_url": "./public-bundles/results-glm-53-flash-nvfp4-kk-mtp3-fp8kv-4124gs-GLM-5.3-Flash-NVFP4-ad953f2642bf/",
       "billing": "local",
       "current": true,
+      "engine": "vLLM karmic-kraken-beta (local-inference-lab, image bc48d33ee167)",
+      "engine_url": "https://github.com/local-inference-lab/rtx6kpro/blob/master/benchmarks/karmic-kraken-serving.md",
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 4.0,
+        "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "label": "GLM-5.3-Flash",
+      "machine": "4×RTX PRO 6000 Blackwell Max-Q (sm_120)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "Z.AI",
+      "publisher_url": "https://z.ai/",
+      "runtime_context": "1M ctx · TP4 · MTP3 · fp8 KV",
       "tags": {
-        "draft": "none",
-        "engine": "llama.cpp",
+        "draft": "mtp",
+        "draft_n": "3",
+        "engine": "vllm",
+        "kv": "fp8",
         "lineage": "base",
         "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "candidate",
-        "temp": "0",
+        "quant": "NVFP4",
+        "role": "head",
+        "temp": "1.0",
         "thinking": "on"
-      }
+      },
+      "weight_format": "safetensors · ModelOpt NVFP4 (QAD)",
+      "weight_path": "/data/models/GLM-5.3-Flash-NVFP4",
+      "weight_source": "local-inference-lab/GLM-5.3-Flash-NVFP4",
+      "weight_source_url": "https://huggingface.co/local-inference-lab/GLM-5.3-Flash-NVFP4"
     },
     {
       "access_label": "local",
@@ -946,46 +957,35 @@
     },
     {
       "access_label": "local",
-      "base_model": "zai-org/GLM-5.3-Flash-BF16",
-      "base_model_url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
-      "base_url": "./public-bundles/results-glm-53-flash-nvfp4-kk-mtp3-fp8kv-4124gs-GLM-5.3-Flash-NVFP4-ad953f2642bf/",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkon-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-4b9c4ddfa728/",
       "billing": "local",
       "current": true,
-      "engine": "vLLM karmic-kraken-beta (local-inference-lab, image bc48d33ee167)",
-      "engine_url": "https://github.com/local-inference-lab/rtx6kpro/blob/master/benchmarks/karmic-kraken-serving.md",
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 0.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "GLM-5.3-Flash",
-      "machine": "4×RTX PRO 6000 Blackwell Max-Q (sm_120)",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Z.AI",
-      "publisher_url": "https://z.ai/",
-      "runtime_context": "1M ctx · TP4 · MTP3 · fp8 KV",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "mtp",
-        "draft_n": "3",
-        "engine": "vllm",
-        "kv": "fp8",
+        "draft": "none",
+        "engine": "llama.cpp",
         "lineage": "base",
         "placement": "local",
-        "quant": "NVFP4",
-        "role": "head",
-        "temp": "1.0",
+        "quant": "UD-Q4_K_XL",
+        "role": "candidate",
+        "temp": "0",
         "thinking": "on"
-      },
-      "weight_format": "safetensors · ModelOpt NVFP4 (QAD)",
-      "weight_path": "/data/models/GLM-5.3-Flash-NVFP4",
-      "weight_source": "local-inference-lab/GLM-5.3-Flash-NVFP4",
-      "weight_source_url": "https://huggingface.co/local-inference-lab/GLM-5.3-Flash-NVFP4"
+      }
     },
     {
       "access_label": "local",
@@ -1097,9 +1097,40 @@
       }
     },
     {
-      "access_label": "qoder-cli",
-      "base_url": "./public-bundles/results-qoder-qwen3.8-max-f13bf4a4f949/",
-      "billing": "metered",
+      "access_label": "OpenCode",
+      "base_url": "./public-bundles/results-beam-1.0-free-opencode-beam-free-4ef65567bd33/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "beam-1.0 · OpenCode",
+      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
+      "n_runs": 1,
+      "operator": "OpenCode",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Reflection AI",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "n/a",
+        "lineage": "base",
+        "placement": "cloud",
+        "quant": "none",
+        "role": "vendor-settings",
+        "thinking": "n/a"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-qwen38-27b-dflash2-local-Qwen3.8-27B-NVFP4-c4a9d60cede8/",
+      "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
@@ -1109,158 +1140,24 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.84,
+        0.8846153846153846,
         0.8846153846153846
       ],
       "id": "34t-559c010f",
-      "label": "qwen3.8-max · qoder-cli",
-      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 2,
-      "operator": "Alibaba",
-      "operator_url": "https://qwen.ai/",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n6-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-088adbe025e4/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
       "publisher": "Alibaba",
       "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "mtp",
-        "effort": "low",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-mtp-n6-local-qwen3.8-27b-exl3-3.5bpw-wm-d0d8ff15e735/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 4.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "6",
-        "draft_packaging": "embedded",
-        "effort": "low",
-        "engine": "exllamav3",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "EXL3-3.5bpw",
-        "role": "candidate",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-ablit-dealignai-cyber-fp8kv-low-local-qwen3.8-flash-next-2573f6cefc4f/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
+        "draft": "dflash2-k8",
         "engine": "sglang",
-        "kv": "fp8_e4m3",
-        "lineage": "abliterated-new",
+        "lineage": "abliterated",
         "placement": "local",
-        "quant": "NVFP4",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-fp4kv-262k-local-mimo-nvfp4-d78bd721182d/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 4.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "MiMo-v2.6-Flash",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Xiaomi",
-      "publisher_url": "https://www.mi.com/global/",
-      "tags": {
-        "draft": "none",
-        "engine": "sglang",
-        "kv": "nvfp4",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "candidate",
-        "temp": "1.0",
-        "thinking": "on"
+        "quant": "NVFP4"
       }
     },
     {
@@ -1300,45 +1197,41 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catmain-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-75b547b51fe8/",
+      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-fp4kv-262k-local-mimo-nvfp4-d78bd721182d/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 0.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "label": "MiMo-v2.6-Flash",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "Xiaomi",
+      "publisher_url": "https://www.mi.com/global/",
       "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "kv": "fp16",
+        "draft": "none",
+        "engine": "sglang",
+        "kv": "nvfp4",
         "lineage": "base",
         "placement": "local",
         "quant": "NVFP4",
-        "role": "vendor-settings",
+        "role": "candidate",
         "temp": "1.0",
         "thinking": "on"
       }
     },
     {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1cat664-e4m3kv-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-3ca7091bea9f/",
-      "billing": "local",
+      "access_label": "qoder-cli",
+      "base_url": "./public-bundles/results-qoder-qwen3.8-max-f13bf4a4f949/",
+      "billing": "metered",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
@@ -1347,46 +1240,38 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
+      "headline_range": [
+        0.84,
+        0.8846153846153846
+      ],
       "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
+      "label": "qwen3.8-max · qoder-cli",
+      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
+      "n_runs": 2,
+      "operator": "Alibaba",
+      "operator_url": "https://qwen.ai/",
       "owner": "cookys",
       "publisher": "Alibaba",
       "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "1cat-vllm-main+pr664",
-        "kv": "fp8_e4m3",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
+        "engine": "n/a"
       }
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069-e4m3kv-hybridple-mtp4-low-local-Qwen3-96f1d231b8c887cf-caa69598233e/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-mtp-n6-local-qwen3.8-27b-exl3-3.5bpw-wm-d0d8ff15e735/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
+        "maxstep_pct": 4.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
@@ -1395,55 +1280,14 @@
       "publisher_url": "https://qwen.ai/",
       "tags": {
         "draft": "mtp",
-        "draft_n": "4",
+        "draft_n": "6",
         "draft_packaging": "embedded",
-        "draft_quant": "unquant",
         "effort": "low",
-        "engine": "1cat-vllm-c4140-p069",
-        "kv": "fp8_e4m3",
+        "engine": "exllamav3",
         "lineage": "base",
         "placement": "local",
-        "ple": "hybrid-pinned",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069b-e4m3kv-uva-lowmem-p3-snapv2b-mtp4-lo-d2ecde41f426dd5c-7bad15eacac6/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "1cat-vllm-c4140-p069b-snapv2b",
-        "kv": "fp8_e4m3",
-        "lineage": "base",
-        "placement": "local",
-        "ple": "uva",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
+        "quant": "EXL3-3.5bpw",
+        "role": "candidate",
         "temp": "1.0",
         "thinking": "on"
       }
@@ -1594,39 +1438,8 @@
       }
     },
     {
-      "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-beam-1.0-free-opencode-beam-free-4ef65567bd33/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "beam-1.0 · OpenCode",
-      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
-      "n_runs": 1,
-      "operator": "OpenCode",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Reflection AI",
-      "publisher_url": "",
-      "tags": {
-        "draft": "none",
-        "engine": "n/a",
-        "lineage": "base",
-        "placement": "cloud",
-        "quant": "none",
-        "role": "vendor-settings",
-        "thinking": "n/a"
-      }
-    },
-    {
       "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-qwen38-27b-dflash2-local-Qwen3.8-27B-NVFP4-c4a9d60cede8/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1cat664-e4m3kv-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-3ca7091bea9f/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1636,25 +1449,212 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "headline_range": [
-        0.8846153846153846,
-        0.8846153846153846
-      ],
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 2,
+      "label": "Qwen3.8-Flash-Next",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
       "publisher": "Alibaba",
       "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "dflash2-k8",
-        "engine": "sglang",
-        "lineage": "abliterated",
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "1cat-vllm-main+pr664",
+        "kv": "fp8_e4m3",
+        "lineage": "base",
         "placement": "local",
-        "quant": "NVFP4"
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catmain-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-75b547b51fe8/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-Flash-Next",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "1cat-vllm-main",
+        "kv": "fp16",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069-e4m3kv-hybridple-mtp4-low-local-Qwen3-96f1d231b8c887cf-caa69598233e/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-Flash-Next",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "1cat-vllm-c4140-p069",
+        "kv": "fp8_e4m3",
+        "lineage": "base",
+        "placement": "local",
+        "ple": "hybrid-pinned",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069b-e4m3kv-uva-lowmem-p3-snapv2b-mtp4-lo-d2ecde41f426dd5c-7bad15eacac6/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-Flash-Next",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "1cat-vllm-c4140-p069b-snapv2b",
+        "kv": "fp8_e4m3",
+        "lineage": "base",
+        "placement": "local",
+        "ple": "uva",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-ablit-dealignai-cyber-fp8kv-low-local-qwen3.8-flash-next-2573f6cefc4f/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-Flash-Next",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "sglang",
+        "kv": "fp8_e4m3",
+        "lineage": "abliterated-new",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n6-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-088adbe025e4/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "effort": "low",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
       }
     },
     {
@@ -1705,38 +1705,6 @@
       "weight_source_url": "https://huggingface.co/local-inference-lab/GLM-5.3-Flash-NVFP4"
     },
     {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/results-m2-minimax-32k-MiniMax-M2-bd3672158ab8/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "minimax-m2 · Direct",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "MiniMax",
-      "operator_url": "https://www.minimax.io/",
-      "owner": "cookys",
-      "publisher": "MiniMax",
-      "publisher_url": "https://www.minimax.io/",
-      "tags": {
-        "draft": "none",
-        "engine": "n/a",
-        "lineage": "base",
-        "placement": "cloud",
-        "quant": "none",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
       "access_label": "local",
       "base_url": "./public-bundles/results-deepseek-v4-flash-0731-local-DeepSeek-V4-Flash-0731-166f50a45974/",
       "billing": "local",
@@ -1771,140 +1739,9 @@
       }
     },
     {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-muse-glimmer-30b-local-Muse-Glimmer-30B-f2afb19f9660/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 4.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Muse Glimmer 30B · Meta",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Meta",
-      "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
-      "tags": {
-        "draft": "none",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "Q4_K_M",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-febfee4ef214/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 4.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "effort": "low",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkoff-local-Qwen3.8-27B-NVFP4-3a73d7eae55f/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 8.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "draft_n": "n/a",
-        "draft_packaging": "n/a",
-        "effort": "n/a",
-        "engine": "sglang",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-exl3-thinkon-local-Qwen3.8-27B-exl3-4.0bpw-2232ab4c5e74/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 4.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 4.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "engine": "exllamav3",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "EXL3-4.00bpw",
-        "role": "ab-leg",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-udq4xl-thinkon-local-Huihui-Qwen3.8-27B-abliter-ba3f2fa351aff47f-e0357445ed99/",
-      "billing": "local",
+      "access_label": "Direct",
+      "base_url": "./public-bundles/results-m2-minimax-32k-MiniMax-M2-bd3672158ab8/",
+      "billing": "metered",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
@@ -1914,21 +1751,22 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B · huihui",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "label": "minimax-m2 · Direct",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
+      "operator": "MiniMax",
+      "operator_url": "https://www.minimax.io/",
       "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
+      "publisher": "MiniMax",
+      "publisher_url": "https://www.minimax.io/",
       "tags": {
         "draft": "none",
-        "engine": "llama.cpp",
-        "lineage": "abliterated",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "ab-leg",
+        "engine": "n/a",
+        "lineage": "base",
+        "placement": "cloud",
+        "quant": "none",
+        "role": "candidate",
+        "temp": "0",
         "thinking": "on"
       }
     },
@@ -1966,34 +1804,34 @@
       }
     },
     {
-      "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-v41-flash-1017-opencode-deepseek-v4.1-flash-2418779f0f3b/",
-      "billing": "subscription",
+      "access_label": "local",
+      "base_url": "./public-bundles/results-muse-glimmer-30b-local-Muse-Glimmer-30B-f2afb19f9660/",
+      "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 0.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "deepseek-v4.1-flash · OpenCode",
-      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
+      "label": "Muse Glimmer 30B · Meta",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
-      "operator": "OpenCode",
+      "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "price_provenance": "model-economics.toml effective=2026-10-19 basis=sourced source=https://web.archive.org/web/20261019090259/https://api-docs.deepseek.com/quick_start/pricing",
-      "publisher": "DeepSeek",
-      "publisher_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "publisher": "Meta",
+      "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
       "tags": {
         "draft": "none",
-        "engine": "n/a",
+        "engine": "llama.cpp",
         "lineage": "base",
-        "placement": "cloud",
-        "quant": "none",
-        "role": "vendor-settings",
+        "placement": "local",
+        "quant": "Q4_K_M",
+        "role": "candidate",
+        "temp": "0",
         "thinking": "on"
       }
     },
@@ -2039,6 +1877,168 @@
     },
     {
       "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkoff-local-Qwen3.8-27B-NVFP4-3a73d7eae55f/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 8.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "draft_n": "n/a",
+        "draft_packaging": "n/a",
+        "effort": "n/a",
+        "engine": "sglang",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "candidate",
+        "temp": "0",
+        "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-udq4xl-thinkon-local-Huihui-Qwen3.8-27B-abliter-ba3f2fa351aff47f-e0357445ed99/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B · huihui",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp",
+        "lineage": "abliterated",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL",
+        "role": "ab-leg",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-exl3-thinkon-local-Qwen3.8-27B-exl3-4.0bpw-2232ab4c5e74/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 4.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 4.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "engine": "exllamav3",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "EXL3-4.00bpw",
+        "role": "ab-leg",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-febfee4ef214/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 4.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "effort": "low",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "OpenCode",
+      "base_url": "./public-bundles/results-v41-flash-1017-opencode-deepseek-v4.1-flash-2418779f0f3b/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "deepseek-v4.1-flash · OpenCode",
+      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
+      "n_runs": 1,
+      "operator": "OpenCode",
+      "operator_url": "",
+      "owner": "cookys",
+      "price_provenance": "model-economics.toml effective=2026-10-19 basis=sourced source=https://web.archive.org/web/20261019090259/https://api-docs.deepseek.com/quick_start/pricing",
+      "publisher": "DeepSeek",
+      "publisher_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "tags": {
+        "draft": "none",
+        "engine": "n/a",
+        "lineage": "base",
+        "placement": "cloud",
+        "quant": "none",
+        "role": "vendor-settings",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
       "base_url": "./public-bundles/results-qwen3.8-27b-iq4-2080ti-vendor-mtp-Qwen3.8-27B-IQ4_XS-2f8764f3a78b/",
       "billing": "local",
       "current": true,
@@ -2075,6 +2075,35 @@
     },
     {
       "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-daisyrose-27b-nvfp4-local-_data_models_DaisyRose-27B-NVFP4-f23fa34ffe48/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "cuda-daisyrose-27b-nvfp4",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "sglang",
+        "lineage": "official",
+        "placement": "local",
+        "quant": "NVFP4-MXFP8-modelopt"
+      }
+    },
+    {
+      "access_label": "local",
       "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-basalt072-20261210-bca475850410/",
       "billing": "local",
       "current": true,
@@ -2104,7 +2133,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-kvarn4-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-0e68f4e44249/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-e4m3kv-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-8c7d85b4b232/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2116,7 +2145,81 @@
       },
       "id": "34t-559c010f",
       "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "dflash2",
+        "draft_n": "7",
+        "draft_packaging": "sidecar",
+        "draft_quant": "BF16",
+        "effort": "low",
+        "engine": "1cat-vllm-main",
+        "kv": "fp8_e4m3",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-mrv2b2-gvB-nvfp4kv-vendor-loc-8b6d4d826a46b872-2125f5ce5caa/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 4.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "dflash2",
+        "draft_n": "7",
+        "draft_packaging": "sidecar",
+        "draft_quant": "BF16",
+        "effort": "low",
+        "engine": "1cat-vllm-main",
+        "kv": "nvfp4",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-mrv2b1-nvfp4kv-vendor-local-Qw-cca86b01a55b4ae9-477a8f115070/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 4.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
@@ -2125,19 +2228,23 @@
       "publisher_url": "https://qwen.ai/",
       "tags": {
         "draft": "none",
+        "draft_n": "n/a",
+        "draft_packaging": "n/a",
+        "draft_quant": "n/a",
         "effort": "low",
-        "engine": "llama.cpp",
+        "engine": "1cat-vllm-main",
+        "kv": "nvfp4",
         "lineage": "base",
         "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "ab-leg",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
         "temp": "1.0",
         "thinking": "on"
       }
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-632c4bb2319c/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-v1-gvB-nvfp4kv-vendor-local-Qw-8ff25e2d2db98511-66d089424d6c/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2149,7 +2256,7 @@
       },
       "id": "34t-559c010f",
       "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
@@ -2157,131 +2264,17 @@
       "publisher": "Alibaba",
       "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "mtp",
+        "draft": "none",
+        "draft_n": "n/a",
+        "draft_packaging": "n/a",
+        "draft_quant": "n/a",
         "effort": "low",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp8kv-low-local-qwen3.8-flash-next-61c372768a6a/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "headline_range": [
-        0.8461538461538461,
-        0.9615384615384616
-      ],
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 2,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "sglang",
-        "kv": "fp8_e4m3",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp4kv-low-local-qwen3.8-flash-next-5b32f97eafb1/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "sglang",
-        "engine_patch": "sglang-qsa-nvfp4-kv",
+        "engine": "1cat-vllm-main",
         "kv": "nvfp4",
         "lineage": "base",
         "placement": "local",
         "quant": "NVFP4",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp4kv-fp8scratch-low-local-qwen3.8-flash-next-ffe5638c4662/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "sglang",
-        "engine_patch": "sglang-qsa-nvfp4-kv",
-        "kv": "nvfp4",
-        "kv_scratch": "fp8",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "ab-leg",
+        "role": "vendor-settings",
         "temp": "1.0",
         "thinking": "on"
       }
@@ -2402,7 +2395,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-e4m3kv-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-8c7d85b4b232/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp4kv-fp8scratch-low-local-qwen3.8-flash-next-ffe5638c4662/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2413,168 +2406,175 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "dflash2",
-        "draft_n": "7",
-        "draft_packaging": "sidecar",
-        "draft_quant": "BF16",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "kv": "fp8_e4m3",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-mrv2b1-nvfp4kv-vendor-local-Qw-cca86b01a55b4ae9-477a8f115070/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 4.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "draft_n": "n/a",
-        "draft_packaging": "n/a",
-        "draft_quant": "n/a",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "kv": "nvfp4",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-v1-gvB-nvfp4kv-vendor-local-Qw-8ff25e2d2db98511-66d089424d6c/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "draft_n": "n/a",
-        "draft_packaging": "n/a",
-        "draft_quant": "n/a",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "kv": "nvfp4",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-mrv2b2-gvB-nvfp4kv-vendor-loc-8b6d4d826a46b872-2125f5ce5caa/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "dflash2",
-        "draft_n": "7",
-        "draft_packaging": "sidecar",
-        "draft_quant": "BF16",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "kv": "nvfp4",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-daisyrose-27b-nvfp4-local-_data_models_DaisyRose-27B-NVFP4-f23fa34ffe48/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "cuda-daisyrose-27b-nvfp4",
+      "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "sglang",
+        "engine_patch": "sglang-qsa-nvfp4-kv",
+        "kv": "nvfp4",
+        "kv_scratch": "fp8",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp4kv-low-local-qwen3.8-flash-next-5b32f97eafb1/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-Flash-Next",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "sglang",
+        "engine_patch": "sglang-qsa-nvfp4-kv",
+        "kv": "nvfp4",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp8kv-low-local-qwen3.8-flash-next-61c372768a6a/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.8461538461538461,
+        0.9615384615384616
+      ],
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-Flash-Next",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "sglang",
+        "kv": "fp8_e4m3",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-kvarn4-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-0e68f4e44249/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
       "tags": {
         "draft": "none",
-        "engine": "sglang",
-        "lineage": "official",
+        "effort": "low",
+        "engine": "llama.cpp",
+        "lineage": "base",
         "placement": "local",
-        "quant": "NVFP4-MXFP8-modelopt"
+        "quant": "UD-Q4_K_XL",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-632c4bb2319c/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "effort": "low",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
       }
     },
     {
@@ -2648,38 +2648,6 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-step37-flash-iq4xs-64k-think8k-local-Step-3.7-Flash-IQ4_XS-think-645992ead90a/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 44.0,
-        "verdict": "CAPPED"
-      },
-      "id": "34t-559c010f",
-      "label": "Step-3.7-Flash",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "StepFun",
-      "publisher_url": "https://www.stepfun.com/",
-      "tags": {
-        "draft": "none",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "IQ4_XS",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
       "base_url": "./public-bundles/results-muse-glimmer-30b-dflash-local-Muse-Glimmer-30B-dflash-b2119d34316c/",
       "billing": "local",
       "current": true,
@@ -2701,71 +2669,6 @@
       "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
       "tags": {
         "draft": "dflash",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "Q4_K_M",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkon-mtp-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-4beb3ac21a43/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 8.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-thinkon-t0-local-Qwen3.8-27B-Q4_K_M-8a95523e0cf0/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "effort": "xhigh",
         "engine": "llama.cpp",
         "lineage": "base",
         "placement": "local",
@@ -2846,6 +2749,103 @@
     },
     {
       "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-thinkon-t0-local-Qwen3.8-27B-Q4_K_M-8a95523e0cf0/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "effort": "xhigh",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "Q4_K_M",
+        "role": "candidate",
+        "temp": "0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkon-mtp-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-4beb3ac21a43/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 8.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL",
+        "role": "candidate",
+        "temp": "0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-step37-flash-iq4xs-64k-think8k-local-Step-3.7-Flash-IQ4_XS-think-645992ead90a/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 44.0,
+        "verdict": "CAPPED"
+      },
+      "id": "34t-559c010f",
+      "label": "Step-3.7-Flash",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "StepFun",
+      "publisher_url": "https://www.stepfun.com/",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "IQ4_XS",
+        "role": "candidate",
+        "temp": "0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
       "base_model": "deepseek-ai/DeepSeek-V4.1-Flash",
       "base_model_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
       "base_url": "./public-bundles/results-v41-flash-1017-exl3-3bpw-diffbot-fp8kv-4124gs-deepseek-v4.1-flash-8a01a74b7185/",
@@ -2889,40 +2889,6 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-iq4-2080ti-vendor-Qwen3.8-27B-IQ4_XS-c22f86bbd0ba/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 2080 Ti 22G mod",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "effort": "low",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "machine": "itx-5950x",
-        "placement": "local",
-        "quant": "IQ4_XS",
-        "role": "candidate",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
       "base_url": "./public-bundles/results-deepseek-v41-flash-1017-volta-xl270d-deepseek-v4.1-flash-7b4a1bede9e4/",
       "billing": "local",
       "current": true,
@@ -2961,6 +2927,71 @@
       }
     },
     {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-iq4-2080ti-vendor-Qwen3.8-27B-IQ4_XS-c22f86bbd0ba/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 4.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 2080 Ti 22G mod",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "effort": "low",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "machine": "itx-5950x",
+        "placement": "local",
+        "quant": "IQ4_XS",
+        "role": "candidate",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/results-glm-53-flash-coding-plan-glm-5.3-flash-f4bb2f43dea7/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 3.8,
+        "maxstep_pct": 0.0,
+        "noop_pct": 4.0,
+        "trunc_pct": 8.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "glm-5.3-flash · Direct",
+      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
+      "n_runs": 1,
+      "operator": "Z.AI",
+      "operator_url": "https://z.ai/",
+      "owner": "cookys",
+      "publisher": "Z.AI",
+      "publisher_url": "https://z.ai/",
+      "tags": {
+        "draft": "none",
+        "engine": "n/a",
+        "lineage": "base",
+        "placement": "cloud",
+        "quant": "none",
+        "role": "candidate",
+        "thinking": "on"
+      }
+    },
+    {
       "access_label": "Direct",
       "base_url": "./public-bundles/results-m27-highspeed-minimax-MiniMax-M2.7-highspeed-de281ed75e25/",
       "billing": "metered",
@@ -2994,7 +3025,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-mtp-262k-vendor-local-qwen3.8-flash-next-5702d9e1f1f6/",
+      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-tiyuvta-160k-local-mimo-nvfp4-7bb73afe38a0/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3005,57 +3036,23 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
+      "label": "MiMo-v2.6-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "Xiaomi",
+      "publisher_url": "https://www.mi.com/global/",
       "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "xhigh",
+        "draft": "none",
         "engine": "sglang",
+        "kv": "bf16",
         "lineage": "base",
         "placement": "local",
         "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/results-glm-53-flash-coding-plan-glm-5.3-flash-f4bb2f43dea7/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 3.8,
-        "maxstep_pct": 0.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 8.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "glm-5.3-flash · Direct",
-      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
-      "n_runs": 1,
-      "operator": "Z.AI",
-      "operator_url": "https://z.ai/",
-      "owner": "cookys",
-      "publisher": "Z.AI",
-      "publisher_url": "https://z.ai/",
-      "tags": {
-        "draft": "none",
-        "engine": "n/a",
-        "lineage": "base",
-        "placement": "cloud",
-        "quant": "none",
         "role": "candidate",
+        "temp": "1.0",
         "thinking": "on"
       }
     },
@@ -3096,7 +3093,44 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-tiyuvta-160k-local-mimo-nvfp4-7bb73afe38a0/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-nvfp4kv-fc16-p7-batched-vendo-2a7fc3cad010353e-2379b7c8a984/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "dflash2",
+        "draft_n": "7",
+        "draft_packaging": "sidecar",
+        "draft_quant": "BF16",
+        "effort": "low",
+        "engine": "1cat-vllm-main",
+        "kv": "nvfp4",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-nvfp4kv-fc16-vendor-local-Qwe-1153a4ba04a10cb1-3d28acdf7e0b/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3107,22 +3141,26 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "MiMo-v2.6-Flash",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "label": "Qwen3.8-27B",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Xiaomi",
-      "publisher_url": "https://www.mi.com/global/",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "none",
-        "engine": "sglang",
-        "kv": "bf16",
+        "draft": "dflash2",
+        "draft_n": "7",
+        "draft_packaging": "sidecar",
+        "draft_quant": "BF16",
+        "effort": "low",
+        "engine": "1cat-vllm-main",
+        "kv": "nvfp4",
         "lineage": "base",
         "placement": "local",
         "quant": "NVFP4",
-        "role": "candidate",
+        "role": "vendor-settings",
         "temp": "1.0",
         "thinking": "on"
       }
@@ -3202,7 +3240,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-nvfp4kv-fc16-vendor-local-Qwe-1153a4ba04a10cb1-3d28acdf7e0b/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-mtp-262k-vendor-local-qwen3.8-flash-next-5702d9e1f1f6/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3213,8 +3251,8 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "label": "Qwen3.8-Flash-Next",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
@@ -3222,13 +3260,12 @@
       "publisher": "Alibaba",
       "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "dflash2",
-        "draft_n": "7",
-        "draft_packaging": "sidecar",
-        "draft_quant": "BF16",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "kv": "nvfp4",
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "xhigh",
+        "engine": "sglang",
         "lineage": "base",
         "placement": "local",
         "quant": "NVFP4",
@@ -3239,7 +3276,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-nvfp4kv-fc16-p7-batched-vendo-2a7fc3cad010353e-2379b7c8a984/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-4014b1f56234/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3265,7 +3302,148 @@
         "draft_quant": "BF16",
         "effort": "low",
         "engine": "1cat-vllm-main",
-        "kv": "nvfp4",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkon-t0-dspark-local-Qwen3.8-27B-NVFP4-1b8386ca7b5c/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 8.0,
+        "noop_pct": 4.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "dspark",
+        "draft_n": "7",
+        "draft_packaging": "sidecar",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "sglang",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkon-t0-local-Qwen3.8-27B-NVFP4-7006b4ff3caa/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 4.0,
+        "noop_pct": 4.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "draft_n": "n/a",
+        "draft_packaging": "n/a",
+        "effort": "low",
+        "engine": "sglang",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-dspark-local-Qwen3.8-27B-NVFP4-f2f01944cb5c/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 4.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "dspark",
+        "draft_n": "7",
+        "draft_packaging": "sidecar",
+        "draft_quant": "unquant",
+        "effort": "low",
+        "engine": "sglang",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-local-Qwen3.8-27B-NVFP4-3e7644d29dd1/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 4.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 4.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "draft_n": "n/a",
+        "draft_packaging": "n/a",
+        "effort": "low",
+        "engine": "sglang",
         "lineage": "base",
         "placement": "local",
         "quant": "NVFP4",
@@ -3309,113 +3487,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-local-Qwen3.8-27B-NVFP4-3e7644d29dd1/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 4.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "draft_n": "n/a",
-        "draft_packaging": "n/a",
-        "effort": "low",
-        "engine": "sglang",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-dspark-local-Qwen3.8-27B-NVFP4-f2f01944cb5c/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "dspark",
-        "draft_n": "7",
-        "draft_packaging": "sidecar",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "sglang",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkon-t0-local-Qwen3.8-27B-NVFP4-7006b4ff3caa/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 4.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "draft_n": "n/a",
-        "draft_packaging": "n/a",
-        "effort": "low",
-        "engine": "sglang",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "ab-leg",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkon-t0-dspark-local-Qwen3.8-27B-NVFP4-1b8386ca7b5c/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-dflash2-tp2-vendor-local-edp1096-abliterated-NVFP4-8bc9a3488d72/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3425,59 +3497,33 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "dspark",
-        "draft_n": "7",
-        "draft_packaging": "sidecar",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "sglang",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "ab-leg",
-        "temp": "0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-vendor-local-Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf-cbc1edfb4d2e/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
+      "headline_range": [
+        0.72,
+        0.84
+      ],
       "id": "34t-559c010f",
       "label": "Qwen3.8-27B · huihui",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 5,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
       "publisher": "",
       "publisher_url": "",
       "tags": {
-        "draft": "none",
-        "engine": "llama.cpp",
+        "draft": "dflash2",
+        "draft_n": "8",
+        "draft_packaging": "sidecar",
+        "draft_quant": "BF16",
+        "effort": "low",
+        "engine": "sglang",
         "lineage": "abliterated",
         "placement": "local",
-        "quant": "Q4_K",
+        "quant": "NVFP4",
         "role": "vendor-settings",
-        "thinking": "on-low"
+        "temp": "1.0",
+        "thinking": "on",
+        "variant": "tp2"
       }
     },
     {
@@ -3557,48 +3603,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-dflash2-tp2-vendor-local-edp1096-abliterated-NVFP4-8bc9a3488d72/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 8.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "headline_range": [
-        0.72,
-        0.84
-      ],
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B · huihui",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 5,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "dflash2",
-        "draft_n": "8",
-        "draft_packaging": "sidecar",
-        "draft_quant": "BF16",
-        "effort": "low",
-        "engine": "sglang",
-        "lineage": "abliterated",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on",
-        "variant": "tp2"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-4014b1f56234/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-vendor-local-Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf-cbc1edfb4d2e/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3609,27 +3614,22 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "label": "Qwen3.8-27B · huihui",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "",
+      "publisher_url": "",
       "tags": {
-        "draft": "dflash2",
-        "draft_n": "7",
-        "draft_packaging": "sidecar",
-        "draft_quant": "BF16",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "lineage": "base",
+        "draft": "none",
+        "engine": "llama.cpp",
+        "lineage": "abliterated",
         "placement": "local",
-        "quant": "NVFP4",
+        "quant": "Q4_K",
         "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
+        "thinking": "on-low"
       }
     },
     {
@@ -3656,6 +3656,35 @@
       "publisher_url": "https://platform.moonshot.ai/",
       "tags": {
         "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-_data_models_Inkling-2-Mini-34245a7cc16a/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "cuda-inkling2-mini-dspark",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "dspark-k8",
+        "engine": "sglang",
+        "lineage": "official",
+        "placement": "local",
+        "quant": "NVFP4-MXFP8"
       }
     },
     {
@@ -3696,73 +3725,34 @@
       }
     },
     {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n4-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-2fafb081b83e/",
-      "billing": "local",
+      "access_label": "OpenCode",
+      "base_url": "./public-bundles/results-longcat-2.0-opencode-longcat-2.0-a9851fa288a9/",
+      "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "label": "longcat-2.0 · OpenCode",
+      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
-      "operator": "自架",
+      "operator": "OpenCode",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "Meituan",
+      "publisher_url": "",
       "tags": {
-        "draft": "mtp",
-        "effort": "low",
-        "engine": "llama.cpp",
+        "draft": "none",
+        "engine": "n/a",
         "lineage": "base",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-ablit-dealignai-old-fp8kv-low-local-qwen3.8-flash-next-b327225e2d97/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-Flash-Next",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "4",
-        "draft_packaging": "embedded",
-        "draft_quant": "unquant",
-        "effort": "low",
-        "engine": "sglang",
-        "kv": "fp8_e4m3",
-        "lineage": "abliterated-old",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "ab-leg",
-        "temp": "1.0",
-        "thinking": "on"
+        "placement": "cloud",
+        "quant": "none",
+        "role": "vendor-settings",
+        "thinking": "n/a"
       }
     },
     {
@@ -3839,39 +3829,8 @@
       }
     },
     {
-      "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-longcat-2.0-opencode-longcat-2.0-a9851fa288a9/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "longcat-2.0 · OpenCode",
-      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
-      "n_runs": 1,
-      "operator": "OpenCode",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Meituan",
-      "publisher_url": "",
-      "tags": {
-        "draft": "none",
-        "engine": "n/a",
-        "lineage": "base",
-        "placement": "cloud",
-        "quant": "none",
-        "role": "vendor-settings",
-        "thinking": "n/a"
-      }
-    },
-    {
       "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-_data_models_Inkling-2-Mini-34245a7cc16a/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-ablit-dealignai-old-fp8kv-low-local-qwen3.8-flash-next-b327225e2d97/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3882,20 +3841,61 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "cuda-inkling2-mini-dspark",
+      "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "dspark-k8",
+        "draft": "mtp",
+        "draft_n": "4",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "low",
         "engine": "sglang",
-        "lineage": "official",
+        "kv": "fp8_e4m3",
+        "lineage": "abliterated-old",
         "placement": "local",
-        "quant": "NVFP4-MXFP8"
+        "quant": "NVFP4",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n4-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-2fafb081b83e/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp",
+        "effort": "low",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL",
+        "role": "ab-leg",
+        "temp": "1.0",
+        "thinking": "on"
       }
     },
     {
@@ -3965,39 +3965,6 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-thinkingcap-qwen3.6-27b-thinkoff-local-ThinkingCap-Qwen3.6-27B-Q4_K_M.gguf-b53b2afd52eb/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "thinkingcap-qwen3.6-27b-thinkoff",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "mtp",
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "Q4_K_M",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
       "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-dspark-local-Qwen3.8-27B-NVFP4-ec517b0497fc/",
       "billing": "local",
       "current": true,
@@ -4030,6 +3997,42 @@
         "role": "ab-leg",
         "temp": "0",
         "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-dflash2-local-Qwen3.8-27B-NVFP4-e27d579a66c7/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "dflash2",
+        "draft_n": "8",
+        "draft_packaging": "sidecar",
+        "draft_quant": "BF16",
+        "effort": "low",
+        "engine": "sglang",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
       }
     },
     {
@@ -4068,7 +4071,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-dflash2-local-Qwen3.8-27B-NVFP4-e27d579a66c7/",
+      "base_url": "./public-bundles/results-thinkingcap-qwen3.6-27b-thinkoff-local-ThinkingCap-Qwen3.6-27B-Q4_K_M.gguf-b53b2afd52eb/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -4079,27 +4082,24 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "label": "thinkingcap-qwen3.6-27b-thinkoff",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "",
+      "publisher_url": "",
       "tags": {
-        "draft": "dflash2",
-        "draft_n": "8",
-        "draft_packaging": "sidecar",
-        "draft_quant": "BF16",
-        "effort": "low",
-        "engine": "sglang",
+        "draft": "mtp",
+        "effort": "n/a",
+        "engine": "llama.cpp",
         "lineage": "base",
         "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
+        "quant": "Q4_K_M",
+        "role": "candidate",
+        "temp": "0",
+        "thinking": "off"
       }
     },
     {
@@ -4166,6 +4166,36 @@
     },
     {
       "access_label": "local",
+      "base_url": "./public-bundles/results-bake-off-qwen35a3b-mxfp4-remote-Qwen3.6-35B-A3B-MXFP4_MOE.gguf-87696c77ee92/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 12.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 4.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.391304347826087,
+        0.7307692307692307
+      ],
+      "id": "34t-559c010f",
+      "label": "Qwen3.6-35B-A3B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 4,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "engine": "llama.cpp",
+        "placement": "remote"
+      }
+    },
+    {
+      "access_label": "local",
       "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-nvfp4-int8kv-local-parallel-w16-20261210-30709cecd6cc/",
       "billing": "local",
       "current": true,
@@ -4201,33 +4231,28 @@
       }
     },
     {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwen35a3b-mxfp4-remote-Qwen3.6-35B-A3B-MXFP4_MOE.gguf-87696c77ee92/",
-      "billing": "local",
+      "access_label": "Direct",
+      "base_url": "./public-bundles/results-agy-gemini-3.6-flash-high-0fe5b5229931/",
+      "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 12.0,
+        "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 4.0,
+        "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "headline_range": [
-        0.391304347826087,
-        0.7307692307692307
-      ],
       "id": "34t-559c010f",
-      "label": "Qwen3.6-35B-A3B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 4,
-      "operator": "自架",
-      "operator_url": "",
+      "label": "gemini-3.6-flash-high · Direct",
+      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
+      "n_runs": 1,
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
       "tags": {
-        "engine": "llama.cpp",
-        "placement": "remote"
+        "engine": "n/a"
       }
     },
     {
@@ -4335,6 +4360,38 @@
       }
     },
     {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-hy3-iq1m-32k-thinkoff-local-hy3-iq1m-local-cf9e7b68b7a1/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 12.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "hy3-iq1m-32k-thinkoff",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Tencent",
+      "publisher_url": "https://www.tencent.com/en-us/",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "IQ1_M",
+        "role": "candidate",
+        "temp": "0.6",
+        "thinking": "off"
+      }
+    },
+    {
       "access_label": "Direct",
       "base_url": "./public-bundles/results-m21-minimax-32k-MiniMax-M2.1-fc36c1b8e0f5/",
       "billing": "metered",
@@ -4369,40 +4426,8 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-hy3-iq1m-32k-thinkoff-local-hy3-iq1m-local-cf9e7b68b7a1/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-resident-csg20-gvB-nvfp4kv-ve-847c6b337f557ec5-6acc98b77252/",
       "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 12.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "hy3-iq1m-32k-thinkoff",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Tencent",
-      "publisher_url": "https://www.tencent.com/en-us/",
-      "tags": {
-        "draft": "none",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "IQ1_M",
-        "role": "candidate",
-        "temp": "0.6",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/results-agy-gemini-3.6-flash-high-0fe5b5229931/",
-      "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
@@ -4412,33 +4437,8 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "gemini-3.6-flash-high · Direct",
-      "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "cookys",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-b302adba12e1/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 4.0,
-        "maxstep_pct": 24.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CAPPED"
-      },
-      "id": "34t-559c010f",
       "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
@@ -4446,48 +4446,19 @@
       "publisher": "Alibaba",
       "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "none",
-        "effort": "n/a",
-        "engine": "llama.cpp",
+        "draft": "dflash2",
+        "draft_n": "7",
+        "draft_packaging": "sidecar",
+        "draft_quant": "BF16",
+        "effort": "low",
+        "engine": "1cat-vllm-main",
+        "kv": "nvfp4",
         "lineage": "base",
         "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-unsloth-mtp-local-Qwen3.8-27B-Q4_K_M-unsloth-7a1c67711ec0/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 24.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CAPPED"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp-embedded",
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "Q4_K_M",
-        "role": "ab-leg",
-        "temp": "0",
-        "thinking": "off"
+        "quant": "NVFP4",
+        "role": "vendor-settings",
+        "temp": "1.0",
+        "thinking": "on"
       }
     },
     {
@@ -4529,40 +4500,6 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-trimfloor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-e62f05221009/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 24.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CAPPED"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "none",
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
-        "role": "ab-leg",
-        "temp": "0",
-        "thinking": "off",
-        "variant": "trimfloor045"
-      }
-    },
-    {
-      "access_label": "local",
       "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendorinstruct-local-Qwen3.8-27B-NVFP4-c80713493bf1/",
       "billing": "local",
       "current": true,
@@ -4593,6 +4530,39 @@
         "quant": "NVFP4",
         "role": "vendor-settings",
         "temp": "0.7",
+        "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-unsloth-mtp-local-Qwen3.8-27B-Q4_K_M-unsloth-7a1c67711ec0/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 24.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CAPPED"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "mtp-embedded",
+        "effort": "n/a",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "Q4_K_M",
+        "role": "ab-leg",
+        "temp": "0",
         "thinking": "off"
       }
     },
@@ -4637,19 +4607,19 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-resident-csg20-gvB-nvfp4kv-ve-847c6b337f557ec5-6acc98b77252/",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-b302adba12e1/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
+        "infra_pct": 4.0,
+        "maxstep_pct": 24.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
-        "verdict": "CLEAN"
+        "verdict": "CAPPED"
       },
       "id": "34t-559c010f",
       "label": "Qwen3.8-27B",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
@@ -4657,19 +4627,49 @@
       "publisher": "Alibaba",
       "publisher_url": "https://qwen.ai/",
       "tags": {
-        "draft": "dflash2",
-        "draft_n": "7",
-        "draft_packaging": "sidecar",
-        "draft_quant": "BF16",
-        "effort": "low",
-        "engine": "1cat-vllm-main",
-        "kv": "nvfp4",
+        "draft": "none",
+        "effort": "n/a",
+        "engine": "llama.cpp",
         "lineage": "base",
         "placement": "local",
-        "quant": "NVFP4",
-        "role": "vendor-settings",
-        "temp": "1.0",
-        "thinking": "on"
+        "quant": "UD-Q4_K_XL",
+        "role": "candidate",
+        "temp": "0",
+        "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-trimfloor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-e62f05221009/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 24.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CAPPED"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.8-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "none",
+        "effort": "n/a",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL",
+        "role": "ab-leg",
+        "temp": "0",
+        "thinking": "off",
+        "variant": "trimfloor045"
       }
     },
     {
@@ -4810,6 +4810,72 @@
       }
     },
     {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-huihui-mtp-runswe-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-1f9f1aa6a06c/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 4.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.6-27B · huihui",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "mtp",
+        "effort": "n/a",
+        "engine": "llama.cpp",
+        "lineage": "abliterated",
+        "placement": "local",
+        "quant": "Q4_K",
+        "role": "candidate",
+        "temp": "0",
+        "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-laguna-xs21-bf16-256k-vllm-local-laguna-0afb5635e342/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 4.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Laguna XS 2.1",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Poolside",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "effort": "xhigh",
+        "engine": "vllm",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "BF16",
+        "role": "candidate",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
       "access_label": "Direct",
       "base_url": "./public-bundles/results-m27-highspeed-minimax-32k-MiniMax-M2.7-highspeed-28a1646b309f/",
       "billing": "metered",
@@ -4876,32 +4942,32 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-huihui-mtp-runswe-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-1f9f1aa6a06c/",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-mtp-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-00942b4fbe65/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
+        "infra_pct": 4.0,
+        "maxstep_pct": 28.0,
         "noop_pct": 0.0,
-        "trunc_pct": 4.0,
-        "verdict": "CLEAN"
+        "trunc_pct": 0.0,
+        "verdict": "CAPPED"
       },
       "id": "34t-559c010f",
-      "label": "Qwen3.6-27B · huihui",
+      "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
       "tags": {
         "draft": "mtp",
         "effort": "n/a",
         "engine": "llama.cpp",
-        "lineage": "abliterated",
+        "lineage": "base",
         "placement": "local",
-        "quant": "Q4_K",
+        "quant": "UD-Q4_K_XL",
         "role": "candidate",
         "temp": "0",
         "thinking": "off"
@@ -4935,72 +5001,6 @@
         "lineage": "base",
         "placement": "local",
         "quant": "Q4_K_M",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-laguna-xs21-bf16-256k-vllm-local-laguna-0afb5635e342/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 4.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Laguna XS 2.1",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Poolside",
-      "publisher_url": "",
-      "tags": {
-        "draft": "none",
-        "effort": "xhigh",
-        "engine": "vllm",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "BF16",
-        "role": "candidate",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-mtp-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-00942b4fbe65/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 4.0,
-        "maxstep_pct": 28.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CAPPED"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.8-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "mtp",
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL",
         "role": "candidate",
         "temp": "0",
         "thinking": "off"
@@ -5137,39 +5137,6 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen36-27b-nvfp4-unsloth-128k-thinkoff-local-qwen36-27b-nvfp4-unsloth-local-73e20680a6c4/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 4.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "qwen36-27b-nvfp4-unsloth-128k-thinkoff",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "none",
-        "effort": "n/a",
-        "engine": "vllm",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "candidate",
-        "temp": "0.7",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
       "base_url": "./public-bundles/results-qwen3.6-35b-a3b-mtp-runswe-local-Qwen3.6-35B-A3B-UD-IQ4_XS.gguf-700bf69f1b24/",
       "billing": "local",
       "current": true,
@@ -5231,6 +5198,39 @@
         "quant": "Q4_K_M",
         "role": "ab-leg",
         "temp": "0",
+        "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen36-27b-nvfp4-unsloth-128k-thinkoff-local-qwen36-27b-nvfp4-unsloth-local-73e20680a6c4/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 4.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "qwen36-27b-nvfp4-unsloth-128k-thinkoff",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "effort": "n/a",
+        "engine": "vllm",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "candidate",
+        "temp": "0.7",
         "thinking": "off"
       }
     },
@@ -5709,37 +5709,6 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-control-qwen36-27b-dflash-local-Qwen3.6-27B-Abliterated-Hereti-d5b7e19c4f8f27f3-3538b61940bc/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 46.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CAPPED"
-      },
-      "id": "34t-559c010f",
-      "label": "Qwen3.6-27B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
-      "tags": {
-        "draft": "dflash",
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "placement": "local",
-        "role": "control",
-        "temp": "0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
       "base_url": "./public-bundles/results-bake-off-control-base-no-heretic-Qwen3.6-27B-Q4_K_M.gguf-b06d9515703a/",
       "billing": "local",
       "current": true,
@@ -5763,6 +5732,37 @@
         "effort": "n/a",
         "engine": "llama.cpp",
         "lineage": "heretic",
+        "placement": "local",
+        "role": "control",
+        "temp": "0",
+        "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-bake-off-control-qwen36-27b-dflash-local-Qwen3.6-27B-Abliterated-Hereti-d5b7e19c4f8f27f3-3538b61940bc/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 46.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CAPPED"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3.6-27B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "draft": "dflash",
+        "effort": "n/a",
+        "engine": "llama.cpp",
         "placement": "local",
         "role": "control",
         "temp": "0",
@@ -5892,39 +5892,6 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nemotron-cascade-2-30b-a3b-bf16-128k-local-openhands-prequal-nemotron-c-12f285f55f2dabbf-f7405a7554d7/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Nemotron Cascade 2 30B-A3B",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "NVIDIA",
-      "publisher_url": "https://www.nvidia.com/en-us/ai/",
-      "tags": {
-        "draft": "none",
-        "effort": "xhigh",
-        "engine": "vllm",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "BF16",
-        "role": "probe",
-        "temp": "1.0",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
       "base_url": "./public-bundles/results-agents-a1-q4km-64k-local-Agents-A1-Q4_K_M-9010899fb1b3/",
       "billing": "local",
       "current": true,
@@ -5954,6 +5921,39 @@
         "role": "candidate",
         "temp": "0",
         "thinking": "off"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-nemotron-cascade-2-30b-a3b-bf16-128k-local-openhands-prequal-nemotron-c-12f285f55f2dabbf-f7405a7554d7/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Nemotron Cascade 2 30B-A3B",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "NVIDIA",
+      "publisher_url": "https://www.nvidia.com/en-us/ai/",
+      "tags": {
+        "draft": "none",
+        "effort": "xhigh",
+        "engine": "vllm",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "BF16",
+        "role": "probe",
+        "temp": "1.0",
+        "thinking": "on"
       }
     },
     {
@@ -6053,34 +6053,34 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nex-n2-pro-iq3xxs-64k-local-prequal-nex-n2-pro-local-34a8cc919a4c/",
+      "base_url": "./public-bundles/results-gemma-4-31b-dflash-turbo3-local-gemma-4-31B-it-IQ4_XS.gguf-ec4a15074e94/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 0.0,
+        "infra_pct": 4.2,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
+        "trunc_pct": 42.0,
+        "verdict": "CAPPED"
       },
       "id": "34t-559c010f",
-      "label": "Nex-N2-Pro",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "label": "gemma-4-31b-dflash-turbo3",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Nex AGI",
-      "publisher_url": "https://huggingface.co/nex-agi",
+      "publisher": "",
+      "publisher_url": "",
       "tags": {
-        "draft": "none",
+        "draft": "dflash",
         "effort": "n/a",
         "engine": "llama.cpp",
-        "lineage": "base",
+        "lineage": "gemma4-dense-31b",
         "placement": "local",
-        "quant": "IQ3_XXS",
-        "role": "probe",
-        "temp": "0",
+        "quant": "IQ4_XS",
+        "role": "candidate",
+        "temp": "1.0",
         "thinking": "off"
       }
     },
@@ -6119,34 +6119,34 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-gemma-4-31b-dflash-turbo3-local-gemma-4-31B-it-IQ4_XS.gguf-ec4a15074e94/",
+      "base_url": "./public-bundles/results-nex-n2-pro-iq3xxs-64k-local-prequal-nex-n2-pro-local-34a8cc919a4c/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 4.2,
+        "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 42.0,
-        "verdict": "CAPPED"
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "gemma-4-31b-dflash-turbo3",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "label": "Nex-N2-Pro",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
+      "publisher": "Nex AGI",
+      "publisher_url": "https://huggingface.co/nex-agi",
       "tags": {
-        "draft": "dflash",
+        "draft": "none",
         "effort": "n/a",
         "engine": "llama.cpp",
-        "lineage": "gemma4-dense-31b",
+        "lineage": "base",
         "placement": "local",
-        "quant": "IQ4_XS",
-        "role": "candidate",
-        "temp": "1.0",
+        "quant": "IQ3_XXS",
+        "role": "probe",
+        "temp": "0",
         "thinking": "off"
       }
     },
@@ -6284,39 +6284,6 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nex-n2-pro-iq2m-64k-local-prequal-nex-n2-pro-local-27b476ca37fd/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "Nex-N2-Pro",
-      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Nex AGI",
-      "publisher_url": "https://huggingface.co/nex-agi",
-      "tags": {
-        "draft": "none",
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "IQ2_M",
-        "role": "probe",
-        "temp": "0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
       "base_url": "./public-bundles/results-nemotron-cascade-2-30b-a3b-bf16-128k-local-prequal-nemotron-cascade-2-30b-a3b-local-5904f14cd16a/",
       "billing": "local",
       "current": true,
@@ -6346,6 +6313,39 @@
         "role": "probe",
         "temp": "1.0",
         "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-nex-n2-pro-iq2m-64k-local-prequal-nex-n2-pro-local-27b476ca37fd/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "Nex-N2-Pro",
+      "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Nex AGI",
+      "publisher_url": "https://huggingface.co/nex-agi",
+      "tags": {
+        "draft": "none",
+        "effort": "n/a",
+        "engine": "llama.cpp",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "IQ2_M",
+        "role": "probe",
+        "temp": "0",
+        "thinking": "off"
       }
     },
     {
@@ -6514,6 +6514,32 @@
     },
     {
       "access_label": "local",
+      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3-30b-a3b-ee4c505-qwen3-30b-a3b-instruct-2507-54ffe71ff227/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 16.0,
+        "noop_pct": 12.0,
+        "trunc_pct": 20.0,
+        "verdict": "CAPPED"
+      },
+      "id": "34t-559c010f",
+      "label": "Qwen3-30B-A3B",
+      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Alibaba",
+      "publisher_url": "https://qwen.ai/",
+      "tags": {
+        "engine": "llama.cpp",
+        "placement": "local"
+      }
+    },
+    {
+      "access_label": "local",
       "base_url": "./public-bundles/results-vibethinker-3b-local-VibeThinker-3B.Q8_0.gguf-c74798290cf1/",
       "billing": "local",
       "current": true,
@@ -6541,28 +6567,35 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3-30b-a3b-ee4c505-qwen3-30b-a3b-instruct-2507-54ffe71ff227/",
+      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-thinkoff-local-gemma-4-12b-it-Q4_K_M.gguf-e47c941c1f2c/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 16.0,
-        "noop_pct": 12.0,
-        "trunc_pct": 20.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 50.0,
         "verdict": "CAPPED"
       },
+      "headline_range": [
+        0.0,
+        0.043478260869565216
+      ],
       "id": "34t-559c010f",
-      "label": "Qwen3-30B-A3B",
-      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
-      "n_runs": 1,
+      "label": "Gemma-4-12B",
+      "machine": "1×RTX 4090 (Ada, sm_89)",
+      "n_runs": 2,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Alibaba",
-      "publisher_url": "https://qwen.ai/",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
       "tags": {
+        "effort": "n/a",
         "engine": "llama.cpp",
-        "placement": "local"
+        "placement": "local",
+        "temp": "1.0",
+        "thinking": "off"
       }
     },
     {
@@ -6657,62 +6690,38 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-thinkoff-local-gemma-4-12b-it-Q4_K_M.gguf-e47c941c1f2c/",
+      "base_url": "./public-bundles/results-devstral2-24b-thinkoff-local-Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf-7fa2361e6e17/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 50.0,
-        "verdict": "CAPPED"
-      },
-      "headline_range": [
-        0.0,
-        0.043478260869565216
-      ],
-      "id": "34t-559c010f",
-      "label": "Gemma-4-12B",
-      "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 2,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "effort": "n/a",
-        "engine": "llama.cpp",
-        "placement": "local",
-        "temp": "1.0",
-        "thinking": "off"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-vibethinker-3b-local-vibethinker-3b-c56cf4b1524e/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 52.0,
+        "maxstep_pct": 100.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
+      "headline_range": [
+        0.0,
+        1.0
+      ],
       "id": "34t-559c010f",
-      "label": "VibeThinker-3B",
+      "label": "devstral2-24b-thinkoff",
       "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 1,
+      "n_runs": 3,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "Weibo",
+      "publisher": "",
       "publisher_url": "",
       "tags": {
+        "draft": "none",
         "engine": "llama.cpp",
+        "lineage": "base",
         "placement": "local",
-        "temp": "1.0"
+        "quant": "Q4_K_M",
+        "role": "candidate",
+        "temp": "0",
+        "thinking": "off"
       }
     },
     {
@@ -6817,43 +6826,34 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-devstral2-24b-thinkoff-local-Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf-7fa2361e6e17/",
+      "base_url": "./public-bundles/results-vibethinker-3b-local-vibethinker-3b-c56cf4b1524e/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 100.0,
+        "maxstep_pct": 52.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "headline_range": [
-        0.0,
-        1.0
-      ],
       "id": "34t-559c010f",
-      "label": "devstral2-24b-thinkoff",
+      "label": "VibeThinker-3B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
-      "n_runs": 3,
+      "n_runs": 1,
       "operator": "自架",
       "operator_url": "",
       "owner": "cookys",
-      "publisher": "",
+      "publisher": "Weibo",
       "publisher_url": "",
       "tags": {
-        "draft": "none",
         "engine": "llama.cpp",
-        "lineage": "base",
         "placement": "local",
-        "quant": "Q4_K_M",
-        "role": "candidate",
-        "temp": "0",
-        "thinking": "off"
+        "temp": "1.0"
       }
     }
   ],
   "comparable_min": 31,
-  "content_digest": "5c90a07d5f2022136550f51783ba8d1999fcea1d7610931eccd2176f3b043867",
+  "content_digest": "2310e79ae7fa5a1b79761719bf36c0709da59e2afe87135840c7f54c6e7327f7",
   "current_exam": "34t-559c010f",
   "current_exam_label": "cookys-frontier v1.1.1",
   "current_exam_n_tasks": 34,
@@ -6915,7 +6915,7 @@
       "version": "34t-199acc57"
     }
   ],
-  "generated_at": "2026-12-10T12:24:23Z",
+  "generated_at": "2026-12-10T12:45:35Z",
   "n_canon": 34,
   "n_exam": 34,
   "schema_version": "dashboard_public_bundle_feed.v1",

@@ -15,6 +15,7 @@ import {
   modelRegistry,
   fleetMachines,
   depthFindings,
+  concurrencyRecords,
   scorecardSweMeta,
 } from '@/lib/store'
 import { machineExplorerBoards, benchBoards, codingHarnessRows, benchVsRealRows, benchVsRealSummary, sortHarnessRows, type HarnessSortKey } from '@/lib/speedFrontier'
@@ -106,6 +107,42 @@ const machineInfo = (profile: string): string | null => {
 const goModel = (canonical: string) => router.push(`/v1/model/${encodeURIComponent(canonical)}`)
 
 const bench = computed(() => benchBoards(dashboardRecords.value))
+
+// Machines that only have raw bench rows (no SWE exam cells) — their board is
+// not reachable through the machine explorer, so list them explicitly.
+const benchOnlyBoards = computed(() => {
+  const coveredMachines = localBoards.value.map((b) => b.machine)
+  return bench.value.filter((board) => {
+    if (board.profile === '—') return false
+    const bt = machineTokens(board.profile)
+    return !coveredMachines.some((m) => {
+      if (board.profile === m) return true
+      const mt = machineTokens(m)
+      for (const t of bt) if (mt.has(t)) return true
+      return false
+    })
+  })
+})
+
+// Concurrent-serving receipts grouped by machine (newest first per group).
+const concurrencyGroups = computed(() => {
+  const groups = new Map<string, typeof concurrencyRecords.value>()
+  for (const r of concurrencyRecords.value) {
+    const key = r.machine ?? '—'
+    const arr = groups.get(key) ?? []
+    arr.push(r)
+    groups.set(key, arr)
+  }
+  return Array.from(groups.entries())
+    .map(([machine, rows]) => ({
+      machine,
+      rows: [...rows].sort((a, b) =>
+        (b.date ?? '').localeCompare(a.date ?? '') ||
+        (b.concurrency ?? 0) - (a.concurrency ?? 0) ||
+        (b.total_tok_s ?? 0) - (a.total_tok_s ?? 0)),
+    }))
+    .sort((a, b) => b.rows.length - a.rows.length)
+})
 
 const activeBenchBoard = computed(() => {
   if (!activeLocalBoard.value) return null
@@ -590,6 +627,42 @@ const METRICS = [
             </table>
           </div>
         </details>
+        <details
+          v-for="board in benchOnlyBoards"
+          :key="board.profile"
+          class="group rounded-xl border border-border bg-card"
+        >
+          <summary class="flex items-center gap-2 cursor-pointer select-none p-3.5 text-xs font-semibold hover:text-brand list-none">
+            <ChevronDown class="h-3.5 w-3.5 transition-transform group-open:rotate-180 shrink-0" />
+            <Gauge class="h-3.5 w-3.5 shrink-0" />
+            {{ zh ? `其他量測機器：${board.profile}（${board.rows.length} 筆 tg128，無實戰考卷）` : `Other measured machines: ${board.profile} (${board.rows.length} tg128 rows, no exam runs)` }}
+            <span class="ml-auto text-[10px] text-muted-foreground font-mono font-normal">
+              {{ zh ? '上限值' : 'ceiling' }} {{ board.maxTg.toFixed(0) }} tok/s
+            </span>
+          </summary>
+          <div class="px-3.5 pb-3.5 overflow-x-auto">
+            <table class="w-full text-xs min-w-[560px]">
+              <thead class="text-[10px] text-muted-foreground border-b border-border/60">
+                <tr>
+                  <th class="py-1.5 text-left">{{ zh ? '權重檔' : 'Weights' }}</th>
+                  <th class="py-1.5 text-left hidden sm:table-cell">{{ zh ? '引擎' : 'Engine' }}</th>
+                  <th class="py-1.5 text-right">pp512</th>
+                  <th class="py-1.5 text-right">tg128</th>
+                  <th class="py-1.5 text-left hidden md:table-cell">{{ zh ? '日期' : 'date' }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(r, i) in board.rows" :key="board.profile + i" class="border-b border-border/30 last:border-0">
+                  <td class="py-1.5 font-mono truncate max-w-[220px]" :title="r.model_alias">{{ r.model_alias }}</td>
+                  <td class="py-1.5 font-mono text-muted-foreground hidden sm:table-cell">{{ r.engine ?? '—' }}</td>
+                  <td class="py-1.5 text-right font-mono">{{ r.pp512_tps != null ? r.pp512_tps.toFixed(0) : '—' }}</td>
+                  <td class="py-1.5 text-right font-mono font-bold">{{ r.tg128_tps!.toFixed(1) }}</td>
+                  <td class="py-1.5 font-mono text-muted-foreground hidden md:table-cell">{{ r.timestamp?.slice(0, 10) ?? '—' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </template>
       <p v-else class="text-sm text-muted-foreground">{{ zh ? '這份 snapshot 沒有本地實戰速度量測。' : 'No local real-workload measurements in this snapshot.' }}</p>
     </section>
@@ -621,6 +694,55 @@ const METRICS = [
               </div>
             </div>
             <p v-if="g.note" class="text-[10px] text-muted-foreground leading-relaxed">{{ g.note }}</p>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+
+    <!-- Concurrent-serving throughput receipts -->
+    <section v-if="concurrencyGroups.length" class="space-y-2">
+      <h3 class="text-sm font-bold">
+        {{ zh ? '併發服務吞吐（多路同時跑）' : 'Concurrent serving throughput' }}
+      </h3>
+      <p class="text-xs text-muted-foreground max-w-2xl leading-relaxed">
+        {{ zh
+          ? '同一台機器同時服務多路長 context 時量到的總吞吐與單流速度——決定一張卡（或一台機）能同時餵飽幾路。'
+          : 'Aggregate throughput and per-stream speed while one machine serves many concurrent long-context streams — how many streams a box can feed at once.' }}
+      </p>
+      <div class="space-y-3">
+        <Card v-for="g in concurrencyGroups" :key="g.machine">
+          <CardContent class="p-4 space-y-2">
+            <div class="font-mono text-xs font-semibold">{{ g.machine }}<span class="ml-2 text-[10px] text-muted-foreground font-normal">{{ g.rows.length }} {{ zh ? '筆' : 'rows' }}</span></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs min-w-[680px]">
+                <thead class="text-[10px] text-muted-foreground border-b border-border/60">
+                  <tr>
+                    <th class="py-1.5 text-left">{{ zh ? '模型' : 'Model' }}</th>
+                    <th class="py-1.5 text-left hidden sm:table-cell">{{ zh ? '引擎' : 'Engine' }}</th>
+                    <th class="py-1.5 text-right">{{ zh ? '併發' : 'conc' }}</th>
+                    <th class="py-1.5 text-right hidden sm:table-cell">{{ zh ? 'context' : 'ctx' }}</th>
+                    <th class="py-1.5 text-right">{{ zh ? '總和 tok/s' : 'total tok/s' }}</th>
+                    <th class="py-1.5 text-right hidden sm:table-cell">{{ zh ? '單流 tok/s' : 'per stream' }}</th>
+                    <th class="py-1.5 text-right hidden lg:table-cell">TTFT</th>
+                    <th class="py-1.5 text-left hidden md:table-cell">{{ zh ? '日期' : 'date' }}</th>
+                    <th class="py-1.5 text-left hidden lg:table-cell">sha16</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(r, i) in g.rows" :key="g.machine + i" class="border-b border-border/30 last:border-0">
+                    <td class="py-1.5 font-mono truncate max-w-[180px]" :title="r.model ?? undefined">{{ r.model ?? '—' }}</td>
+                    <td class="py-1.5 font-mono text-muted-foreground hidden sm:table-cell">{{ r.engine ?? '—' }}</td>
+                    <td class="py-1.5 text-right font-mono">{{ r.concurrency ?? '—' }}</td>
+                    <td class="py-1.5 text-right font-mono hidden sm:table-cell">{{ r.ctx != null ? `${Math.round(r.ctx / 1000)}K` : '—' }}</td>
+                    <td class="py-1.5 text-right font-mono font-bold">{{ r.total_tok_s != null ? r.total_tok_s.toFixed(1) : '—' }}</td>
+                    <td class="py-1.5 text-right font-mono hidden sm:table-cell">{{ r.per_stream_tok_s != null ? r.per_stream_tok_s.toFixed(1) : '—' }}</td>
+                    <td class="py-1.5 text-right font-mono hidden lg:table-cell">{{ r.ttft_ms != null ? `${r.ttft_ms.toFixed(0)}ms` : '—' }}</td>
+                    <td class="py-1.5 font-mono text-muted-foreground hidden md:table-cell">{{ r.date ?? '—' }}</td>
+                    <td class="py-1.5 font-mono text-muted-foreground hidden lg:table-cell" :title="r.source_sha16 ?? undefined">{{ r.source_sha16 ?? '—' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </CardContent>
         </Card>
       </div>

@@ -158,6 +158,20 @@ export interface DepthFinding {
   source: string | null
 }
 
+/** Concurrent-serving throughput receipt (multi-stream total + per-stream tok/s). */
+export interface ConcurrencyRecord {
+  model: string | null
+  engine: string | null
+  machine: string | null
+  concurrency: number | null
+  ctx: number | null
+  total_tok_s: number | null
+  per_stream_tok_s: number | null
+  ttft_ms: number | null
+  date: string | null
+  source_sha16: string | null
+}
+
 /** Speculative-decoding verdict row (real measured speedups, wins AND losses). */
 export interface SpecDecodeFinding {
   machine: string | null
@@ -185,6 +199,7 @@ export interface PublicBundleDashboardProjection extends PublicBundleScorecardPr
   findings: Finding[]
   depthFindings: DepthFinding[]
   specDecodeFindings: SpecDecodeFinding[]
+  concurrencyRecords: ConcurrencyRecord[]
   /** Task id → domain id map for the exam bank (drives the per-task matrix layer). */
   taskDomains: Record<string, string>
 }
@@ -1129,6 +1144,22 @@ function normalizeSpecDecodeFindings(raw: unknown): SpecDecodeFinding[] {
   }))
 }
 
+function normalizeConcurrencyRecords(raw: unknown): ConcurrencyRecord[] {
+  if (!Array.isArray(raw)) return []
+  return raw.filter(isObject).map((r): ConcurrencyRecord => ({
+    model: stringOrNull(r.model),
+    engine: stringOrNull(r.engine),
+    machine: stringOrNull(r.machine),
+    concurrency: finiteNumberOrNull(r.concurrency),
+    ctx: finiteNumberOrNull(r.ctx),
+    total_tok_s: finiteNumberOrNull(r.total_tok_s),
+    per_stream_tok_s: finiteNumberOrNull(r.per_stream_tok_s),
+    ttft_ms: finiteNumberOrNull(r.ttft_ms),
+    date: stringOrNull(r.date),
+    source_sha16: stringOrNull(r.source_sha16),
+  }))
+}
+
 function normalizeSpeedRecords(raw: unknown): SpeedRecord[] {
   if (!Array.isArray(raw)) return []
   return raw.filter(isObject).map((r) => r as unknown as SpeedRecord)
@@ -1214,6 +1245,7 @@ export async function loadPublicBundleDashboardFeed(
     findings: [] as Finding[],
     depthFindings: [] as DepthFinding[],
     specDecodeFindings: [] as SpecDecodeFinding[],
+    concurrencyRecords: [] as ConcurrencyRecord[],
   }
   const snapshotRaw = await fetchPublicJson<unknown>(snapshotUrl, { missingOk: true })
   if (!snapshotRaw) {
@@ -1243,6 +1275,7 @@ export async function loadPublicBundleDashboardFeed(
     findings: normalizeFindings(snapshot.findings),
     depthFindings: normalizeDepthFindings(snapshot.depth_findings),
     specDecodeFindings: normalizeSpecDecodeFindings(snapshot.spec_decode_findings),
+    concurrencyRecords: normalizeConcurrencyRecords(snapshot.concurrency_records),
   }
   const snapshotSpeedRecords = normalizeSpeedRecords(snapshot.speed_records)
   const feed = normalizeFeedEntries(snapshot.feed)

@@ -4,6 +4,7 @@ import {
   fetchPublicJson,
   resolvePublicPath,
   type DepthFinding,
+  type ConcurrencyRecord,
   type Finding,
   type FleetMachine,
   type RegistryModel,
@@ -409,6 +410,7 @@ export const runConfigs = ref<RunConfig[]>([])
 export const findings = ref<Finding[]>([])
 export const depthFindings = ref<DepthFinding[]>([])
 export const specDecodeFindings = ref<SpecDecodeFinding[]>([])
+export const concurrencyRecords = ref<ConcurrencyRecord[]>([])
 /** Task id → domain id for the exam bank (drives per-task derivations). */
 export const taskDomains = ref<Record<string, string>>({})
 export const speedLoading = ref<boolean>(true)
@@ -498,6 +500,7 @@ export async function loadAllData() {
     findings.value = publicDashboard.findings
     depthFindings.value = publicDashboard.depthFindings
     specDecodeFindings.value = publicDashboard.specDecodeFindings
+    concurrencyRecords.value = publicDashboard.concurrencyRecords
     taskDomains.value = publicDashboard.taskDomains
     generatedAt.value = publicDashboard.generatedAt
     nowMs.value = generatedAt.value ? Date.parse(generatedAt.value) || Date.now() : Date.now()
@@ -533,6 +536,7 @@ export async function loadAllData() {
     findings.value = []
     depthFindings.value = []
     specDecodeFindings.value = []
+    concurrencyRecords.value = []
     taskDomains.value = {}
     qualificationFeed.value = null
     generatedAt.value = null

@@ -9145,10 +9145,41 @@
         "temp": "1.0",
         "thinking": "on"
       }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-30010-Qwen4-35B-A3B-b44941627ef3/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "qwen4-35b-a3b-basalt-30010",
+      "machine": "dell-c4140",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "basalt-0.7.2",
+        "lineage": "qwen4exp",
+        "placement": "remote-local",
+        "quant": "service-native",
+        "role": "implementer-qual",
+        "thinking": "on"
+      }
     }
   ],
   "comparable_min": 31,
-  "content_digest": "b5d19ebcd2a34c4b92702e7264e9fa6b80faf8f9bf1bedbd6fcd27e34d35c924",
+  "content_digest": "d6565bef175e509f2a396c2474f0775431bb305dbe567a7f4b79e7f61560d72c",
   "current_exam": "34t-5da1edf9",
   "current_exam_label": "cookys-frontier v1.1.2",
   "current_exam_n_tasks": 34,
@@ -9210,7 +9241,7 @@
       "version": "34t-199acc57"
     }
   ],
-  "generated_at": "2026-12-10T00:17:06Z",
+  "generated_at": "2026-12-10T08:10:12Z",
   "n_canon": 34,
   "n_exam": 34,
   "schema_version": "dashboard_public_bundle_feed.v1",

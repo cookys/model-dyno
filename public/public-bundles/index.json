@@ -6852,8 +6852,8 @@
       }
     },
     {
-      "access_label": "Grok",
-      "base_url": "./public-bundles/grok-4.5-baf7326ca6bc/",
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gemini-3.1-pro-c0d021132d9e/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -6864,71 +6864,20 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "grok-4.5 · Grok",
+      "label": "gemini-3.1-pro · Direct",
       "n_runs": 1,
-      "operator": "xAI",
-      "operator_url": "https://x.ai/",
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
       "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-07-31 basis=sourced source=https://docs.x.ai/developers/models/grok-4.5",
-      "publisher": "xAI",
-      "publisher_url": "https://x.ai/",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
       "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Kimi Code",
-      "base_url": "./public-bundles/kimi-k2.8-preview-high-3c2f862830e2/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "kimi-k2.8-preview · Kimi Code",
-      "n_runs": 1,
-      "operator": "Moonshot",
-      "operator_url": "https://platform.moonshot.ai/",
-      "owner": "?",
-      "publisher": "Moonshot",
-      "publisher_url": "https://platform.moonshot.ai/",
-      "tags": {
-        "effort": "high",
         "engine": "n/a"
       }
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/opus-5.5-low-3d45fd8b069b/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "opus-5.5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "effort": "low",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt5.6-luna-20ea34e83c3c/",
+      "base_url": "./public-bundles/agy-gemini-3.5-flash-d1263b2f955d/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -6939,14 +6888,85 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "gpt-5.6-luna · Codex",
+      "label": "gemini-3.5-flash · Direct",
       "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
       "owner": "?",
-      "price_provenance": "model-economics.toml per-record pricing over 2 entries: effective=2026-07-09 basis=sourced source=https://simonwillison.net/2026/Jul/9/gpt-5-6/ | effective=2026-07-30 basis=sourced source=https://www.eesel.ai/blog/gpt-5-6-pricing",
-      "publisher": "",
-      "publisher_url": "",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gemini-3.7-flash-high-2fd5430b4d71/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 3.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gemini-3.7-flash-high · Direct",
+      "n_runs": 1,
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gemini-3.7-flash-low-002d5b29d382/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gemini-3.7-flash-low · Direct",
+      "n_runs": 1,
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gemini-3.7-flash-medium-e2d0eddd49bd/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gemini-3.7-flash-medium · Direct",
+      "n_runs": 1,
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
       "tags": {
         "engine": "n/a"
       }
@@ -6977,8 +6997,57 @@
       }
     },
     {
-      "access_label": "Grok",
-      "base_url": "./public-bundles/grok-4.6-low-jailtc-77634a4485e3/",
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gemini-3.8-flash-low-d4ee7ab0813e/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 9.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gemini-3.8-flash-low · Direct",
+      "n_runs": 1,
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gemini-3.8-flash-medium-870350945594/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 9.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gemini-3.8-flash-medium · Direct",
+      "n_runs": 1,
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-09-02 basis=sourced source=https://web.archive.org/web/20260902150802/https://ai.google.dev/gemini-api/docs/pricing",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gemini-4-argon-high-8909a9c15bcd/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -6989,16 +7058,649 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "grok-4.6 · Grok",
+      "label": "gemini-4-argon-high · Direct",
+      "n_runs": 1,
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gemini-4-argon-low-4db46633f76a/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gemini-4-argon-low · Direct",
+      "n_runs": 1,
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/agy-gpt-oss-120b-5dbbac687b1d/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-oss-120b · Direct",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "publisher": "OpenAI",
+      "publisher_url": "https://platform.openai.com/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/anthropic-fable-5-0c09f65556f1/",
+      "billing": "metered",
+      "cache_write_pricing": {
+        "records_folded": 34,
+        "records_ttl": 0,
+        "tokens_folded": 1700015,
+        "tokens_ttl": 0
+      },
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "fable-5 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-06-09 basis=sourced source=https://www.anthropic.com/news/claude-fable-5-mythos-5; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing | claude-sonnet-4-6 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing; sub-agent models with no price row, priced at the cell rate: claude-opus-4-8[1m]",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "subagent_rate_fallback": [
+        "claude-opus-4-8[1m]"
+      ],
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/anthropic-haiku-4.5-d22353591337/",
+      "billing": "metered",
+      "cache_write_pricing": {
+        "records_folded": 4,
+        "records_ttl": 30,
+        "tokens_folded": 375710,
+        "tokens_ttl": 1033157
+      },
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "haiku-4.5 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/anthropic-opus-4.8-bc4c11beda51/",
+      "billing": "metered",
+      "cache_write_pricing": {
+        "records_folded": 34,
+        "records_ttl": 0,
+        "tokens_folded": 1300957,
+        "tokens_ttl": 0
+      },
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "opus-4.8 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-05-28 basis=sourced source=https://www.helpnetsecurity.com/2026/05/29/anthropic-claude-opus-4-8/; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/anthropic-opus-5-062379822091/",
+      "billing": "metered",
+      "cache_write_pricing": {
+        "records_folded": 34,
+        "records_ttl": 0,
+        "tokens_folded": 2141696,
+        "tokens_ttl": 0
+      },
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "opus-5 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-07-24 basis=sourced source=https://www.anthropic.com/news/claude-opus-5; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/anthropic-sonnet-4.6-99a87696a24a/",
+      "billing": "metered",
+      "cache_write_pricing": {
+        "records_folded": 5,
+        "records_ttl": 29,
+        "tokens_folded": 376498,
+        "tokens_ttl": 1002552
+      },
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "sonnet-4.6 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/anthropic-sonnet-5-f3dd5f77f91b/",
+      "billing": "metered",
+      "cache_write_pricing": {
+        "records_folded": 34,
+        "records_ttl": 0,
+        "tokens_folded": 1624080,
+        "tokens_ttl": 0
+      },
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "sonnet-5 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-06-30 basis=sourced source=https://www.anthropic.com/news/claude-sonnet-5; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-ebb3a91f6baf/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-5.5 · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-04-24 basis=sourced source=https://openrouter.ai/openai/gpt-5.5",
+      "publisher": "OpenAI",
+      "publisher_url": "https://platform.openai.com/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt5.3-spark-795b0987092b/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-5.3-codex-spark · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt5.6-luna-20ea34e83c3c/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-5.6-luna · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml per-record pricing over 2 entries: effective=2026-07-09 basis=sourced source=https://simonwillison.net/2026/Jul/9/gpt-5-6/ | effective=2026-07-30 basis=sourced source=https://www.eesel.ai/blog/gpt-5-6-pricing",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt5.6-sol-5e5190cfa564/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-5.6-sol · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-07-09 basis=sourced source=https://simonwillison.net/2026/Jul/9/gpt-5-6/",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt5.6-terra-85d84abcb48c/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-5.6-terra · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml per-record pricing over 2 entries: effective=2026-07-09 basis=sourced source=https://simonwillison.net/2026/Jul/9/gpt-5-6/ | effective=2026-07-30 basis=sourced source=https://www.eesel.ai/blog/gpt-5-6-pricing",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt6-astra-high-ae006025482b/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-6-astra · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-10-03 basis=sourced source=https://web.archive.org/web/20261003025052/https://developers.openai.com/api/docs/pricing",
+      "publisher": "OpenAI",
+      "publisher_url": "https://platform.openai.com/docs/models",
+      "tags": {
+        "effort": "high",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt6-astra-low-2bc7e38a54da/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-6-astra · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-10-03 basis=sourced source=https://web.archive.org/web/20261003025052/https://developers.openai.com/api/docs/pricing",
+      "publisher": "OpenAI",
+      "publisher_url": "https://platform.openai.com/docs/models",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt6-luna-low-d33e4bca3f31/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 3.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-6-luna · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-10-03 basis=sourced source=https://web.archive.org/web/20261003025052/https://developers.openai.com/api/docs/pricing",
+      "publisher": "OpenAI",
+      "publisher_url": "https://platform.openai.com/docs/models",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt6-sol-low-a8ae607f234d/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-6-sol · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "publisher": "OpenAI",
+      "publisher_url": "https://platform.openai.com/docs/models",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt6.1-sol-low-2d33c30b72bc/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-6.1-sol · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-09-30 basis=sourced source=https://web.archive.org/web/20260930103048/https://developers.openai.com/api/docs/pricing",
+      "publisher": "OpenAI",
+      "publisher_url": "https://platform.openai.com/docs/models",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/codex-gpt6.1-terra-low-98db7cdaf007/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "gpt-6.1-terra · Codex",
+      "n_runs": 1,
+      "operator": "OpenAI",
+      "operator_url": "https://platform.openai.com/docs/models",
+      "owner": "?",
+      "publisher": "OpenAI",
+      "publisher_url": "https://platform.openai.com/docs/models",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/fable-5.1-high-0a7dc016f1ef/",
+      "billing": "metered",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 3.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "fable-5.1 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "effort": "high",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/fable-5.1-low-7ce13432b0e2/",
+      "billing": "metered",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "fable-5.1 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/gemini-3-flash-preview-6afa520b9f36/",
+      "current": false,
+      "id": "34t-4885e69a",
+      "label": "gemini-3-flash · Direct",
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/gemini-3.1-flash-lite-b3b86e02088a/",
+      "current": false,
+      "id": "34t-4885e69a",
+      "label": "gemini-3.1-flash-lite · Direct",
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/gemini-60acadb289b2/",
+      "current": false,
+      "id": "34t-4885e69a",
+      "label": "gemini-3-pro · Direct",
+      "operator": "Google",
+      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
+      "owner": "?",
+      "publisher": "Google",
+      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Grok",
+      "base_url": "./public-bundles/grok-4.5-baf7326ca6bc/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "grok-4.5 · Grok",
       "n_runs": 1,
       "operator": "xAI",
       "operator_url": "https://x.ai/",
       "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-08-13 basis=sourced source=https://web.archive.org/web/20260813001411/https://docs.x.ai/developers/models/grok-4.6",
+      "price_provenance": "model-economics.toml effective=2026-07-31 basis=sourced source=https://docs.x.ai/developers/models/grok-4.5",
       "publisher": "xAI",
       "publisher_url": "https://x.ai/",
       "tags": {
-        "effort": "low",
         "engine": "n/a"
       }
     },
@@ -7080,39 +7782,8 @@
       }
     },
     {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/anthropic-opus-4.8-bc4c11beda51/",
-      "billing": "metered",
-      "cache_write_pricing": {
-        "records_folded": 34,
-        "records_ttl": 0,
-        "tokens_folded": 1300957,
-        "tokens_ttl": 0
-      },
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "opus-4.8 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-05-28 basis=sourced source=https://www.helpnetsecurity.com/2026/05/29/anthropic-claude-opus-4-8/; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
       "access_label": "Grok",
-      "base_url": "./public-bundles/grok-4.7-high-8af9593664d8/",
+      "base_url": "./public-bundles/grok-4.6-low-jailctl-f25eb247f966/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -7123,33 +7794,7 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "grok-4.7 · Grok",
-      "n_runs": 1,
-      "operator": "xAI",
-      "operator_url": "https://x.ai/",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-10-03 basis=sourced source=https://web.archive.org/web/20260927085923/https://docs.x.ai/developers/models/grok-4.7",
-      "publisher": "xAI",
-      "publisher_url": "https://x.ai/",
-      "tags": {
-        "effort": "high",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Grok",
-      "base_url": "./public-bundles/grok-4.7-build-fast-high-90f5204a0b9d/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "grok-4.7-build-fast · Grok",
+      "label": "grok-4.6 · Grok",
       "n_runs": 1,
       "operator": "xAI",
       "operator_url": "https://x.ai/",
@@ -7157,144 +7802,12 @@
       "publisher": "xAI",
       "publisher_url": "https://x.ai/",
       "tags": {
-        "effort": "high",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/sonnet-5.5-low-d382b3643c66/",
-      "billing": "metered",
-      "cache_write_pricing": {
-        "records_folded": 0,
-        "records_ttl": 34,
-        "tokens_folded": 0,
-        "tokens_ttl": 681883
-      },
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "sonnet-5.5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-10-02 basis=sourced source=https://web.archive.org/web/20261002051605/https://platform.claude.com/docs/en/about-claude/pricing",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "effort": "low",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/fable-5.1-low-7ce13432b0e2/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "fable-5.1 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "effort": "low",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt5.6-terra-85d84abcb48c/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gpt-5.6-terra · Codex",
-      "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml per-record pricing over 2 entries: effective=2026-07-09 basis=sourced source=https://simonwillison.net/2026/Jul/9/gpt-5-6/ | effective=2026-07-30 basis=sourced source=https://www.eesel.ai/blog/gpt-5-6-pricing",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-4-argon-high-8909a9c15bcd/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-4-argon-high · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-ebb3a91f6baf/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gpt-5.5 · Codex",
-      "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-04-24 basis=sourced source=https://openrouter.ai/openai/gpt-5.5",
-      "publisher": "OpenAI",
-      "publisher_url": "https://platform.openai.com/docs/models",
-      "tags": {
         "engine": "n/a"
       }
     },
     {
       "access_label": "Grok",
-      "base_url": "./public-bundles/grok-4.6-xhigh-6f3bfcb8d2d7/",
+      "base_url": "./public-bundles/grok-4.6-low-jailtc-77634a4485e3/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -7314,7 +7827,7 @@
       "publisher": "xAI",
       "publisher_url": "https://x.ai/",
       "tags": {
-        "effort": "xhigh",
+        "effort": "low",
         "engine": "n/a"
       }
     },
@@ -7346,7 +7859,7 @@
     },
     {
       "access_label": "Grok",
-      "base_url": "./public-bundles/grok-composer-2.5-fast-a2ec5012eae9/",
+      "base_url": "./public-bundles/grok-4.6-xhigh-6f3bfcb8d2d7/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -7357,7 +7870,33 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "grok-composer-2.5 · Grok",
+      "label": "grok-4.6 · Grok",
+      "n_runs": 1,
+      "operator": "xAI",
+      "operator_url": "https://x.ai/",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-08-13 basis=sourced source=https://web.archive.org/web/20260813001411/https://docs.x.ai/developers/models/grok-4.6",
+      "publisher": "xAI",
+      "publisher_url": "https://x.ai/",
+      "tags": {
+        "effort": "xhigh",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Grok",
+      "base_url": "./public-bundles/grok-4.7-build-fast-high-90f5204a0b9d/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "grok-4.7-build-fast · Grok",
       "n_runs": 1,
       "operator": "xAI",
       "operator_url": "https://x.ai/",
@@ -7365,68 +7904,13 @@
       "publisher": "xAI",
       "publisher_url": "https://x.ai/",
       "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/anthropic-sonnet-4.6-99a87696a24a/",
-      "billing": "metered",
-      "cache_write_pricing": {
-        "records_folded": 5,
-        "records_ttl": 29,
-        "tokens_folded": 376498,
-        "tokens_ttl": 1002552
-      },
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "sonnet-4.6 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/haiku-5.5-high-afb2c28f7b1e/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "haiku-5.5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
         "effort": "high",
         "engine": "n/a"
       }
     },
     {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt6-astra-high-ae006025482b/",
+      "access_label": "Grok",
+      "base_url": "./public-bundles/grok-4.7-build-fast-low-a6d5f5f76894/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -7437,48 +7921,21 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "gpt-6-astra · Codex",
+      "label": "grok-4.7-build-fast · Grok",
       "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
+      "operator": "xAI",
+      "operator_url": "https://x.ai/",
       "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-10-03 basis=sourced source=https://web.archive.org/web/20261003025052/https://developers.openai.com/api/docs/pricing",
-      "publisher": "OpenAI",
-      "publisher_url": "https://platform.openai.com/docs/models",
-      "tags": {
-        "effort": "high",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt6.1-sol-low-2d33c30b72bc/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gpt-6.1-sol · Codex",
-      "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-09-30 basis=sourced source=https://web.archive.org/web/20260930103048/https://developers.openai.com/api/docs/pricing",
-      "publisher": "OpenAI",
-      "publisher_url": "https://platform.openai.com/docs/models",
+      "publisher": "xAI",
+      "publisher_url": "https://x.ai/",
       "tags": {
         "effort": "low",
         "engine": "n/a"
       }
     },
     {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt6-sol-low-a8ae607f234d/",
+      "access_label": "Grok",
+      "base_url": "./public-bundles/grok-4.7-high-8af9593664d8/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -7489,15 +7946,16 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "gpt-6-sol · Codex",
+      "label": "grok-4.7 · Grok",
       "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
+      "operator": "xAI",
+      "operator_url": "https://x.ai/",
       "owner": "?",
-      "publisher": "OpenAI",
-      "publisher_url": "https://platform.openai.com/docs/models",
+      "price_provenance": "model-economics.toml effective=2026-10-03 basis=sourced source=https://web.archive.org/web/20260927085923/https://docs.x.ai/developers/models/grok-4.7",
+      "publisher": "xAI",
+      "publisher_url": "https://x.ai/",
       "tags": {
-        "effort": "low",
+        "effort": "high",
         "engine": "n/a"
       }
     },
@@ -7529,7 +7987,22 @@
     },
     {
       "access_label": "Grok",
-      "base_url": "./public-bundles/grok-4.7-build-fast-low-a6d5f5f76894/",
+      "base_url": "./public-bundles/grok-build-cef7f062ccb3/",
+      "current": false,
+      "id": "34t-4885e69a",
+      "label": "grok-build · Grok",
+      "operator": "xAI",
+      "operator_url": "https://x.ai/",
+      "owner": "?",
+      "publisher": "xAI",
+      "publisher_url": "https://x.ai/",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Grok",
+      "base_url": "./public-bundles/grok-composer-2.5-fast-a2ec5012eae9/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -7540,7 +8013,7 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "grok-4.7-build-fast · Grok",
+      "label": "grok-composer-2.5 · Grok",
       "n_runs": 1,
       "operator": "xAI",
       "operator_url": "https://x.ai/",
@@ -7548,7 +8021,56 @@
       "publisher": "xAI",
       "publisher_url": "https://x.ai/",
       "tags": {
-        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/haiku-5.5-high-afb2c28f7b1e/",
+      "billing": "metered",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "haiku-5.5 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "effort": "high",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Kimi Code",
+      "base_url": "./public-bundles/kimi-k2.8-preview-high-3c2f862830e2/",
+      "billing": "metered",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "kimi-k2.8-preview · Kimi Code",
+      "n_runs": 1,
+      "operator": "Moonshot",
+      "operator_url": "https://platform.moonshot.ai/",
+      "owner": "?",
+      "publisher": "Moonshot",
+      "publisher_url": "https://platform.moonshot.ai/",
+      "tags": {
+        "effort": "high",
         "engine": "n/a"
       }
     },
@@ -7574,703 +8096,6 @@
       "publisher_url": "https://platform.moonshot.ai/",
       "tags": {
         "effort": "high",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt5.6-sol-5e5190cfa564/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gpt-5.6-sol · Codex",
-      "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-07-09 basis=sourced source=https://simonwillison.net/2026/Jul/9/gpt-5-6/",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-3.7-flash-high-2fd5430b4d71/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-3.7-flash-high · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-3.7-flash-low-002d5b29d382/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-3.7-flash-low · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-4-argon-low-4db46633f76a/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-4-argon-low · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-3.5-flash-d1263b2f955d/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-3.5-flash · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/anthropic-opus-5-062379822091/",
-      "billing": "metered",
-      "cache_write_pricing": {
-        "records_folded": 34,
-        "records_ttl": 0,
-        "tokens_folded": 2141696,
-        "tokens_ttl": 0
-      },
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "opus-5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-07-24 basis=sourced source=https://www.anthropic.com/news/claude-opus-5; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt6.1-terra-low-98db7cdaf007/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gpt-6.1-terra · Codex",
-      "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
-      "owner": "?",
-      "publisher": "OpenAI",
-      "publisher_url": "https://platform.openai.com/docs/models",
-      "tags": {
-        "effort": "low",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt6-astra-low-2bc7e38a54da/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gpt-6-astra · Codex",
-      "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-10-03 basis=sourced source=https://web.archive.org/web/20261003025052/https://developers.openai.com/api/docs/pricing",
-      "publisher": "OpenAI",
-      "publisher_url": "https://platform.openai.com/docs/models",
-      "tags": {
-        "effort": "low",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt6-luna-low-d33e4bca3f31/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gpt-6-luna · Codex",
-      "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-10-03 basis=sourced source=https://web.archive.org/web/20261003025052/https://developers.openai.com/api/docs/pricing",
-      "publisher": "OpenAI",
-      "publisher_url": "https://platform.openai.com/docs/models",
-      "tags": {
-        "effort": "low",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-3.7-flash-medium-e2d0eddd49bd/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-3.7-flash-medium · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/minimax-m3.1-flash-842fd5a3540e/",
-      "billing": "token_plan",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "minimax-m3.1-flash · Direct",
-      "n_runs": 1,
-      "operator": "MiniMax",
-      "operator_url": "https://www.minimax.io/",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-10-19 basis=sourced source=https://platform.minimax.io/docs/guides/pricing-paygo.md",
-      "publisher": "MiniMax",
-      "publisher_url": "https://www.minimax.io/",
-      "tags": {
-        "effort": "high",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/anthropic-fable-5-0c09f65556f1/",
-      "billing": "metered",
-      "cache_write_pricing": {
-        "records_folded": 34,
-        "records_ttl": 0,
-        "tokens_folded": 1700015,
-        "tokens_ttl": 0
-      },
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "fable-5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-06-09 basis=sourced source=https://www.anthropic.com/news/claude-fable-5-mythos-5; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing | claude-sonnet-4-6 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing; sub-agent models with no price row, priced at the cell rate: claude-opus-4-8[1m]",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "subagent_rate_fallback": [
-        "claude-opus-4-8[1m]"
-      ],
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/anthropic-sonnet-5-f3dd5f77f91b/",
-      "billing": "metered",
-      "cache_write_pricing": {
-        "records_folded": 34,
-        "records_ttl": 0,
-        "tokens_folded": 1624080,
-        "tokens_ttl": 0
-      },
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "sonnet-5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml per-record pricing over 1 entries: effective=2026-06-30 basis=sourced source=https://www.anthropic.com/news/claude-sonnet-5; sub-agent models at their own rows: claude-haiku-4-5-20251001 effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/opus-5.5-high-a74ae9e4875d/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "opus-5.5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "effort": "high",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/sonnet-5.5-high-eea10ccad4f9/",
-      "billing": "metered",
-      "cache_write_pricing": {
-        "records_folded": 0,
-        "records_ttl": 34,
-        "tokens_folded": 0,
-        "tokens_ttl": 942429
-      },
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "sonnet-5.5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-10-02 basis=sourced source=https://web.archive.org/web/20261002051605/https://platform.claude.com/docs/en/about-claude/pricing",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "effort": "high",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/meta-muse-spark-1.2-7399ac225ab0/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "muse-spark-1.2 · Direct",
-      "n_runs": 1,
-      "operator": "Meta",
-      "operator_url": "https://developer.meta.com/ai/models/muse-spark/",
-      "owner": "?",
-      "publisher": "Meta",
-      "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "OpenCode",
-      "base_url": "./public-bundles/opencode-muse-spark-1.3-contributor-b32a18f4c6ef/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 5.9,
-        "maxstep_pct": 0.0,
-        "noop_pct": 9.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "muse-spark-1.3 · OpenCode",
-      "n_runs": 1,
-      "operator": "OpenCode",
-      "operator_url": "",
-      "owner": "?",
-      "publisher": "Meta",
-      "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
-      "tags": {
-        "engine": "n/a",
-        "placement": "cloud"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/minimax-m3.1-flash-low-23755eb9bc65/",
-      "billing": "token_plan",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "minimax-m3.1-flash · Direct",
-      "n_runs": 1,
-      "operator": "MiniMax",
-      "operator_url": "https://www.minimax.io/",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-10-19 basis=sourced source=https://platform.minimax.io/docs/guides/pricing-paygo.md",
-      "publisher": "MiniMax",
-      "publisher_url": "https://www.minimax.io/",
-      "tags": {
-        "effort": "low",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-3.8-flash-medium-870350945594/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 9.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-3.8-flash-medium · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-09-02 basis=sourced source=https://web.archive.org/web/20260902150802/https://ai.google.dev/gemini-api/docs/pricing",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/minimax-m3.1-flash-max-7a58971754ac/",
-      "billing": "token_plan",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "minimax-m3.1-flash · Direct",
-      "n_runs": 1,
-      "operator": "MiniMax",
-      "operator_url": "https://www.minimax.io/",
-      "owner": "?",
-      "publisher": "MiniMax",
-      "publisher_url": "https://www.minimax.io/",
-      "tags": {
-        "effort": "max",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/litellm-claude-zai-glm-5.1-befee77f01ae/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "glm-5.1 · Direct",
-      "n_runs": 1,
-      "operator": "Z.AI",
-      "operator_url": "https://z.ai/",
-      "owner": "?",
-      "publisher": "Z.AI",
-      "publisher_url": "https://z.ai/",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/codex-gpt5.3-spark-795b0987092b/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gpt-5.3-codex-spark · Codex",
-      "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
-      "owner": "?",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/fable-5.1-high-0a7dc016f1ef/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "fable-5.1 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "effort": "high",
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/minimax-m3.1-flash-preview-ce42ca639458/",
-      "billing": "token_plan",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "minimax-m3.1-flash-preview · Direct",
-      "n_runs": 1,
-      "operator": "MiniMax",
-      "operator_url": "https://www.minimax.io/",
-      "owner": "?",
-      "publisher": "MiniMax",
-      "publisher_url": "https://www.minimax.io/",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "OpenCode",
-      "base_url": "./public-bundles/opencode-deepseek-v4-pro-770c245b4b1d/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 3.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 9.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "deepseek-v4-pro · OpenCode",
-      "n_runs": 1,
-      "operator": "OpenCode",
-      "operator_url": "",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-04-26 basis=sourced source=https://apidog.com/blog/deepseek-v4-pro-permanent-price-cut/",
-      "publisher": "DeepSeek",
-      "publisher_url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "tags": {
-        "engine": "n/a",
-        "placement": "cloud"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-3.1-pro-c0d021132d9e/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-3.1-pro · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gemini-3.8-flash-low-d4ee7ab0813e/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 9.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "gemini-3.8-flash-low · Direct",
-      "n_runs": 1,
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
         "engine": "n/a"
       }
     },
@@ -8301,32 +8126,6 @@
         "placement": "local",
         "quant": "Q4_K_M",
         "thinking": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/opencode-minimax-m2.5-minimax1p-6eb373a5d88f/",
-      "billing": "metered",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "minimax-m2.5 · Direct",
-      "n_runs": 1,
-      "operator": "MiniMax",
-      "operator_url": "https://www.minimax.io/",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-02-12 basis=sourced source=https://platform.minimax.io/docs/guides/pricing-paygo.md",
-      "publisher": "MiniMax",
-      "publisher_url": "https://www.minimax.io/",
-      "tags": {
-        "engine": "n/a",
-        "placement": "cloud"
       }
     },
     {
@@ -8379,62 +8178,6 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/anthropic-haiku-4.5-d22353591337/",
-      "billing": "metered",
-      "cache_write_pricing": {
-        "records_folded": 4,
-        "records_ttl": 30,
-        "tokens_folded": 375710,
-        "tokens_ttl": 1033157
-      },
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "haiku-4.5 · Direct",
-      "n_runs": 1,
-      "operator": "Anthropic",
-      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "owner": "?",
-      "price_provenance": "model-economics.toml effective=2026-05-04 basis=sourced source=https://web.archive.org/web/20260504111305/https://platform.claude.com/docs/en/about-claude/pricing",
-      "publisher": "Anthropic",
-      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "OpenCode Free",
-      "base_url": "./public-bundles/opencode-big-pickle-a001981ba574/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 3.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "big-pickle · OpenCode Free",
-      "n_runs": 1,
-      "operator": "OpenCode",
-      "operator_url": "",
-      "owner": "?",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "engine": "n/a",
-        "placement": "cloud"
-      }
-    },
-    {
-      "access_label": "Direct",
       "base_url": "./public-bundles/litellm-claude-minimax-m2.7-c81af4d61311/",
       "billing": "metered",
       "current": true,
@@ -8459,59 +8202,9 @@
       }
     },
     {
-      "access_label": "OpenCode Free",
-      "base_url": "./public-bundles/opencode-nemotron-3-ultra-free-9c8fe2f66beb/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 15.2,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "INFRA"
-      },
-      "id": "34t-559c010f",
-      "label": "nemotron-3-ultra · OpenCode Free",
-      "n_runs": 1,
-      "operator": "OpenCode",
-      "operator_url": "",
-      "owner": "?",
-      "publisher": "NVIDIA",
-      "publisher_url": "https://www.nvidia.com/en-us/ai/",
-      "tags": {
-        "engine": "n/a",
-        "placement": "cloud"
-      }
-    },
-    {
-      "access_label": "OpenCode Free",
-      "base_url": "./public-bundles/opencode-north-mini-code-free-40a0410f6f84/",
-      "billing": "subscription",
-      "current": true,
-      "gates": {
-        "infra_pct": 6.1,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "north-mini-code · OpenCode Free",
-      "n_runs": 1,
-      "operator": "OpenCode",
-      "operator_url": "",
-      "owner": "?",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "engine": "n/a",
-        "placement": "cloud"
-      }
-    },
-    {
       "access_label": "Direct",
-      "base_url": "./public-bundles/agy-gpt-oss-120b-5dbbac687b1d/",
-      "billing": "subscription",
+      "base_url": "./public-bundles/litellm-claude-zai-glm-5.1-befee77f01ae/",
+      "billing": "metered",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
@@ -8521,66 +8214,21 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "gpt-oss-120b · Direct",
+      "label": "glm-5.1 · Direct",
       "n_runs": 1,
-      "operator": "OpenAI",
-      "operator_url": "https://platform.openai.com/docs/models",
+      "operator": "Z.AI",
+      "operator_url": "https://z.ai/",
       "owner": "?",
-      "publisher": "OpenAI",
-      "publisher_url": "https://platform.openai.com/docs/models",
+      "publisher": "Z.AI",
+      "publisher_url": "https://z.ai/",
       "tags": {
         "engine": "n/a"
       }
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/gemini-3-flash-preview-6afa520b9f36/",
-      "current": false,
-      "id": "34t-4885e69a",
-      "label": "gemini-3-flash · Direct",
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/gemini-3.1-flash-lite-b3b86e02088a/",
-      "current": false,
-      "id": "34t-4885e69a",
-      "label": "gemini-3.1-flash-lite · Direct",
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Direct",
-      "base_url": "./public-bundles/gemini-60acadb289b2/",
-      "current": false,
-      "id": "34t-4885e69a",
-      "label": "gemini-3-pro · Direct",
-      "operator": "Google",
-      "operator_url": "https://ai.google.dev/gemini-api/docs/models",
-      "owner": "?",
-      "publisher": "Google",
-      "publisher_url": "https://ai.google.dev/gemini-api/docs/models",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Grok",
-      "base_url": "./public-bundles/grok-4.6-low-jailctl-f25eb247f966/",
-      "billing": "subscription",
+      "base_url": "./public-bundles/meta-muse-spark-1.2-7399ac225ab0/",
+      "billing": "metered",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
@@ -8590,28 +8238,13 @@
         "verdict": "CLEAN"
       },
       "id": "34t-559c010f",
-      "label": "grok-4.6 · Grok",
+      "label": "muse-spark-1.2 · Direct",
       "n_runs": 1,
-      "operator": "xAI",
-      "operator_url": "https://x.ai/",
+      "operator": "Meta",
+      "operator_url": "https://developer.meta.com/ai/models/muse-spark/",
       "owner": "?",
-      "publisher": "xAI",
-      "publisher_url": "https://x.ai/",
-      "tags": {
-        "engine": "n/a"
-      }
-    },
-    {
-      "access_label": "Grok",
-      "base_url": "./public-bundles/grok-build-cef7f062ccb3/",
-      "current": false,
-      "id": "34t-4885e69a",
-      "label": "grok-build · Grok",
-      "operator": "xAI",
-      "operator_url": "https://x.ai/",
-      "owner": "?",
-      "publisher": "xAI",
-      "publisher_url": "https://x.ai/",
+      "publisher": "Meta",
+      "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
       "tags": {
         "engine": "n/a"
       }
@@ -8667,9 +8300,312 @@
       }
     },
     {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/minimax-m3.1-flash-842fd5a3540e/",
+      "billing": "token_plan",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "minimax-m3.1-flash · Direct",
+      "n_runs": 1,
+      "operator": "MiniMax",
+      "operator_url": "https://www.minimax.io/",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-10-19 basis=sourced source=https://platform.minimax.io/docs/guides/pricing-paygo.md",
+      "publisher": "MiniMax",
+      "publisher_url": "https://www.minimax.io/",
+      "tags": {
+        "effort": "high",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/minimax-m3.1-flash-low-23755eb9bc65/",
+      "billing": "token_plan",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "minimax-m3.1-flash · Direct",
+      "n_runs": 1,
+      "operator": "MiniMax",
+      "operator_url": "https://www.minimax.io/",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-10-19 basis=sourced source=https://platform.minimax.io/docs/guides/pricing-paygo.md",
+      "publisher": "MiniMax",
+      "publisher_url": "https://www.minimax.io/",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/minimax-m3.1-flash-max-7a58971754ac/",
+      "billing": "token_plan",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "minimax-m3.1-flash · Direct",
+      "n_runs": 1,
+      "operator": "MiniMax",
+      "operator_url": "https://www.minimax.io/",
+      "owner": "?",
+      "publisher": "MiniMax",
+      "publisher_url": "https://www.minimax.io/",
+      "tags": {
+        "effort": "max",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/minimax-m3.1-flash-preview-ce42ca639458/",
+      "billing": "token_plan",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "minimax-m3.1-flash-preview · Direct",
+      "n_runs": 1,
+      "operator": "MiniMax",
+      "operator_url": "https://www.minimax.io/",
+      "owner": "?",
+      "publisher": "MiniMax",
+      "publisher_url": "https://www.minimax.io/",
+      "tags": {
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "OpenCode Free",
+      "base_url": "./public-bundles/opencode-big-pickle-a001981ba574/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 3.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "big-pickle · OpenCode Free",
+      "n_runs": 1,
+      "operator": "OpenCode",
+      "operator_url": "",
+      "owner": "?",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "engine": "n/a",
+        "placement": "cloud"
+      }
+    },
+    {
+      "access_label": "OpenCode",
+      "base_url": "./public-bundles/opencode-deepseek-v4-pro-770c245b4b1d/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 3.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 9.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "deepseek-v4-pro · OpenCode",
+      "n_runs": 1,
+      "operator": "OpenCode",
+      "operator_url": "",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-04-26 basis=sourced source=https://apidog.com/blog/deepseek-v4-pro-permanent-price-cut/",
+      "publisher": "DeepSeek",
+      "publisher_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "tags": {
+        "engine": "n/a",
+        "placement": "cloud"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/opencode-minimax-m2.5-minimax1p-6eb373a5d88f/",
+      "billing": "metered",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "minimax-m2.5 · Direct",
+      "n_runs": 1,
+      "operator": "MiniMax",
+      "operator_url": "https://www.minimax.io/",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-02-12 basis=sourced source=https://platform.minimax.io/docs/guides/pricing-paygo.md",
+      "publisher": "MiniMax",
+      "publisher_url": "https://www.minimax.io/",
+      "tags": {
+        "engine": "n/a",
+        "placement": "cloud"
+      }
+    },
+    {
+      "access_label": "OpenCode",
+      "base_url": "./public-bundles/opencode-muse-spark-1.3-contributor-b32a18f4c6ef/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 5.9,
+        "maxstep_pct": 0.0,
+        "noop_pct": 9.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "muse-spark-1.3 · OpenCode",
+      "n_runs": 1,
+      "operator": "OpenCode",
+      "operator_url": "",
+      "owner": "?",
+      "publisher": "Meta",
+      "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
+      "tags": {
+        "engine": "n/a",
+        "placement": "cloud"
+      }
+    },
+    {
+      "access_label": "OpenCode Free",
+      "base_url": "./public-bundles/opencode-nemotron-3-ultra-free-9c8fe2f66beb/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 15.2,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "INFRA"
+      },
+      "id": "34t-559c010f",
+      "label": "nemotron-3-ultra · OpenCode Free",
+      "n_runs": 1,
+      "operator": "OpenCode",
+      "operator_url": "",
+      "owner": "?",
+      "publisher": "NVIDIA",
+      "publisher_url": "https://www.nvidia.com/en-us/ai/",
+      "tags": {
+        "engine": "n/a",
+        "placement": "cloud"
+      }
+    },
+    {
+      "access_label": "OpenCode Free",
+      "base_url": "./public-bundles/opencode-north-mini-code-free-40a0410f6f84/",
+      "billing": "subscription",
+      "current": true,
+      "gates": {
+        "infra_pct": 6.1,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "north-mini-code · OpenCode Free",
+      "n_runs": 1,
+      "operator": "OpenCode",
+      "operator_url": "",
+      "owner": "?",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "engine": "n/a",
+        "placement": "cloud"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/opus-5.5-high-a74ae9e4875d/",
+      "billing": "metered",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "opus-5.5 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "effort": "high",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/opus-5.5-low-3d45fd8b069b/",
+      "billing": "metered",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "opus-5.5 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
+      }
+    },
+    {
       "access_label": "agy",
-      "base_url": "./public-bundles/results-agy-gemini-4-hydrogen-high-20261113-c66c25752086/",
-      "billing": null,
+      "base_url": "./public-bundles/results-agy-claude-opus-5-5-medium-20261113-9c10cdd6ee49/",
+      "billing": "subscription",
       "current": false,
       "gates": {
         "infra_pct": 0.0,
@@ -8679,51 +8615,7 @@
         "verdict": "CLEAN"
       },
       "id": "34t-5da1edf9",
-      "label": "gemini-4-hydrogen-high · agy",
-      "n_runs": 1,
-      "operator": "",
-      "operator_url": "",
-      "owner": "?",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {}
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/results-codex-gpt-6.2-sol-high-node-v100-a-20261118-fdcfac5125c2/",
-      "billing": null,
-      "current": false,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-5da1edf9",
-      "label": "gpt-6.2-sol · Codex",
-      "n_runs": 1,
-      "operator": "",
-      "operator_url": "",
-      "owner": "?",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {}
-    },
-    {
-      "access_label": "Codex",
-      "base_url": "./public-bundles/results-codex-gpt-6.2-astra-high-node-v100-a-20261118-3c06c0b20071/",
-      "billing": null,
-      "current": false,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-5da1edf9",
-      "label": "gpt-6.2-astra · Codex",
+      "label": "opus-5.5 · agy",
       "n_runs": 1,
       "operator": "",
       "operator_url": "",
@@ -8746,6 +8638,72 @@
       },
       "id": "34t-5da1edf9",
       "label": "gemini-4-carbon-high · agy",
+      "n_runs": 1,
+      "operator": "",
+      "operator_url": "",
+      "owner": "?",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {}
+    },
+    {
+      "access_label": "agy",
+      "base_url": "./public-bundles/results-agy-gemini-4-hydrogen-high-20261113-c66c25752086/",
+      "billing": null,
+      "current": false,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-5da1edf9",
+      "label": "gemini-4-hydrogen-high · agy",
+      "n_runs": 1,
+      "operator": "",
+      "operator_url": "",
+      "owner": "?",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {}
+    },
+    {
+      "access_label": "agy",
+      "base_url": "./public-bundles/results-agy-gemini-4-neon-high-public26-20261119-a009735ef3b3/",
+      "billing": null,
+      "current": false,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-5da1edf9",
+      "label": "gemini-4-neon-high · agy",
+      "n_runs": 1,
+      "operator": "",
+      "operator_url": "",
+      "owner": "?",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {}
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/results-codex-gpt-6-astra-high-node-v100-a-20261118-672e289c09a0/",
+      "billing": "subscription",
+      "current": false,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-5da1edf9",
+      "label": "gpt-6-astra · Codex",
       "n_runs": 1,
       "operator": "",
       "operator_url": "",
@@ -8778,51 +8736,7 @@
     },
     {
       "access_label": "Codex",
-      "base_url": "./public-bundles/results-codex-gpt-6-astra-high-node-v100-a-20261118-672e289c09a0/",
-      "billing": "subscription",
-      "current": false,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-5da1edf9",
-      "label": "gpt-6-astra · Codex",
-      "n_runs": 1,
-      "operator": "",
-      "operator_url": "",
-      "owner": "?",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {}
-    },
-    {
-      "access_label": "agy",
-      "base_url": "./public-bundles/results-agy-claude-opus-5-5-medium-20261113-9c10cdd6ee49/",
-      "billing": "subscription",
-      "current": false,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-5da1edf9",
-      "label": "opus-5.5 · agy",
-      "n_runs": 1,
-      "operator": "",
-      "operator_url": "",
-      "owner": "?",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {}
-    },
-    {
-      "access_label": "agy",
-      "base_url": "./public-bundles/results-agy-gemini-4-neon-high-public26-20261119-a009735ef3b3/",
+      "base_url": "./public-bundles/results-codex-gpt-6.2-astra-high-node-v100-a-20261118-3c06c0b20071/",
       "billing": null,
       "current": false,
       "gates": {
@@ -8833,7 +8747,7 @@
         "verdict": "CLEAN"
       },
       "id": "34t-5da1edf9",
-      "label": "gemini-4-neon-high · agy",
+      "label": "gpt-6.2-astra · Codex",
       "n_runs": 1,
       "operator": "",
       "operator_url": "",
@@ -8841,6 +8755,57 @@
       "publisher": "",
       "publisher_url": "",
       "tags": {}
+    },
+    {
+      "access_label": "Codex",
+      "base_url": "./public-bundles/results-codex-gpt-6.2-sol-high-node-v100-a-20261118-fdcfac5125c2/",
+      "billing": null,
+      "current": false,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-5da1edf9",
+      "label": "gpt-6.2-sol · Codex",
+      "n_runs": 1,
+      "operator": "",
+      "operator_url": "",
+      "owner": "?",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {}
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-inkling2-mini-q4kxl-hwlab-local-Inkling-2-Mini-UD-Q4_K_XL-c313309e838b/",
+      "billing": "local",
+      "current": false,
+      "gates": {
+        "infra_pct": 2.9,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 3.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "inkling2-mini-q4kxl-hwlab",
+      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "llama.cpp-cuda-b12986",
+        "lineage": "unsloth-gguf",
+        "placement": "local",
+        "quant": "UD-Q4_K_XL"
+      }
     },
     {
       "access_label": "local",
@@ -8876,6 +8841,37 @@
         "quant": "Q4_K_M",
         "role": "vendor-settings",
         "thinking": "on-low"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-30010-Qwen4-35B-A3B-b44941627ef3/",
+      "billing": "local",
+      "current": false,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "qwen4-35b-a3b-basalt-30010",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "basalt-0.7.2",
+        "lineage": "qwen4exp",
+        "placement": "remote-local",
+        "quant": "service-native",
+        "role": "implementer-qual",
+        "thinking": "on"
       }
     },
     {
@@ -8951,39 +8947,16 @@
       }
     },
     {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-inkling2-mini-q4kxl-hwlab-local-Inkling-2-Mini-UD-Q4_K_XL-c313309e838b/",
-      "billing": "local",
-      "current": false,
-      "gates": {
-        "infra_pct": 2.9,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 3.0,
-        "verdict": "CLEAN"
+      "access_label": "Direct",
+      "base_url": "./public-bundles/sonnet-5.5-high-eea10ccad4f9/",
+      "billing": "metered",
+      "cache_write_pricing": {
+        "records_folded": 0,
+        "records_ttl": 34,
+        "tokens_folded": 0,
+        "tokens_ttl": 942429
       },
-      "id": "34t-199acc57",
-      "label": "inkling2-mini-q4kxl-hwlab",
-      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "none",
-        "engine": "llama.cpp-cuda-b12986",
-        "lineage": "unsloth-gguf",
-        "placement": "local",
-        "quant": "UD-Q4_K_XL"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-30010-Qwen4-35B-A3B-b44941627ef3/",
-      "billing": "local",
-      "current": false,
+      "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
@@ -8991,28 +8964,55 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-199acc57",
-      "label": "qwen4-35b-a3b-basalt-30010",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "id": "34t-559c010f",
+      "label": "sonnet-5.5 · Direct",
       "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "",
-      "publisher_url": "",
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-10-02 basis=sourced source=https://web.archive.org/web/20261002051605/https://platform.claude.com/docs/en/about-claude/pricing",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
       "tags": {
-        "draft": "none",
-        "engine": "basalt-0.7.2",
-        "lineage": "qwen4exp",
-        "placement": "remote-local",
-        "quant": "service-native",
-        "role": "implementer-qual",
-        "thinking": "on"
+        "effort": "high",
+        "engine": "n/a"
+      }
+    },
+    {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/sonnet-5.5-low-d382b3643c66/",
+      "billing": "metered",
+      "cache_write_pricing": {
+        "records_folded": 0,
+        "records_ttl": 34,
+        "tokens_folded": 0,
+        "tokens_ttl": 681883
+      },
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-559c010f",
+      "label": "sonnet-5.5 · Direct",
+      "n_runs": 1,
+      "operator": "Anthropic",
+      "operator_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "owner": "?",
+      "price_provenance": "model-economics.toml effective=2026-10-02 basis=sourced source=https://web.archive.org/web/20261002051605/https://platform.claude.com/docs/en/about-claude/pricing",
+      "publisher": "Anthropic",
+      "publisher_url": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "tags": {
+        "effort": "low",
+        "engine": "n/a"
       }
     }
   ],
   "comparable_min": 31,
-  "content_digest": "4d8d1b6f624d1a0b331c323f7ea61e31a9cd462e44ac7771c9b1dd40b2543f05",
+  "content_digest": "09a88ef4e71db6c98b9523de5662df63a5149f7cdfd98053eec4a8fd2c565ebd",
   "current_exam": "34t-559c010f",
   "current_exam_label": "cookys-frontier v1.1.1",
   "current_exam_n_tasks": 34,
@@ -9074,7 +9074,7 @@
       "version": "34t-199acc57"
     }
   ],
-  "generated_at": "2026-12-10T20:26:26Z",
+  "generated_at": "2026-12-10T20:40:42Z",
   "n_canon": 34,
   "n_exam": 34,
   "schema_version": "dashboard_public_bundle_feed.v1",

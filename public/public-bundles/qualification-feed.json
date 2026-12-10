@@ -2,11 +2,11 @@
  "schema": "model-dyno.qualification-feed.v2",
  "artifact_type": "official-qualification-defaults",
  "generated_by": "build-qualification-feed.py@1",
- "generated_at": "2026-12-10T21:24:42.000Z",
+ "generated_at": "2026-12-10T23:38:01.000Z",
  "feed_url": "https://cookys.github.io/model-dyno/public-bundles/qualification-feed.json",
  "owner": "cookys",
  "exam": "34t-559c010f",
- "digest": "c811d2635cf490426a989b6f7508abb5e92c8cad5eac4780c8680f5d2ea4a6c7",
+ "digest": "ec96c2deca2fad65493cc9e9ae6889f81243bd77fece41c7ab13853499826238",
  "digest_basis": "sha256(canonical_json({defaults, strikes, priors})), priors' issued_at/observed_at stripped first (those are wall-clock, not content). Producer-internal change detection only (ADR-0001: disclosure, not attestation) — not specified as a wire format, not meant to be independently recomputed from the JSON alone.",
  "disclosure_notice": "These rows record administrations run in the autopilot maintainer's environment, not yours. Every entry carries the full administration environment (engine/runner/CLI versions, transport harness, prompt_config_hash, effort, corpus_version, date) precisely because official environment != user environment. FAILED rows ship alongside QUALIFIED ones: a FAILED administration is routing information, not an embarrassment to hide.",
  "adr_0001_notice": "DISCLOSURE, NOT ATTESTATION. Nothing here is signed, hash-chained, or witnessed, and no field is tamper-evidence (ADR-0001). Adopting these defaults is an informed choice to reuse someone else's evidence; the only verification path is re-derivation — self-qualify in your own environment via the engine-qualify flow, which overrides a default on the same seat identity.",
@@ -85,7 +85,7 @@
  },
  "n_defaults": 120,
  "n_strikes": 1,
- "n_priors": 1,
+ "n_priors": 2,
  "defaults": [
   {
    "row": {
@@ -46145,7 +46145,7 @@
     "containment_fingerprint": "dcd72f056539377755f5e7f65a7edb7a461f577a04eb9bfd84211052d6fb7b3e",
     "identity_resolved": false
    },
-   "issued_at": "2026-12-10T21:24:42.000Z",
+   "issued_at": "2026-12-10T23:38:01.000Z",
    "observed_at": "2026-11-08T00:00:00.000Z",
    "methodology": {
     "kind": "external_prior",
@@ -46156,8 +46156,75 @@
     "thresholds": null,
     "basis": {
      "cohort": "model-dyno-34t-559c010f",
-     "cohort_hash": "c8aa57dd8ed05b462bab8ebf3615736b9705dceee94ad44b7b22b711f0e56f4f",
+     "cohort_hash": "9bbbdbb1eb41fbdab702dbf8a43b6587edb25e52401365fd1b047c552ede8e61",
      "observation_hash": "56252f5dbeb97931bebb46a845020d6641419516951b615c330ce0feb3c5b8a2",
+     "dimensions": [
+      "canonical_exam_pass_rate",
+      "wilson_ci_low",
+      "agency_verdict"
+     ],
+     "applicability": [
+      "benchmark-language-en",
+      "deployment-unresolved",
+      "harness-unresolved",
+      "prompt-config-unresolved",
+      "proxy-only",
+      "runner-version-unresolved",
+      "single-run-no-repeat"
+     ]
+    }
+   },
+   "trials": [],
+   "revocation": null,
+   "supersedes": null
+  },
+  {
+   "schema_version": 1,
+   "source": "external_prior",
+   "source_ref": "model-dyno-competitiveness-board",
+   "state": "provisional",
+   "role": "implementer",
+   "scope": {
+    "task_classes": [
+     "swe_personal_task"
+    ],
+    "domains": [
+     "operator_repositories"
+    ],
+    "languages": [
+     "en"
+    ],
+    "tool_surface": [
+     "shell_tool"
+    ]
+   },
+   "identity": {
+    "identity": "qwen4-35b-a3b",
+    "model_alias": "qwen4-35b-a3b-basalt-30010",
+    "model_version": "unresolved",
+    "family": "unresolved",
+    "runner": "local",
+    "runner_version": "unresolved",
+    "harness_version": "unresolved",
+    "effort": "unresolved",
+    "prompt_config_hash": "c4b16cb77cfa295b7db6dfa96cb5aa3435b6cf4932e5fa93cb34719192713e5c",
+    "semantic_fingerprint": "36f32b1cac1542f072811376b7eca53596853a44169dc9a71fc76bda04997aee",
+    "containment_fingerprint": "dcd72f056539377755f5e7f65a7edb7a461f577a04eb9bfd84211052d6fb7b3e",
+    "identity_resolved": false
+   },
+   "issued_at": "2026-12-10T23:38:01.000Z",
+   "observed_at": "2026-12-10T00:00:00.000Z",
+   "methodology": {
+    "kind": "external_prior",
+    "name": "model-dyno-canonical-exam-prior",
+    "version": "1.0.0",
+    "corpus_version": null,
+    "corpus_manifest_hash": null,
+    "thresholds": null,
+    "basis": {
+     "cohort": "model-dyno-34t-559c010f",
+     "cohort_hash": "9bbbdbb1eb41fbdab702dbf8a43b6587edb25e52401365fd1b047c552ede8e61",
+     "observation_hash": "201bf1ffb2babdfcdfc0ec907052a537887b4c75a9f811e41925b7a6f2795283",
      "dimensions": [
       "canonical_exam_pass_rate",
       "wilson_ci_low",
@@ -46179,7 +46246,7 @@
    "supersedes": null
   }
  ],
- "source_revision": "fbf7377240ec0285a09491187687f5a1c4270d45",
+ "source_revision": "bfb14dc04d9e90cd2b477144c7158b63f467f8a3",
  "seat_metrics": [
   {
    "entry_id": "d9b5017598b6babf4c49917c68b8f7ac468b9d4f806f4fc58b7b12bee9fbb18a",

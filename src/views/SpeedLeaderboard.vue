@@ -31,6 +31,7 @@ const leaderboardRows = computed(() => {
     runs: g.runs,
     best: g.best,
     bestBy: g.bestRow ? contributorOf(g.bestRow) : '—',
+    bestByMachine: g.bestRow?.profile || '',
     engine: g.bestRow?.engine || '—'
   }))
 })
@@ -54,7 +55,10 @@ const cols = computed<Column<any>[]>(() => [
     mobileHide: true,
     render: (r) => r.bestBy === '—'
       ? '—'
-      : h('a', { href: `#/owner/${encodeURIComponent(r.bestBy)}`, class: 'text-primary hover:underline' }, r.bestBy)
+      : h('div', { class: 'flex flex-col gap-0.5' }, [
+          h('a', { href: `#/owner/${encodeURIComponent(r.bestBy)}`, class: 'text-primary hover:underline' }, r.bestBy),
+          r.bestByMachine ? h('span', { class: 'text-xs text-muted-foreground' }, r.bestByMachine) : null
+        ])
   },
   { key: 'engine', label: t('col.engine'), mobileHide: true },
   { key: 'runs', label: t('col.runs'), num: true, mobileHide: true }

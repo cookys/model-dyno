@@ -1,1 +1,0 @@
-[{"backend":"local","display_slug":"results-qwen4-35b-a3b-ud-iq3xxs-hwlab-local-qwen4-35b-a3b-ud-iq3xxs-f722d9d1bb6d","evaluation_mode":"capability","harness":"scripts/run-swe-personal.py@11","model":"qwen4-35b-a3b","policy":"dashboard-public-feed","subject_digest":"1b59f2a1a4d4e79132102253090b733292acdf82daac395578d7bc585195ced2"}]

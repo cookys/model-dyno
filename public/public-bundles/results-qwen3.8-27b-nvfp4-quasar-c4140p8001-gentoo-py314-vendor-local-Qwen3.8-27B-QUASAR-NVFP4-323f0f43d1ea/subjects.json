@@ -1,0 +1,1 @@
+[{"backend":"local","display_slug":"results-qwen3.8-27b-nvfp4-quasar-c4140p8001-gentoo-py314-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-323f0f43d1ea","evaluation_mode":"capability","harness":"scripts/run-swe-personal.py@11","model":"qwen3.8-27b","policy":"dashboard-public-feed","subject_digest":"b369f2d1ea5430df0904aee89959718bcabbde643b0df90fb9b018ff2f95728f"}]

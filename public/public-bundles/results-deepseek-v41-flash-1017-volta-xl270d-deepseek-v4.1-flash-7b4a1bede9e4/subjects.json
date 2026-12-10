@@ -1,0 +1,1 @@
+[{"backend":"local","display_slug":"results-deepseek-v41-flash-1017-volta-xl270d-deepseek-v4.1-flash-7b4a1bede9e4","evaluation_mode":"capability","harness":"scripts/run-swe-personal.py@10+nativetools","model":"deepseek-v4.1-flash","policy":"dashboard-public-feed","subject_digest":"cb0671b13dcebbf6d4b437602b3901e1a6536716bbe37b4c8c659e97fb0387a3"}]

@@ -1,1 +1,0 @@
-[{"backend":"local","display_slug":"results-cuda-inkling2-mini-nospec-local-_data_models_Inkling-2-Mini-0a25f4e30d9b","evaluation_mode":"capability","harness":"scripts/run-swe-personal.py@11","model":"inkling-2-mini","policy":"dashboard-public-feed","subject_digest":"5f5a21d3786e83aca762a442d8f1d2c11ebe252d27630054d9a7a4082fe96bf2"}]

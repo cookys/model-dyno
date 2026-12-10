@@ -9015,10 +9015,140 @@
         "placement": "local",
         "quant": "UD-Q4_K_XL"
       }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-basalt072-20261210-a8e722628a50/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "cuda-inkling2-mini-dspark",
+      "machine": "cookys-cuda",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "dspark-k8",
+        "engine": "basalt-0.7.2",
+        "lineage": "official",
+        "placement": "local",
+        "quant": "NVFP4-MXFP8"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-nvfp4-int8kv-local-parallel-w16-20261210-a82142302f0a/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "qwen4-35b-a3b-basalt-nvfp4-int8kv",
+      "machine": "cookys-cuda",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "dflash2",
+        "draft_n": "7",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "high",
+        "engine": "basalt",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "production-recipe",
+        "temp": "1.0",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-basalt072-20261210-225a7c940adb/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "cuda-inkling2-mini-nospec",
+      "machine": "cookys-cuda",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "basalt-0.7.2",
+        "lineage": "official",
+        "placement": "local",
+        "quant": "NVFP4-MXFP8"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-nvfp4-int8kv-local-Qwen4-35B-A3B-e96fa6ec2bb9/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-199acc57",
+      "label": "qwen4-35b-a3b-basalt-nvfp4-int8kv",
+      "machine": "cookys-cuda",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "dflash2",
+        "draft_n": "7",
+        "draft_packaging": "embedded",
+        "draft_quant": "unquant",
+        "effort": "high",
+        "engine": "basalt",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "production-recipe",
+        "temp": "1.0",
+        "thinking": "on"
+      }
     }
   ],
   "comparable_min": 31,
-  "content_digest": "6810476843dc7032d619e30119fc96e1e4d17154cacc4aa643fa1c86a23eea9e",
+  "content_digest": "b5d19ebcd2a34c4b92702e7264e9fa6b80faf8f9bf1bedbd6fcd27e34d35c924",
   "current_exam": "34t-5da1edf9",
   "current_exam_label": "cookys-frontier v1.1.2",
   "current_exam_n_tasks": 34,
@@ -9080,7 +9210,7 @@
       "version": "34t-199acc57"
     }
   ],
-  "generated_at": "2026-12-09T22:43:49Z",
+  "generated_at": "2026-12-10T00:17:06Z",
   "n_canon": 34,
   "n_exam": 34,
   "schema_version": "dashboard_public_bundle_feed.v1",

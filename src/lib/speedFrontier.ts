@@ -22,6 +22,7 @@ import {
 } from './receipts.ts'
 import { matchedPairsForModel, type MatchedPair } from './matchedPairs.ts'
 import { flipDiff, type FlipDiff } from './taskMatrix.ts'
+import { sameMachine } from './machineMatch.ts'
 
 // ---------------------------------------------------------------------------
 // Bench vs real-workload decode (the anti-marketing join)
@@ -47,24 +48,7 @@ export interface BenchVsReal {
   ratio: number
 }
 
-const GENERIC_MACHINE_TOKENS = new Set(['cookys', 'linux', 'windows', 'macos', 'mac'])
-
-function machineTokens(s: string | null | undefined): Set<string> {
-  return new Set(
-    (s ?? '')
-      .toLowerCase()
-      .split(/[^a-z0-9]+/)
-      .filter((t) => t && !GENERIC_MACHINE_TOKENS.has(t)),
-  )
-}
-
-function sameMachine(a: string | null | undefined, b: string | null | undefined): boolean {
-  const ta = machineTokens(a)
-  const tb = machineTokens(b)
-  if (!ta.size || !tb.size) return false
-  for (const t of ta) if (tb.has(t)) return true
-  return false
-}
+// (sameMachine imported from ./machineMatch.ts)
 
 /** Normalized alias with any trailing `.gguf`/`gguf` stripped — for EXACT
  * checkpoint identity. Containment is too loose here: `…-Q4_K_M-unsloth`
@@ -509,6 +493,42 @@ export function benchBoards(records: SpeedRecord[]): BenchBoard[] {
       return { profile, rows: sorted, maxTg: sorted[0]?.tg128_tps ?? 0 }
     })
     .sort((a, b) => b.maxTg - a.maxTg)
+}
+
+/**
+ * Merge all OS-variant bench boards belonging to the same physical machine
+ * (e.g. `-linux` + `-windows` on the same GPU box), sorted by tg128 desc.
+ */
+export function benchBoardForMachine(
+  boards: readonly BenchBoard[],
+  machine: string | null | undefined,
+): BenchBoard | null {
+  if (!machine) return null
+  const matching = boards.filter((b) => sameMachine(b.profile, machine))
+  if (!matching.length) return null
+  if (matching.length === 1) return matching[0]
+  const rows = matching
+    .flatMap((b) => b.rows)
+    .sort((a, b) => (b.tg128_tps ?? 0) - (a.tg128_tps ?? 0))
+  return {
+    profile: machine,
+    rows,
+    maxTg: rows[0]?.tg128_tps ?? 0,
+  }
+}
+
+/**
+ * Bench boards whose hardware is not represented in `localMachines` (machines
+ * with raw tg128 bench records but no real-workload SWE exam runs on this exam).
+ */
+export function benchOnlyBoardsFor(
+  boards: readonly BenchBoard[],
+  localMachines: readonly string[],
+): BenchBoard[] {
+  return boards.filter((board) => {
+    if (board.profile === '—') return false
+    return !localMachines.some((m) => sameMachine(board.profile, m))
+  })
 }
 
 // ---------------------------------------------------------------------------

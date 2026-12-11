@@ -577,6 +577,53 @@ const METRICS = [
                 </div>
               </details>
             </div>
+
+            <div v-if="activeLocalBoard.totalIncomplete" class="border-t border-border/40 bg-muted/10 px-3 py-3">
+              <details class="group/incomplete">
+                <summary class="flex items-center gap-2 cursor-pointer select-none list-none">
+                  <ChevronDown class="h-3 w-3 text-muted-foreground transition-transform group-open/incomplete:rotate-180 shrink-0" />
+                  <Hourglass class="h-3 w-3 text-amber-500 shrink-0" />
+                  <span class="text-[11px] font-semibold">
+                    {{ zh ? `未考完(${activeLocalBoard.totalIncomplete} 筆實測未列入排行)` : `Incomplete exams (${activeLocalBoard.totalIncomplete} runs not ranked)` }}
+                  </span>
+                  <span class="text-[10px] text-muted-foreground hidden sm:inline">
+                    {{ zh ? '考卷未達可比門檻或用量記錄未滿' : 'below the comparable bar or usage records incomplete' }}
+                  </span>
+                </summary>
+                <div class="mt-2 divide-y divide-border/30">
+                  <div v-for="gi in activeLocalBoard.incompleteGroups" :key="`inc-${gi.canonical}`" class="py-2">
+                    <button
+                      type="button"
+                      class="font-mono text-xs font-bold hover:text-brand"
+                      @click.stop="goModel(gi.canonical)"
+                    >{{ gi.canonical }}</button>
+                    <div
+                      v-for="r in gi.rows"
+                      :key="r.cell.cell ?? r.alias ?? gi.canonical"
+                      class="mt-1.5 flex flex-wrap items-center gap-2"
+                    >
+                      <span
+                        class="rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400"
+                        :title="zh ? '已考題數 / 現行考卷總題數' : 'graded tasks / current exam size'"
+                      >{{ r.nGraded ?? '—' }}/{{ r.nExam ?? '—' }}</span>
+                      <span v-if="!r.examPartial" class="text-[10px] text-muted-foreground">
+                        {{ zh ? '考卷已滿,用量記錄未滿' : 'exam full, usage records incomplete' }}
+                      </span>
+                      <span
+                        v-for="chip in r.chips"
+                        :key="chip"
+                        class="rounded border border-border/60 bg-muted/40 px-1.5 py-0.5 font-mono text-[10px]"
+                      >{{ chip }}</span>
+                      <span
+                        v-if="r.alias"
+                        class="text-[10px] text-muted-foreground font-mono truncate max-w-[280px]"
+                        :title="r.alias"
+                      >{{ r.alias }}</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
           </CardContent>
         </Card>
 

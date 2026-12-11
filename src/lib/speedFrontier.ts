@@ -153,6 +153,22 @@ export interface MachineModelGroup {
   pairs: MatchedPair[]
 }
 
+export interface MachineIncompleteRow {
+  cell: SweCell
+  canonical: string
+  alias: string | null
+  chips: string[]
+  nGraded: number | null
+  nExam: number | null
+  /** Exam below the comparable bar (plan 053 PARTIAL) — usage records may also be incomplete. */
+  examPartial: boolean
+}
+
+export interface MachineIncompleteGroup {
+  canonical: string
+  rows: MachineIncompleteRow[]
+}
+
 export interface MachineExplorerBoard {
   machine: string
   isCloud: boolean
@@ -160,6 +176,10 @@ export interface MachineExplorerBoard {
   maxAgentic: number
   totalRuns: number
   totalPairs: number
+  /** Real measurements on this machine that carry no rankable agentic tok/s
+   * (partial exam / incomplete usage records) — shown in a separate section. */
+  incompleteGroups: MachineIncompleteGroup[]
+  totalIncomplete: number
 }
 
 function benchRecordForCell(
@@ -263,7 +283,47 @@ function buildExplorerBoard(
   )
   const maxAgentic = Math.max(0, ...groups.flatMap((g) => g.runs.map((r) => r.agentic)))
   const totalRuns = groups.reduce((n, g) => n + g.runs.length, 0)
-  return { machine, isCloud, groups, maxAgentic, totalRuns, totalPairs }
+  return { machine, isCloud, groups, maxAgentic, totalRuns, totalPairs, incompleteGroups: [], totalIncomplete: 0 }
+}
+
+/** Group a machine's cells that carry no rankable agentic number by canonical
+ * model, for the 未考完 (incomplete) section. Pure regrouping — nothing invented. */
+function buildIncompleteGroups(
+  pool: SweCell[],
+  registry: RegistryModel[],
+): MachineIncompleteGroup[] {
+  const byCanonical = new Map<string, SweCell[]>()
+  for (const c of pool) {
+    const canonical = (c.identity?.canonical_model ?? c.model ?? '').toLowerCase()
+    if (!canonical) continue
+    const arr = byCanonical.get(canonical) ?? []
+    arr.push(c)
+    byCanonical.set(canonical, arr)
+  }
+  const groups: MachineIncompleteGroup[] = []
+  for (const [canonical, cs] of byCanonical) {
+    const rows: MachineIncompleteRow[] = cs.map((c) => {
+      const reg = registryModelForCell(c, registry)
+      const axes = cellAxesOf(c, reg)
+      return {
+        cell: c,
+        canonical,
+        alias: reg?.alias ?? null,
+        chips: conditionChips(axes, reg),
+        nGraded: c.n_graded ?? null,
+        nExam: c.n_exam ?? c.n_canon ?? null,
+        examPartial: c.comparable !== true,
+      }
+    })
+    rows.sort((a, b) => (b.nGraded ?? 0) - (a.nGraded ?? 0))
+    groups.push({ canonical, rows })
+  }
+  groups.sort(
+    (a, b) =>
+      Math.max(...b.rows.map((r) => r.nGraded ?? 0)) -
+      Math.max(...a.rows.map((r) => r.nGraded ?? 0)),
+  )
+  return groups
 }
 
 /**
@@ -277,11 +337,23 @@ export function machineExplorerBoards(
   registry: RegistryModel[],
 ): MachineExplorerBoard[] {
   const localByMachine = new Map<string, SweCell[]>()
+  const localIncompleteByMachine = new Map<string, SweCell[]>()
   const cloudPool: SweCell[] = []
 
   for (const c of cells) {
-    if (c.agentic_tok_s == null) continue
-    if ((c.identity?.access ?? '') !== 'local') {
+    const isLocal = (c.identity?.access ?? '') === 'local'
+    if (c.agentic_tok_s == null) {
+      // No rankable agentic number — keep the measurement visible in the
+      // machine's 未考完 section instead of dropping it (plan 053 PARTIAL).
+      if (!isLocal) continue
+      const machine = c.machine && c.machine !== '?' ? c.machine : null
+      if (!machine) continue
+      const arr = localIncompleteByMachine.get(machine) ?? []
+      arr.push(c)
+      localIncompleteByMachine.set(machine, arr)
+      continue
+    }
+    if (!isLocal) {
       cloudPool.push(c)
       continue
     }
@@ -293,8 +365,16 @@ export function machineExplorerBoards(
   }
 
   const boards: MachineExplorerBoard[] = []
-  for (const [machine, pool] of localByMachine) {
-    boards.push(buildExplorerBoard(machine, pool, false, records, registry, cells))
+  const machines = new Set<string>([...localByMachine.keys(), ...localIncompleteByMachine.keys()])
+  for (const machine of machines) {
+    const pool = localByMachine.get(machine) ?? []
+    const board = buildExplorerBoard(machine, pool, false, records, registry, cells)
+    const incomplete = localIncompleteByMachine.get(machine) ?? []
+    if (incomplete.length) {
+      board.incompleteGroups = buildIncompleteGroups(incomplete, registry)
+      board.totalIncomplete = incomplete.length
+    }
+    boards.push(board)
   }
   if (cloudPool.length) {
     boards.push(buildExplorerBoard('cloud', cloudPool, true, records, registry, cells))

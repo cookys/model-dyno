@@ -9,6 +9,7 @@ on:
     paths:
       - 'public/public-bundles/**'
       - 'public/2080ti-swe/**'
+      - 'src/**'
   workflow_dispatch: {}
 
 permissions:

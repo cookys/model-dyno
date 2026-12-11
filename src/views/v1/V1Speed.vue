@@ -145,6 +145,17 @@ const activeBenchBoard = computed(() =>
   benchBoardForMachine(bench.value, activeLocalBoard.value?.machine),
 )
 
+// Display names straight from the concurrent-serving receipts (the same
+// strings the speed tables render), keyed by lowercase canonical id.
+const displayNames = computed(() => {
+  const m = new Map<string, string>()
+  for (const r of concurrencyRecords.value) {
+    if (r.model && !m.has(r.model.toLowerCase())) m.set(r.model.toLowerCase(), r.model)
+  }
+  return m
+})
+const displayNameOf = (canonical: string) => displayNames.value.get(canonical) ?? canonical
+
 const ttftGroups = computed(() => {
   const groups = new Map<string, { machine: string; config: string; cold: number | null; hot: number | null; note: string | null }>()
   for (const d of depthFindings.value) {
@@ -579,7 +590,7 @@ const METRICS = [
             </div>
 
             <div v-if="activeLocalBoard.totalIncomplete" class="border-t border-border/40 bg-muted/10 px-3 py-3">
-              <details class="group/incomplete">
+              <details class="group/incomplete" open>
                 <summary class="flex items-center gap-2 cursor-pointer select-none list-none">
                   <ChevronDown class="h-3 w-3 text-muted-foreground transition-transform group-open/incomplete:rotate-180 shrink-0" />
                   <Hourglass class="h-3 w-3 text-amber-500 shrink-0" />
@@ -596,7 +607,7 @@ const METRICS = [
                       type="button"
                       class="font-mono text-xs font-bold hover:text-brand"
                       @click.stop="goModel(gi.canonical)"
-                    >{{ gi.canonical }}</button>
+                    >{{ displayNameOf(gi.canonical) }}</button>
                     <div
                       v-for="r in gi.rows"
                       :key="r.cell.cell ?? r.alias ?? gi.canonical"

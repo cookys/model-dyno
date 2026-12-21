@@ -574,7 +574,7 @@ const METRICS = [
                               v-if="rowMachineLabel(r.cell.machine, activeLocalBoard.machine)"
                               class="text-[10px] text-muted-foreground font-mono"
                               :title="zh
-                                ? '这条记录自己的机器标签（与上方看板标签不同）'
+                                ? '這筆紀錄自己的機器標籤（與上方看板標籤不同）'
                                 : 'Own machine label of this run (differs from the board label above)'"
                             >{{ rowMachineLabel(r.cell.machine, activeLocalBoard.machine) }}</span>
                           </div>
@@ -670,7 +670,7 @@ const METRICS = [
                         v-if="rowMachineLabel(r.cell.machine, activeLocalBoard.machine)"
                         class="text-[10px] text-muted-foreground font-mono"
                         :title="zh
-                          ? '这条记录自己的机器标签（与上方看板标签不同）'
+                          ? '這筆紀錄自己的機器標籤（與上方看板標籤不同）'
                           : 'Own machine label of this run (differs from the board label above)'"
                       >{{ rowMachineLabel(r.cell.machine, activeLocalBoard.machine) }}</span>
                       <span

@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { useI18n } from '@/lib/i18n'
+import { isV1 } from '@/lib/uiVersion'
 import { loading, qualificationFeed, qualificationFeedError } from '@/lib/store'
 import {
   adoptCommand,
@@ -13,7 +14,7 @@ import {
   type QualificationEntry,
 } from '@/lib/qualificationFeed'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const feed = computed(() => qualificationFeed.value)
 
@@ -126,6 +127,12 @@ async function copy(e: QualificationEntry) {
           </div>
 
           <p class="text-xs text-muted-foreground">{{ t('licences.expiryNote') }}</p>
+
+          <p v-if="isV1" class="text-xs text-muted-foreground">
+            <RouterLink to="/v1/qualification" class="text-brand hover:underline">
+              {{ locale === 'zh' ? '一次比較所有角色 → 資格矩陣' : 'Compare every role at once → qualification matrix' }}
+            </RouterLink>
+          </p>
 
           <div v-for="g in groups" :key="g.role" class="space-y-2">
             <h3 class="text-sm font-semibold text-foreground flex items-center gap-2">

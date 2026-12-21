@@ -76,6 +76,11 @@ export interface RowProvenance {
 export interface SweCell {
   model: string
   cell?: string
+  /** The qualification board cell name this exam belongs to (feed entry `exam_cell`).
+   * The speed page joins it to the qualification matrix board cell by EXACT string
+   * equality — never derived from the display label or the cell id. Absent → the
+   * row has no known board cell and shows no qualification badge. */
+  exam_cell?: string
   display?: string
   source?: string
   owner?: string

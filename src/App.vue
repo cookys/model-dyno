@@ -2,7 +2,7 @@
 import { computed, watch } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { useI18n } from '@/lib/i18n'
-import { Sun, Moon, Monitor, Sparkles, Layers, Target, Trophy, Gauge, FlaskConical, ShieldCheck, ClipboardList, BadgeCheck } from 'lucide-vue-next'
+import { Sun, Moon, Monitor, Sparkles, Layers, Target, Trophy, Gauge, FlaskConical, ShieldCheck, ClipboardList, BadgeCheck, Grid3x3 } from 'lucide-vue-next'
 import { mode } from '@/lib/theme'
 import { activeUiVersion, setUiVersion, isV1, type UiVersion } from '@/lib/uiVersion'
 import {
@@ -68,6 +68,7 @@ const activeV1Tab = computed(() => {
   if (route.path.startsWith('/v1/method')) return 'method'
   if (route.path.startsWith('/v1/exam')) return 'exam'
   if (route.path.startsWith('/v1/licences')) return 'licences'
+  if (route.path.startsWith('/v1/qualification')) return 'qualification'
   return null
 })
 
@@ -100,6 +101,8 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => {
       list.push({ label: locale.value === 'zh' ? '為什麼可信' : 'Why trust this' })
     } else if (activeV1Tab.value === 'exam') {
       list.push({ label: locale.value === 'zh' ? '考卷' : 'Exam' })
+    } else if (activeV1Tab.value === 'qualification') {
+      list.push({ label: locale.value === 'zh' ? '資格矩陣' : 'Qualification matrix' })
     } else if (route.path.startsWith('/v1/speed')) {
       list.push({ label: locale.value === 'zh' ? '多快' : 'How fast' })
     } else if (route.name === 'ModelDetail' || route.name === 'V1ModelDetail') {
@@ -412,6 +415,20 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => {
             >
               <BadgeCheck class="h-4 w-4 mr-1.5" />
               {{ locale === 'zh' ? '執照' : 'Licences' }}
+            </Button>
+            <Button
+              :as="RouterLink"
+              to="/v1/qualification"
+              variant="ghost"
+              class="px-4 py-2 border-b-2 rounded-none font-bold text-sm transition-all relative cursor-pointer"
+              :class="[
+                activeV1Tab === 'qualification'
+                  ? 'border-brand text-brand bg-brand/10 dark:bg-brand/20 shadow-sm'
+                  : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50'
+              ]"
+            >
+              <Grid3x3 class="h-4 w-4 mr-1.5" />
+              {{ locale === 'zh' ? '資格矩陣' : 'Qualification matrix' }}
             </Button>
           </div>
         </div>

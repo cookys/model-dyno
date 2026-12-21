@@ -62,6 +62,10 @@ export interface PublicBundleFeedEntry {
   serving_backfilled?: boolean
   /** The RAW host text bench records were collected under — see SweCell.bench_machine. */
   bench_machine?: string
+  /** The qualification board cell name for this exam (same vocabulary as the
+   * qualification feed's `board.cell`). Optional: absent when the identity is not
+   * known — see SweCell.exam_cell. Carried through verbatim, never derived. */
+  exam_cell?: string
   /** Producer-supplied deployment provenance (engine / weights / base model / links). */
   provenance?: RowProvenance
   /** Producer's structured experiment-axis tags (engine/quant/draft/lineage/thinking/temp/variant/…). */
@@ -215,6 +219,8 @@ interface PublicBundleProjectionMetadata {
   serving_backfilled?: boolean
   /** See PublicBundleFeedEntry.bench_machine — copied onto the projected cell. */
   bench_machine?: string
+  /** See PublicBundleFeedEntry.exam_cell — copied onto the projected cell. */
+  exam_cell?: string
   publisher?: string
   operator?: string
   access_label?: string
@@ -552,6 +558,7 @@ export function projectScorecardRowsFromPublicBundle(
     return [{
       model: stringOrNull(comparisonKey.model) ?? subjectDisplay(subject, comparisonKey, run),
       cell: stringOrNull(subject?.display_slug) ?? undefined,
+      exam_cell: metadata.exam_cell,
       display: subjectDisplay(subject, comparisonKey, run),
       source: `public-bundle:${benchId}`,
       owner: metadata.owner,
@@ -1015,6 +1022,7 @@ function normalizeFeedEntry(raw: unknown): PublicBundleFeedEntry | null {
     // Only a real `true` counts: "true" / 1 / … are not the mark.
     serving_backfilled: boolOrNull(entry.serving_backfilled) === true ? true : undefined,
     bench_machine: stringOrNull(entry.bench_machine) ?? undefined,
+    exam_cell: stringOrNull(entry.exam_cell) ?? undefined,
     publisher: stringOrNull(entry.publisher) ?? undefined,
     operator: stringOrNull(entry.operator) ?? undefined,
     access_label: stringOrNull(entry.access_label) ?? undefined,

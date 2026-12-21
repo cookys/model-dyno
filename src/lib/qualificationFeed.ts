@@ -11,7 +11,19 @@
 //     corpus / prompt contract;
 //   * harness_version / runner_version are ENVIRONMENT: recorded and displayed, never gating.
 
-export const QUALIFICATION_FEED_SCHEMA = 'model-dyno.qualification-feed.v1'
+/** Accepted feed schemas. v2 is the v1 document with only the `schema` string changed
+ * (producer contract) — both are accepted; anything else is refused. */
+export const QUALIFICATION_FEED_SCHEMAS = [
+  'model-dyno.qualification-feed.v1',
+  'model-dyno.qualification-feed.v2',
+] as const
+
+export type QualificationFeedSchema = (typeof QUALIFICATION_FEED_SCHEMAS)[number]
+
+/** Kept as the canonical (oldest accepted) schema id so existing consumers of the
+ * single-schema constant keep working; the sanitizer accepts every accepted schema. */
+export const QUALIFICATION_FEED_SCHEMA: QualificationFeedSchema = 'model-dyno.qualification-feed.v1'
+
 export const QUALIFICATION_FEED_URL = './public-bundles/qualification-feed.json'
 
 export interface QualificationSeat {
@@ -194,10 +206,11 @@ function sanitizeStrike(raw: unknown): QualificationStrike | null {
   }
 }
 
-/** null when the payload is not a v1 feed — the page then says "not published", never guesses. */
+/** null when the payload is not a v1/v2 feed — the page then says "not published", never guesses. */
 export function sanitizeQualificationFeed(raw: unknown): QualificationFeed | null {
   const f = obj(raw)
-  if (f.schema !== QUALIFICATION_FEED_SCHEMA) return null
+  const schema = QUALIFICATION_FEED_SCHEMAS.find((s) => s === f.schema)
+  if (!schema) return null
   const defaults = (Array.isArray(f.defaults) ? f.defaults : [])
     .map(sanitizeQualificationEntry)
     .filter((e): e is QualificationEntry => e !== null)
@@ -211,7 +224,7 @@ export function sanitizeQualificationFeed(raw: unknown): QualificationFeed | nul
     roleSummary[role] = { qualified: int(c.qualified) ?? 0, failed: int(c.failed) ?? 0, other: int(c.other) ?? 0 }
   }
   return {
-    schema: QUALIFICATION_FEED_SCHEMA,
+    schema,
     owner: str(f.owner) ?? '',
     exam: str(f.exam),
     generated_at: str(f.generated_at),

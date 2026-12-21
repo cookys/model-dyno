@@ -6,7 +6,7 @@
 // pass over a newer failure, and count what is left. Dependency-free on purpose so the
 // node:test suite can transpile and run it (same contract as qualificationFeed.ts).
 
-import type { QualificationEntry } from './qualificationFeed'
+import type { QualificationEntry, QualificationStrike } from './qualificationFeed'
 
 /** The six roles the matrix shows, in display order. */
 export const ROLES = [
@@ -41,6 +41,15 @@ export interface MatrixRow {
   tested: number
   passed: number
   failed: number
+  /** Newest administration date across the row's entries (null when none carries one).
+   * Shared-cell tiebreak (item 4) and the badge tooltip read this. */
+  examDate: string | null
+  /** True when any entry of this seat is a legacy (舊制) record — marked, not hidden. */
+  legacy: boolean
+  /** Per-role strike marks (有違規紀錄): a strike names an EXACT seat role (engine × runner ×
+   * role × effort — same rule as strikesForEntry), so only the struck roles are marked,
+   * never the seat's whole row. Marked, not hidden. */
+  struckRoles: MatrixRole[]
   cells: Record<MatrixRole, MatrixCell>
 }
 
@@ -66,7 +75,10 @@ function pickNewer(a: QualificationEntry, b: QualificationEntry): QualificationE
 /** One row per seat, six cells each. Entries whose role is not one of ROLES are ignored —
  * they never render a column. Row order is deterministic (engine, runner, effort) so the
  * page and the tests see the same sequence regardless of feed order. */
-export function buildQualificationMatrix(entries: QualificationEntry[]): MatrixRow[] {
+export function buildQualificationMatrix(
+  entries: QualificationEntry[],
+  strikes: readonly QualificationStrike[] = [],
+): MatrixRow[] {
   const rows = new Map<string, MatrixRow>()
   entries.forEach((entry) => {
     const seat = entry.seat
@@ -81,16 +93,44 @@ export function buildQualificationMatrix(entries: QualificationEntry[]): MatrixR
         tested: 0,
         passed: 0,
         failed: 0,
+        examDate: null,
+        legacy: false,
+        struckRoles: [],
         cells: {} as Record<MatrixRole, MatrixCell>,
       }
       for (const role of ROLES) row.cells[role] = { state: 'untested', entry: null, attempts: 0 }
       rows.set(key, row)
     }
+    // legacy / strike marks are seat-level facts about the record itself (item 5):
+    // read from the fields the feed really has, never invented.
+    if (entry.feed.legacy === true) row.legacy = true
+    const d = entry.administration.date
+    if (d !== null && (row.examDate === null || d > row.examDate)) row.examDate = d
     if (!ROLES.includes(entry.role as MatrixRole)) return
     const cell = row.cells[entry.role as MatrixRole]
     cell.attempts += 1
     cell.entry = cell.entry ? pickNewer(cell.entry, entry) : entry
   })
+
+  // A strike attaches to the EXACT seat (engine × runner × role × effort) — same rule as
+  // strikesForEntry in qualificationFeed.ts: a legacy (effort=null) strike belongs to the
+  // legacy seat only, an effort-scoped strike never leaks onto a sibling tier, and only the
+  // struck ROLE is marked — never the seat's other roles.
+  const struck = new Map<string, Set<MatrixRole>>()
+  for (const s of strikes) {
+    if (!ROLES.includes(s.role as MatrixRole)) continue
+    const key = seatKey(s.engine, s.runner, s.effort)
+    let roles = struck.get(key)
+    if (!roles) {
+      roles = new Set<MatrixRole>()
+      struck.set(key, roles)
+    }
+    roles.add(s.role as MatrixRole)
+  }
+  for (const row of rows.values()) {
+    const roles = struck.get(seatKey(row.engine, row.runner, row.effort))
+    if (roles) row.struckRoles = ROLES.filter((r) => roles.has(r))
+  }
 
   const out: MatrixRow[] = []
   for (const row of rows.values()) {
@@ -167,39 +207,59 @@ export interface BoardCellCount {
   passed: number
   tested: number
   total: number
+  /** The seat's exam date (administration.date of the winning row), newest-first tiebreak. */
+  examDate: string | null
+  /** The winning seat's record is a legacy (舊制) record — marked, not hidden. */
+  legacy: boolean
+  /** Roles of the winning seat that carry a strike (有違規紀錄) — per role, exact seat only. */
+  struckRoles: MatrixRole[]
 }
 
-/** Map from feed.board_cell to {passed, tested, total: 6}. When two rows share a board cell,
- * keep the one with more tested roles. Rows without a board cell are skipped. */
+/** Tiebreak for two seats sharing one board cell (task item 4):
+ * more roles taken wins; on a tie the NON-legacy seat wins; then the latest exam date. */
+function seatBeats(a: MatrixRow, b: MatrixRow): boolean {
+  if (a.tested !== b.tested) return a.tested > b.tested
+  if (a.legacy !== b.legacy) return !a.legacy
+  const da = a.examDate
+  const db = b.examDate
+  if (da === null) return false
+  if (db === null) return true
+  return da >= db
+}
+
+/** Map from feed board cell to the badge counts of ONE seat. When several seats share a
+ * board cell: the seat with the most roles taken wins; on a tie the seat that is not a
+ * legacy record wins; then the latest exam date. Rows without a board cell — and rows
+ * where no role was taken — are skipped: a cell with no exam never shows 0/6. */
 export function passCountByBoardCell(rows: MatrixRow[]): Record<string, BoardCellCount> {
   const best = new Map<string, MatrixRow>()
   for (const row of rows) {
     const cell = row.boardCell
-    if (!cell) continue
+    if (!cell || row.tested === 0) continue
     const prev = best.get(cell)
-    if (!prev || row.tested > prev.tested) best.set(cell, row)
+    if (!prev || seatBeats(row, prev)) best.set(cell, row)
   }
   const out: Record<string, BoardCellCount> = {}
-  for (const [cell, row] of best) out[cell] = { passed: row.passed, tested: row.tested, total: ROLES.length }
+  for (const [cell, row] of best) {
+    out[cell] = {
+      passed: row.passed,
+      tested: row.tested,
+      total: ROLES.length,
+      examDate: row.examDate,
+      legacy: row.legacy,
+      struckRoles: row.struckRoles,
+    }
+  }
   return out
 }
 
-/** Normalise a cell/board identifier for joining: trim, lowercase, strip a trailing
- * 12-hex digest suffix (`-e2a3369e8986`) that the speed feed appends to display slugs. */
-function normalizeCellId(id: string): string {
-  return id.trim().toLowerCase().replace(/-[0-9a-f]{12}$/, '')
-}
-
-/** The {passed, total} count for a speed row's cell id, or null when no feed board cell
- * matches it. Matching is normalised-equality on the board cell (see normalizeCellId). */
-export function boardCellCountForCellId(
-  cellId: string | null | undefined,
+/** The badge counts for a speed row's exam cell, or null when the row has no `exam_cell`
+ * or no feed board cell equals it. EXACT string equality only — no prefix, no case
+ * folding, no digest-stripping, no name matching (task item 2). */
+export function boardCellCountForExamCell(
+  examCell: string | null | undefined,
   counts: Record<string, BoardCellCount>,
 ): BoardCellCount | null {
-  if (!cellId) return null
-  const norm = normalizeCellId(cellId)
-  for (const [cell, count] of Object.entries(counts)) {
-    if (normalizeCellId(cell) === norm) return count
-  }
-  return null
+  if (!examCell) return null
+  return counts[examCell] ?? null
 }

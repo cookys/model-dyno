@@ -30,7 +30,7 @@ import {
   sortHarnessRows,
   type HarnessSortKey,
 } from '@/lib/speedFrontier'
-import { boardCellCountForCellId, buildQualificationMatrix, passCountByBoardCell } from '@/lib/qualificationMatrix'
+import { boardCellCountForExamCell, buildQualificationMatrix, passCountByBoardCell } from '@/lib/qualificationMatrix'
 import { machineTokens, sameMachine } from '@/lib/machineMatch'
 import ScorePill from '@/components/v1/ScorePill.vue'
 import ExamBadge from '@/components/v1/ExamBadge.vue'
@@ -51,18 +51,27 @@ const { locale } = useI18n()
 const router = useRouter()
 const zh = computed(() => locale.value === 'zh')
 
-// Qualification badge: a row whose cell id matches a feed board cell gets an n/6 link to
-// /v1/qualification. The feed is loaded once by the store; a failed load leaves the badge off.
+// Qualification badge: a speed row whose `exam_cell` EXACTLY equals a feed board cell
+// gets an n/6 link to /v1/qualification (no prefix/name matching — item 2). A row
+// without `exam_cell`, or a seat with no exam at all, shows no badge — never 0/6.
+// The feed is loaded once by the store; a failed load leaves the badge off.
 const boardCellCounts = computed(() => {
   const feed = qualificationFeed.value
   if (!feed) return {}
-  return passCountByBoardCell(buildQualificationMatrix(feed.defaults))
+  return passCountByBoardCell(buildQualificationMatrix(feed.defaults, feed.strikes))
 })
 
-function qualificationBadge(cellId: string | null | undefined) {
-  const count = boardCellCountForCellId(cellId, boardCellCounts.value)
+function qualificationBadge(cell: { exam_cell?: string } | null | undefined) {
+  if (!cell?.exam_cell) return null
+  const count = boardCellCountForExamCell(cell.exam_cell, boardCellCounts.value)
   if (!count) return null
-  return { passed: count.passed, total: count.total }
+  return { passed: count.passed, tested: count.tested, total: count.total }
+}
+
+function badgeTitle(b: { passed: number; tested: number; total: number }): string {
+  return zh.value
+    ? `資格矩陣:已考 ${b.tested} / ${b.total} 個角色,通過 ${b.passed} 個(未考不等於不合格)`
+    : `Qualification matrix: ${b.tested} of ${b.total} roles taken, ${b.passed} passed (untested is not failed)`
 }
 
 const explorerBoards = computed(() =>
@@ -380,12 +389,12 @@ const METRICS = [
                 <td class="px-3 py-2.5">
                   <span class="font-mono font-semibold hover:text-brand">{{ r.canonical }}</span>
                   <RouterLink
-                    v-if="qualificationBadge(r.cell.cell)"
+                    v-if="qualificationBadge(r.cell)"
                     to="/v1/qualification"
                     class="ml-1.5 inline-flex items-center rounded-full border border-border/60 bg-muted/40 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground hover:text-brand hover:border-brand/40 transition-colors"
-                    :title="zh ? '資格矩陣：通過數 / 六個角色' : 'Qualification matrix: passed / six roles'"
+                    :title="badgeTitle(qualificationBadge(r.cell)!)"
                     @click.stop
-                  >{{ qualificationBadge(r.cell.cell)!.passed }}/{{ qualificationBadge(r.cell.cell)!.total }}</RouterLink>
+                  >{{ qualificationBadge(r.cell)!.passed }}/{{ qualificationBadge(r.cell)!.total }}</RouterLink>
                   <span v-if="!r.rankable" class="ml-1" title="experiment leg">🧪</span>
                 </td>
                 <td class="px-3 py-2.5">

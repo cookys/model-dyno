@@ -50,7 +50,7 @@ function entry(overrides = {}) {
       owner: 'test',
       origin_host: null,
       record_id: null,
-      legacy: false,
+      legacy: 'legacy' in overrides ? overrides.legacy : false,
       evidence_url: null,
       board_cell: 'board_cell' in overrides ? overrides.board_cell : 'cell-a',
       board_join: null,
@@ -234,4 +234,155 @@ test('real feed: glimmer-1.5 row has six tested cells; every entry lands in exac
     assert.equal(glimmer.cells[role].attempts, 1)
   }
   assert.equal(glimmer.boardCell, 'glimmer-1.5-gw')
+})
+
+// ---------------------------------------------------------------------------
+// Fleet-Task 01MACYWNQFKSQF4YG63WX8VSR2 — repair pass on the real published data
+// ---------------------------------------------------------------------------
+
+// qualificationFeed.ts is transpiled the same way so the REAL published feed can be
+// sanitized here: the matrix must work on the v2 document the producer actually ships.
+async function loadFeedModule() {
+  const src = read('src/lib/qualificationFeed.ts')
+  const out = ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  const dir = mkdtempSync(join(tmpdir(), 'qual-feed-mx-'))
+  const file = join(dir, 'qualificationFeed.mjs')
+  writeFileSync(file, out)
+  return import(pathToFileURL(file).href)
+}
+
+test('real published v2 feed sanitizes; matrix has more than 50 rows and glimmer-1.5 has six passes', async () => {
+  const [m, fm] = await Promise.all([loadModule(), loadFeedModule()])
+  const raw = JSON.parse(read('public/public-bundles/qualification-feed.json'))
+  assert.equal(raw.schema, 'model-dyno.qualification-feed.v2', 'the published feed really is v2')
+  const feed = fm.sanitizeQualificationFeed(raw)
+  assert.ok(feed, 'the v2 document must sanitize (this failed on the v1-only loader)')
+  const rows = m.buildQualificationMatrix(feed.defaults, feed.strikes)
+  assert.ok(rows.length > 50, `matrix must have more than 50 rows (got ${rows.length})`)
+  const glimmer = rows.find((r) => r.engine === 'glimmer-1.5')
+  assert.ok(glimmer, 'glimmer-1.5 row exists in the real feed')
+  assert.equal(glimmer.passed, 6, 'glimmer-1.5 has six passes')
+  assert.equal(glimmer.tested, 6)
+  assert.equal(glimmer.failed, 0)
+})
+
+test('unknown schema is still refused; v1 and v2 are both accepted', async () => {
+  const fm = await loadFeedModule()
+  const v1 = JSON.parse(read('tests/fixtures/qualification-feed.sample.json'))
+  assert.equal(fm.sanitizeQualificationFeed(v1).schema, 'model-dyno.qualification-feed.v1')
+  const real = JSON.parse(read('public/public-bundles/qualification-feed.json'))
+  assert.equal(fm.sanitizeQualificationFeed(real).schema, 'model-dyno.qualification-feed.v2')
+  // anything else — including a near-miss version — is refused, never guessed
+  assert.equal(fm.sanitizeQualificationFeed({ ...real, schema: 'model-dyno.qualification-feed.v3' }), null)
+  assert.equal(fm.sanitizeQualificationFeed({ ...real, schema: 'model-dyno.something.else' }), null)
+  assert.equal(fm.sanitizeQualificationFeed(null), null)
+})
+
+test('badge join: exam_cell matches the board cell by EXACT string equality only', async () => {
+  const m = await loadModule()
+  const rows = m.buildQualificationMatrix(ROLES.map((role, i) =>
+    entry({ default_id: `g-${i}`, role, status: 'qualified', board_cell: 'glimmer-1.5-gw' })))
+  const counts = m.passCountByBoardCell(rows)
+  assert.deepEqual(m.boardCellCountForExamCell('glimmer-1.5-gw', counts),
+    { passed: 6, tested: 6, total: 6, examDate: '2026-01-01', legacy: false, struckRoles: [] })
+  // exact equality only: no prefix, no case folding, no digest-stripping, no name matching
+  assert.equal(m.boardCellCountForExamCell('glimmer-1.5-gw-extra', counts), null, 'prefix must not match')
+  assert.equal(m.boardCellCountForExamCell('GLIMMER-1.5-GW', counts), null, 'case must not be folded')
+  assert.equal(m.boardCellCountForExamCell('glimmer-1.5', counts), null, 'a shorter name must not match')
+  assert.equal(m.boardCellCountForExamCell('glimmer', counts), null, 'a model name must not match')
+})
+
+test('no exam_cell gives no badge — a row whose seat has no exam never shows 0/6', async () => {
+  const m = await loadModule()
+  const rows = m.buildQualificationMatrix([entry({ role: 'owner', status: 'qualified', board_cell: 'c1' })])
+  const counts = m.passCountByBoardCell(rows)
+  // a speed row without exam_cell (undefined, null, or empty string) shows no badge
+  assert.equal(m.boardCellCountForExamCell(undefined, counts), null)
+  assert.equal(m.boardCellCountForExamCell(null, counts), null)
+  assert.equal(m.boardCellCountForExamCell('', counts), null)
+  // an exam_cell that names no feed board cell also shows no badge (never 0/6)
+  assert.equal(m.boardCellCountForExamCell('unknown-cell', counts), null)
+  // a seat that took NO displayable role (its only entry names a role outside the six)
+  // never wins the cell — 0/6 is never shown
+  const zeroTested = m.buildQualificationMatrix([
+    entry({ role: 'implementer', status: 'qualified', board_cell: 'shared' }),
+    entry({ default_id: 'x', role: 'not-a-display-role', status: 'qualified', board_cell: 'shared' }),
+  ])
+  const sharedCount = m.passCountByBoardCell(zeroTested).shared
+  assert.equal(sharedCount.tested, 1, 'a zero-tested seat is skipped, not 0/6')
+  // and when the zero-tested seat is the ONLY one on the cell, the cell has no badge at all
+  const onlyZero = m.buildQualificationMatrix([
+    entry({ role: 'not-a-display-role', status: 'qualified', board_cell: 'solo' }),
+  ])
+  assert.equal(m.passCountByBoardCell(onlyZero).solo, undefined)
+})
+
+test('shared board cell tie rule: most roles taken wins; tie → non-legacy; then latest exam date', async () => {
+  const m = await loadModule()
+  // (a) most roles taken wins
+  const threeRoles = ROLES.slice(0, 3).map((role, i) =>
+    entry({ default_id: `three-${i}`, role, status: 'qualified', board_cell: 'shared' }))
+  const oneRole = [entry({ role: 'owner', status: 'qualified', board_cell: 'shared' })]
+  let counts = m.passCountByBoardCell([...m.buildQualificationMatrix(threeRoles), ...m.buildQualificationMatrix(oneRole)])
+  assert.equal(counts.shared.tested, 3, 'the seat with more roles taken wins')
+
+  // (b) equal roles taken → the NON-legacy seat wins
+  const legacySeat = m.buildQualificationMatrix([entry({ role: 'owner', status: 'qualified', board_cell: 'shared', legacy: true })])
+  const modernSeat = m.buildQualificationMatrix([entry({ default_id: 'm', role: 'implementer', status: 'qualified', board_cell: 'shared', legacy: false })])
+  counts = m.passCountByBoardCell([...legacySeat, ...modernSeat])
+  assert.equal(counts.shared.legacy, false, 'on a tested tie the non-legacy seat wins')
+  // order must not matter
+  counts = m.passCountByBoardCell([...modernSeat, ...legacySeat])
+  assert.equal(counts.shared.legacy, false, 'non-legacy wins regardless of input order')
+
+  // (c) equal roles taken, both non-legacy → the latest exam date wins
+  const older = m.buildQualificationMatrix([entry({ default_id: 'old', role: 'owner', status: 'qualified', board_cell: 'shared', date: '2026-01-01' })])
+  const newer = m.buildQualificationMatrix([entry({ default_id: 'new', role: 'implementer', status: 'qualified', board_cell: 'shared', date: '2026-06-01' })])
+  counts = m.passCountByBoardCell([...older, ...newer])
+  assert.equal(counts.shared.examDate, '2026-06-01', 'latest exam date wins on a full tie')
+  counts = m.passCountByBoardCell([...newer, ...older])
+  assert.equal(counts.shared.examDate, '2026-06-01', 'latest exam date wins regardless of input order')
+})
+
+test('legacy record keeps the green cell but is marked; strike marks the exact seat only', async () => {
+  const m = await loadModule()
+  // legacy: the row carries the mark, the verdict colour is untouched
+  const rows = m.buildQualificationMatrix([
+    entry({ role: 'implementer', status: 'qualified', legacy: true }),
+  ])
+  assert.equal(rows[0].legacy, true, 'a legacy record is marked on the row')
+  assert.equal(rows[0].cells.implementer.state, 'qualified', 'the cell stays a pass')
+  // a plain pass carries no mark
+  const plain = m.buildQualificationMatrix([entry({ role: 'implementer', status: 'qualified' })])
+  assert.equal(plain[0].legacy, false)
+
+  // strike: attaches to the EXACT seat (engine × runner × role × effort), like strikesForEntry
+  const strike = { engine: 'grok-4.6', runner: 'grok', role: 'implementer', effort: 'high' }
+  const struck = m.buildQualificationMatrix([
+    entry({ engine: 'grok-4.6', runner: 'grok', effort: 'high', role: 'implementer', status: 'qualified' }),
+    entry({ engine: 'grok-4.6', runner: 'grok', effort: 'high', role: 'reviewer', status: 'qualified' }),
+    entry({ engine: 'grok-4.6', runner: 'grok', effort: 'low', role: 'implementer', status: 'qualified' }),
+  ], [strike])
+  const high = struck.find((r) => r.effort === 'high')
+  const low = struck.find((r) => r.effort === 'low')
+  assert.deepEqual(high.struckRoles, ['implementer'], 'the struck seat marks the EXACT role')
+  assert.deepEqual(low.struckRoles, [], 'a sibling effort tier is never marked')
+  assert.deepEqual(high.struckRoles, ['implementer'], 'the seat\'s OTHER roles are never marked')
+  assert.equal(high.cells.implementer.state, 'qualified', 'the struck cell stays a pass — marked, not hidden')
+  // the board-cell counts carry the per-role marks too
+  const cellCounts = m.passCountByBoardCell(struck)
+  assert.deepEqual(cellCounts['cell-a'].struckRoles, ['implementer'],
+    'the winning seat of a shared cell carries its per-role strike marks')
+  // a legacy (effort=null) strike belongs to the legacy seat only
+  const legacyStrike = { engine: 'grok-4.6', runner: 'grok', role: 'implementer', effort: null }
+  const mixed = m.buildQualificationMatrix([
+    entry({ engine: 'grok-4.6', runner: 'grok', effort: null, role: 'implementer', status: 'qualified', legacy: true }),
+    entry({ engine: 'grok-4.6', runner: 'grok', effort: 'high', role: 'implementer', status: 'qualified' }),
+  ], [legacyStrike])
+  assert.deepEqual(mixed.find((r) => r.effort === null).struckRoles, ['implementer'],
+    'legacy strike marks the legacy seat\'s implementer role')
+  assert.deepEqual(mixed.find((r) => r.effort === 'high').struckRoles, [],
+    'legacy strike never leaks onto an effort tier')
 })

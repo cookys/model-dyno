@@ -28,7 +28,7 @@ const feed = computed(() => qualificationFeed.value)
 const rows = computed<MatrixRow[]>(() => {
   const f = feed.value
   if (!f) return []
-  return buildQualificationMatrix(f.defaults)
+  return buildQualificationMatrix(f.defaults, f.strikes)
 })
 
 const sortBy = ref<MatrixSortBy>('passed')
@@ -68,9 +68,35 @@ function cellTitle(row: MatrixRow, role: string): string {
     if (a.runner_version) parts.push(`${t('qualification.cell.runner')}: ${a.runner_version}`)
     if (cell.attempts > 1) parts.push(t('qualification.cell.attempts').replace('{n}', String(cell.attempts)))
   }
+  // item 5: a legacy record or a strike keeps the verdict colour but is never
+  // presented as a plain pass — say it in the tooltip and mark the cell.
+  // A strike names an EXACT role, so only that role's cell says so.
+  if (cell.entry?.feed.legacy) parts.push(t('qualification.cell.legacy'))
+  if (cell.entry && row.struckRoles.includes(role as (typeof ROLES)[number])) {
+    parts.push(t('qualification.cell.struck'))
+  }
   // the feed carries no expiry date — say so rather than stay silent
   parts.push(t('qualification.cell.noExpiry'))
   return parts.join('\n')
+}
+
+/** Item 5 marker for one cell: legacy wins when both apply; a strike marks only its
+ * own role. null when the cell is a plain pass — colour then carries the whole story. */
+function cellMark(row: MatrixRow, role: (typeof ROLES)[number]): { text: string; title: string } | null {
+  const cell = row.cells[role]
+  if (cell.state !== 'qualified' || !cell.entry) return null
+  if (cell.entry.feed.legacy) return { text: '舊', title: t('qualification.cell.legacy') }
+  if (row.struckRoles.includes(role)) return { text: '違', title: t('qualification.cell.struck') }
+  return null
+}
+
+/** Item 3: the passed column says how many roles were TAKEN as well as how many
+ * passed, so 1/6 with one role taken is not read as five failures. */
+function passedTitle(row: MatrixRow): string {
+  return t('qualification.passedTitle')
+    .replace('{tested}', String(row.tested))
+    .replace('{total}', String(ROLES.length))
+    .replace('{passed}', String(row.passed))
 }
 
 function effortLabel(row: MatrixRow): string {
@@ -165,16 +191,23 @@ function cellScoreText(row: MatrixRow, role: string): string {
                     :title="cellTitle(row, role)"
                   >
                     <span
-                      class="inline-flex flex-col items-center gap-0.5 rounded border px-1.5 py-1 w-full"
+                      class="relative inline-flex flex-col items-center gap-0.5 rounded border px-1.5 py-1 w-full"
                       :class="cellClass(row.cells[role].state)"
                     >
                       <span class="font-semibold leading-none">{{ stateLabel(row.cells[role].state) }}</span>
                       <span v-if="cellScoreText(row, role)" class="text-[10px] font-mono leading-none">
                         {{ cellScoreText(row, role) }}
                       </span>
+                      <!-- item 5: legacy / strike marker on a qualified cell — colour stays,
+                           the mark says this pass is not a plain one -->
+                      <span
+                        v-if="cellMark(row, role)"
+                        class="absolute -top-1 -right-1 inline-flex h-3 w-3 items-center justify-center rounded-full border border-amber-500/50 bg-amber-500/15 text-[8px] leading-none text-amber-700 dark:text-amber-400"
+                        :title="cellMark(row, role)!.title"
+                      >{{ cellMark(row, role)!.text }}</span>
                     </span>
                   </td>
-                  <td class="px-2 py-1.5 text-center font-mono font-semibold">
+                  <td class="px-2 py-1.5 text-center font-mono font-semibold" :title="passedTitle(row)">
                     {{ row.passed }}/{{ ROLES.length }}
                   </td>
                 </tr>

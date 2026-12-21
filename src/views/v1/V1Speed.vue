@@ -535,6 +535,13 @@ const METRICS = [
                               class="rounded border border-border/60 bg-muted/40 px-1.5 py-0.5 font-mono text-[10px]"
                             >{{ chip }}</span>
                             <span v-if="!r.chips.length" class="text-muted-foreground text-[10px]">—</span>
+                            <span
+                              v-if="r.cell.serving_backfilled"
+                              class="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400"
+                              :title="zh
+                                ? '機器欄是事後依證據補登，不是考試當下記錄'
+                                : 'Machine was filled in afterwards from evidence, not recorded during the run'"
+                            >{{ zh ? '補登' : 'backfilled' }}</span>
                             <span v-if="!r.rankable" class="text-[10px]" title="experiment leg">🧪</span>
                           </div>
                           <div v-if="r.alias" class="text-[10px] text-muted-foreground font-mono truncate max-w-[280px] mt-0.5" :title="r.alias">

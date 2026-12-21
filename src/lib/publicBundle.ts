@@ -58,6 +58,8 @@ export interface PublicBundleFeedEntry {
   operator?: string
   access_label?: string
   billing?: string
+  /** The `machine` value was filled in afterwards from evidence, not recorded during the run. */
+  serving_backfilled?: boolean
   /** Producer-supplied deployment provenance (engine / weights / base model / links). */
   provenance?: RowProvenance
   /** Producer's structured experiment-axis tags (engine/quant/draft/lineage/thinking/temp/variant/…). */
@@ -207,6 +209,8 @@ export interface PublicBundleDashboardProjection extends PublicBundleScorecardPr
 interface PublicBundleProjectionMetadata {
   owner?: string
   machine?: string
+  /** See PublicBundleFeedEntry.serving_backfilled — copied onto the projected cell. */
+  serving_backfilled?: boolean
   publisher?: string
   operator?: string
   access_label?: string
@@ -549,6 +553,7 @@ export function projectScorecardRowsFromPublicBundle(
       owner: metadata.owner,
       profile: subjectProfile(subject, comparisonKey),
       machine: metadata.machine,
+      serving_backfilled: metadata.serving_backfilled === true ? true : undefined,
       publisher: metadata.publisher,
       operator: metadata.operator,
       harness: stringOrNull(comparisonKey.harness) ?? stringOrNull(subject?.harness) ?? undefined,
@@ -613,6 +618,7 @@ export function projectSharedCellsFromScorecardRows(cells: SweCell[]): SharedSwe
     owner: cell.owner,
     harness: cell.harness,
     machine: cell.machine,
+    serving_backfilled: cell.serving_backfilled,
     profile: cell.profile,
     n_graded: cell.n_graded,
     n_passed: cell.n_passed,
@@ -709,6 +715,7 @@ export function projectCompIndexFromScorecardRows(cells: SweCell[], meta: SweMet
         harness: cell.harness,
         access_label: cell.access_label,
         machine: cell.machine,
+        serving_backfilled: cell.serving_backfilled,
         provenance: cell.provenance,
         cell: cell.cell ?? cell.profile ?? cell.model,
         source: cell.source ?? 'public-bundle',
@@ -998,6 +1005,8 @@ function normalizeFeedEntry(raw: unknown): PublicBundleFeedEntry | null {
     label: stringOrNull(entry.label) ?? undefined,
     owner: stringOrNull(entry.owner) ?? undefined,
     machine: stringOrNull(entry.machine) ?? undefined,
+    // Only a real `true` counts: "true" / 1 / … are not the mark.
+    serving_backfilled: boolOrNull(entry.serving_backfilled) === true ? true : undefined,
     publisher: stringOrNull(entry.publisher) ?? undefined,
     operator: stringOrNull(entry.operator) ?? undefined,
     access_label: stringOrNull(entry.access_label) ?? undefined,

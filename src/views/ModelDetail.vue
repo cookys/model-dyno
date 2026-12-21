@@ -2,7 +2,7 @@
 import { computed, h } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from '@/lib/i18n'
-import { dashboardRecords, nowMs, loading, scorecardSweCells, scorecardSweMeta } from '@/lib/store'
+import { dashboardRecords, nowMs, loading, sweCellsByExam, scorecardSweMeta } from '@/lib/store'
 import { matchSweCellsByModelAlias } from '@/lib/identity'
 import DataTable from '@/components/DataTable.vue'
 import type { Column } from '@/components/DataTable.vue'
@@ -92,7 +92,7 @@ const mappedRows = computed(() => {
 })
 
 const matchedSweCells = computed(() => {
-  return matchSweCellsByModelAlias(props.alias, scorecardSweCells.value)
+  return matchSweCellsByModelAlias(props.alias, sweCellsByExam.value)
 })
 
 const matchedSweRows = computed(() => {

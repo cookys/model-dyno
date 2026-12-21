@@ -2,7 +2,7 @@
 import { computed, h } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from '@/lib/i18n'
-import { dashboardRecords, nowMs, loading, dashboardSharedCells, scorecardSweCells, scorecardSweMeta } from '@/lib/store'
+import { dashboardRecords, nowMs, loading, sweCellsByExam, dashboardSharedCells, scorecardSweMeta } from '@/lib/store'
 import { matchSweCellsByOwner } from '@/lib/identity'
 import DataTable from '@/components/DataTable.vue'
 import type { Column } from '@/components/DataTable.vue'
@@ -119,7 +119,7 @@ const cols = computed<Column<any>[]>(() => [
 ])
 
 const matchedSweCells = computed(() => {
-  return matchSweCellsByOwner(props.id, scorecardSweCells.value, dashboardSharedCells.value)
+  return matchSweCellsByOwner(props.id, sweCellsByExam.value, dashboardSharedCells.value)
 })
 
 const matchedSweRows = computed(() => {

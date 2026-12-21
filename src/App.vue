@@ -7,7 +7,7 @@ import { mode } from '@/lib/theme'
 import { activeUiVersion, setUiVersion, isV1, type UiVersion } from '@/lib/uiVersion'
 import {
   dashboardRecords,
-  scorecardSweCells,
+  sweCellsByExam,
   generatedAt,
   loading,
   error,
@@ -35,7 +35,7 @@ const contributorsCount = computed(() => {
   return new Set(conts).size
 })
 
-const sweCellsCount = computed(() => scorecardSweCells.value.length)
+const sweCellsCount = computed(() => sweCellsByExam.value.length)
 const generatedDateStr = computed(() => shortDate(generatedAt.value))
 
 // Switch UI Version

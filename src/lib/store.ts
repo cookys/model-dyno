@@ -81,6 +81,8 @@ export interface SweCell {
   owner?: string
   profile?: string
   machine?: string
+  /** The `machine` value was filled in afterwards from evidence, not recorded during the run. */
+  serving_backfilled?: boolean
   publisher?: string
   operator?: string
   harness?: string
@@ -157,6 +159,8 @@ export interface SharedSweCell {
   owner?: string
   harness?: string
   machine?: string
+  /** See SweCell.serving_backfilled. */
+  serving_backfilled?: boolean
   profile?: string
   n_graded?: number
   n_passed?: number
@@ -223,6 +227,8 @@ export interface CompCell {
   harness?: string
   access_label?: string
   machine?: string
+  /** See SweCell.serving_backfilled. */
+  serving_backfilled?: boolean
   provenance?: RowProvenance
   cell: string
   source: string

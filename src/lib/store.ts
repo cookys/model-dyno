@@ -83,6 +83,11 @@ export interface SweCell {
   machine?: string
   /** The `machine` value was filled in afterwards from evidence, not recorded during the run. */
   serving_backfilled?: boolean
+  /** The RAW host text bench records (`speed_records[].profile`) were collected
+   * under, for rows whose `machine` label was corrected afterwards. Absent →
+   * `machine` is what the bench side joins on. Grouping and board names always
+   * use `machine`; only the bench join / bench-side lookups use this. */
+  bench_machine?: string
   publisher?: string
   operator?: string
   harness?: string
@@ -161,6 +166,8 @@ export interface SharedSweCell {
   machine?: string
   /** See SweCell.serving_backfilled. */
   serving_backfilled?: boolean
+  /** See SweCell.bench_machine. */
+  bench_machine?: string
   profile?: string
   n_graded?: number
   n_passed?: number
@@ -229,6 +236,8 @@ export interface CompCell {
   machine?: string
   /** See SweCell.serving_backfilled. */
   serving_backfilled?: boolean
+  /** See SweCell.bench_machine. */
+  bench_machine?: string
   provenance?: RowProvenance
   cell: string
   source: string

@@ -69,6 +69,16 @@ const benchRealSummary = computed(() =>
 
 const localBoards = computed(() => explorerBoards.value.filter((b) => !b.isCloud))
 
+/** Raw bench-host labels behind the local boards: a corrected `machine` label
+ * does not textually match the bench profile, so the bench-only filter needs
+ * these too or a machine WITH exam runs shows up as bench-only. */
+const localBenchMachines = computed(() =>
+  speedCells.value
+    .filter((c) => (c.identity?.access ?? '') === 'local')
+    .map((c) => c.bench_machine)
+    .filter((m): m is string => !!m),
+)
+
 const pageTab = ref<'harness' | 'local'>('harness')
 
 const currentExamId = computed(() => scorecardSweMeta.value?.current_exam ?? null)
@@ -99,9 +109,13 @@ const machineShortLabel = (profile: string): string => {
   return tokens.join('-') || profile
 }
 
-const machineInfo = (profile: string): string | null => {
+/** Hardware receipt for one board. `benchMachine` is the board's raw bench-host
+ * label: the fleet registry is keyed by that text, so a corrected `machine`
+ * label would otherwise find nothing. */
+const machineInfo = (profile: string, benchMachine?: string | null): string | null => {
+  const names = benchMachine ? [benchMachine, profile] : [profile]
   const m = fleetMachines.value.find((fm) =>
-    [fm.profile, ...fm.aliases].some((a) => sameMachine(a, profile)),
+    [fm.profile, ...fm.aliases].some((a) => names.some((n) => sameMachine(a, n))),
   )
   if (!m) return null
   const vram = m.vram_pool_gb ?? m.vram_total_gb ?? m.vram_per_gpu_gb
@@ -118,6 +132,7 @@ const benchOnlyBoards = computed(() =>
   benchOnlyBoardsFor(
     bench.value,
     localBoards.value.map((b) => b.machine),
+    localBenchMachines.value,
   ),
 )
 
@@ -142,7 +157,11 @@ const concurrencyGroups = computed(() => {
 })
 
 const activeBenchBoard = computed(() =>
-  benchBoardForMachine(bench.value, activeLocalBoard.value?.machine),
+  benchBoardForMachine(
+    bench.value,
+    activeLocalBoard.value?.machine,
+    activeLocalBoard.value?.benchMachine,
+  ),
 )
 
 // Display names straight from the concurrent-serving receipts (the same
@@ -450,8 +469,8 @@ const METRICS = [
                 <summary class="flex items-center gap-2 cursor-pointer select-none list-none">
                   <HardDrive class="h-3.5 w-3.5 text-emerald-500 shrink-0" />
                   <span class="font-mono text-xs font-bold">{{ activeLocalBoard.machine }}</span>
-                  <span v-if="machineInfo(activeLocalBoard.machine)" class="text-[10px] text-muted-foreground font-mono truncate">
-                    {{ machineInfo(activeLocalBoard.machine) }}
+                  <span v-if="machineInfo(activeLocalBoard.machine, activeLocalBoard.benchMachine)" class="text-[10px] text-muted-foreground font-mono truncate">
+                    {{ machineInfo(activeLocalBoard.machine, activeLocalBoard.benchMachine) }}
                   </span>
                   <span class="ml-auto text-[10px] text-muted-foreground font-mono shrink-0">
                     {{ activeLocalBoard.groups.length }} {{ zh ? '隻模型' : 'models' }} ·

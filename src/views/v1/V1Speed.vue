@@ -17,6 +17,7 @@ import {
   depthFindings,
   concurrencyRecords,
   scorecardSweMeta,
+  qualificationFeed,
 } from '@/lib/store'
 import {
   machineExplorerBoards,
@@ -29,6 +30,7 @@ import {
   sortHarnessRows,
   type HarnessSortKey,
 } from '@/lib/speedFrontier'
+import { boardCellCountForCellId, buildQualificationMatrix, passCountByBoardCell } from '@/lib/qualificationMatrix'
 import { machineTokens, sameMachine } from '@/lib/machineMatch'
 import ScorePill from '@/components/v1/ScorePill.vue'
 import ExamBadge from '@/components/v1/ExamBadge.vue'
@@ -48,6 +50,20 @@ const MACHINE_TAB_MAX = 5
 const { locale } = useI18n()
 const router = useRouter()
 const zh = computed(() => locale.value === 'zh')
+
+// Qualification badge: a row whose cell id matches a feed board cell gets an n/6 link to
+// /v1/qualification. The feed is loaded once by the store; a failed load leaves the badge off.
+const boardCellCounts = computed(() => {
+  const feed = qualificationFeed.value
+  if (!feed) return {}
+  return passCountByBoardCell(buildQualificationMatrix(feed.defaults))
+})
+
+function qualificationBadge(cellId: string | null | undefined) {
+  const count = boardCellCountForCellId(cellId, boardCellCounts.value)
+  if (!count) return null
+  return { passed: count.passed, total: count.total }
+}
 
 const explorerBoards = computed(() =>
   machineExplorerBoards(speedCells.value, dashboardRecords.value, modelRegistry.value),
@@ -363,6 +379,13 @@ const METRICS = [
                 <td class="px-3 py-2.5 font-mono text-muted-foreground">{{ idx + 1 }}</td>
                 <td class="px-3 py-2.5">
                   <span class="font-mono font-semibold hover:text-brand">{{ r.canonical }}</span>
+                  <RouterLink
+                    v-if="qualificationBadge(r.cell.cell)"
+                    to="/v1/qualification"
+                    class="ml-1.5 inline-flex items-center rounded-full border border-border/60 bg-muted/40 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground hover:text-brand hover:border-brand/40 transition-colors"
+                    :title="zh ? '資格矩陣：通過數 / 六個角色' : 'Qualification matrix: passed / six roles'"
+                    @click.stop
+                  >{{ qualificationBadge(r.cell.cell)!.passed }}/{{ qualificationBadge(r.cell.cell)!.total }}</RouterLink>
                   <span v-if="!r.rankable" class="ml-1" title="experiment leg">🧪</span>
                 </td>
                 <td class="px-3 py-2.5">

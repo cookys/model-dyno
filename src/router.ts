@@ -23,6 +23,7 @@ const V1Speed = () => import('@/views/v1/V1Speed.vue')
 const V1Mods = () => import('@/views/v1/V1Mods.vue')
 const V1Method = () => import('@/views/v1/V1Method.vue')
 const V1Exam = () => import('@/views/v1/V1Exam.vue')
+const V1Qualification = () => import('@/views/v1/V1Qualification.vue')
 const V1ModelDetail = () => import('@/views/v1/V1ModelDetail.vue')
 
 const routes = [
@@ -38,6 +39,7 @@ const routes = [
   { path: '/v1/method', name: 'V1Method', component: V1Method },
   { path: '/v1/exam', name: 'V1Exam', component: V1Exam },
   { path: '/v1/licences', name: 'V1Licences', component: SweLicences },
+  { path: '/v1/qualification', name: 'V1Qualification', component: V1Qualification },
   { path: '/v1/model/:alias', name: 'V1ModelDetail', component: V1ModelDetail, props: true },
 
   // Legacy v1 paths from the first iteration

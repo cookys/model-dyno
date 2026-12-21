@@ -1,8 +1,8 @@
 {
  "schema": "model-dyno.qualification-metrics.v2",
- "generated_at": "2026-12-10T23:38:02.000Z",
+ "generated_at": "2026-12-21T13:52:18.000Z",
  "producer": "build-qualification-feed.py@2",
- "source_revision": "bfb14dc04d9e90cd2b477144c7158b63f467f8a3",
+ "source_revision": "f3741fda7d0becd2e95994efff667a1722141582",
  "seat_metrics": [
   {
    "entry_id": "d9b5017598b6babf4c49917c68b8f7ac468b9d4f806f4fc58b7b12bee9fbb18a",
@@ -16,7 +16,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-19T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -54,7 +54,7 @@
    "join": {
     "board_cell": "minimax/m3.1-flash-direct",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/minimax-m3.1-flash"
@@ -71,7 +71,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-07T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -109,7 +109,7 @@
    "join": {
     "board_cell": "anthropic/haiku-5.5-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/haiku-5.5-high"
@@ -126,7 +126,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-03T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -164,7 +164,7 @@
    "join": {
     "board_cell": "anthropic/opus-5.5-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/opus-5.5-high"
@@ -181,7 +181,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-03T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -219,7 +219,7 @@
    "join": {
     "board_cell": "anthropic/sonnet-5.5-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/sonnet-5.5-high"
@@ -236,7 +236,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-09-04T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -274,7 +274,7 @@
    "join": {
     "board_cell": "agy/gemini-3.7-flash-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/agy-gemini-3.7-flash-high"
@@ -291,7 +291,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-09-04T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -329,7 +329,7 @@
    "join": {
     "board_cell": "agy/gemini-3.7-flash-medium",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/agy-gemini-3.7-flash-medium"
@@ -346,7 +346,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-13T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -384,7 +384,7 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/agy-gemini-4-argon-high"
@@ -401,7 +401,7 @@
     "effort": "low"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-13T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -439,10 +439,65 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/agy-gemini-4-argon-low"
+  },
+  {
+   "entry_id": "ba33e720f4e0475501a7054ce6c3a53b436fba6d77c0808b3688c040ec6cd4bb",
+   "kind": "benchmark_observation",
+   "seat": {
+    "engine": "glimmer-1.5",
+    "model": "glimmer-1.5",
+    "model_version": "glimmer-1.5",
+    "runner": "local",
+    "role": "implementer",
+    "effort": "default"
+   },
+   "instrument_id": "swe-canonical",
+   "instrument_version": "34t-875216be",
+   "window_end": "2026-12-21T00:00:00Z",
+   "benchmark": {
+    "population": "latest_per_task",
+    "n_tasks": 34,
+    "n_trials": 1,
+    "n_attempts": null,
+    "n_pass": 31,
+    "n_timeout": null,
+    "pass_rate_permille": 912,
+    "ci_method": "wilson",
+    "ci_level_permille": 950,
+    "ci_low_permille": 770,
+    "ci_high_permille": 970
+   },
+   "speed": {
+    "solved_per_hour_milli": 53295,
+    "wall_s_total": 2094,
+    "tasks_per_hour_milli": null,
+    "median_wall_ms": 41400,
+    "concurrency": 1,
+    "speed_basis": "2026-12-21T00:00:00Z..2026-12-21T00:00:00Z"
+   },
+   "cost": {
+    "usd_per_solved_micro": null,
+    "usd_per_task_micro": null,
+    "cost_total_micro": null,
+    "pricing_version": null,
+    "cost_coverage_permille": 0,
+    "cost_basis": "unknown"
+   },
+   "sampling": {
+    "window_start": "2026-12-21T00:00:00Z",
+    "low_n": true
+   },
+   "join": {
+    "board_cell": "glimmer-1.5-gw",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "local-gpu",
+   "evidence_ref": "benchmarks/swe-personal/cookys/results-glimmer-1.5-gw-glimmer-1.5-20261221-184218"
   },
   {
    "entry_id": "b542a70e7c04c1a6f42f5931869fe7933018262b7d575fa9aab7074cfefe29de",
@@ -456,7 +511,7 @@
     "effort": null
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-06-27T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -494,7 +549,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.3-spark",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex-gpt5.3-spark"
@@ -511,7 +566,7 @@
     "effort": "default"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-06-27T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -549,7 +604,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.3-spark",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex-gpt5.3-spark"
@@ -566,7 +621,7 @@
     "effort": null
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-06-26T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -604,7 +659,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.5",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex"
@@ -621,7 +676,7 @@
     "effort": "default"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-06-26T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -659,7 +714,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.5",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex"
@@ -676,7 +731,7 @@
     "effort": null
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-09-04T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -714,7 +769,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.6-sol",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex-gpt5.6-sol"
@@ -731,7 +786,7 @@
     "effort": "default"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-09-04T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -769,7 +824,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.6-sol",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex-gpt5.6-sol"
@@ -786,7 +841,7 @@
     "effort": "low"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-03T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -824,7 +879,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6-luna-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex-gpt6-luna-low"
@@ -841,7 +896,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-03T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -879,7 +934,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-sol-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex-gpt6.1-sol-high"
@@ -896,7 +951,7 @@
     "effort": "low"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-03T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -934,7 +989,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-sol-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex-gpt6.1-sol-low"
@@ -951,7 +1006,7 @@
     "effort": "low"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-26T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -989,7 +1044,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-terra-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/codex-gpt6.1-terra-low"
@@ -1006,7 +1061,7 @@
     "effort": null
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-08-24T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1044,7 +1099,7 @@
    "join": {
     "board_cell": "grok/grok-4.5",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/grok-4.5"
@@ -1061,7 +1116,7 @@
     "effort": "default"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-08-24T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1099,7 +1154,7 @@
    "join": {
     "board_cell": "grok/grok-4.5",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/grok-4.5"
@@ -1116,7 +1171,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-08-24T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1154,7 +1209,7 @@
    "join": {
     "board_cell": "grok/grok-4.5",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/grok-4.5"
@@ -1171,7 +1226,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-08-13T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1209,7 +1264,7 @@
    "join": {
     "board_cell": "grok/grok-4.6",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/grok-4.6"
@@ -1226,7 +1281,7 @@
     "effort": "low"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-08-24T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1264,7 +1319,7 @@
    "join": {
     "board_cell": "grok/grok-4.6-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/grok-4.6-low"
@@ -1281,7 +1336,7 @@
     "effort": "low"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-03T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1319,7 +1374,7 @@
    "join": {
     "board_cell": "grok/grok-4.7-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/grok-4.7-low"
@@ -1336,7 +1391,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-23T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1374,7 +1429,7 @@
    "join": {
     "board_cell": "kimi/kimi-k3.1-pro-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/survey-p4c-w1-20260517-185543/kimi-k3.1-pro-high"
@@ -1391,7 +1446,7 @@
     "effort": "default"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-23T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1429,7 +1484,7 @@
    "join": {
     "board_cell": "beam-1.0-free-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/results-beam-1.0-free-opencode-beam-free-20261023-221621"
@@ -1446,7 +1501,7 @@
     "effort": "high"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-19T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1484,7 +1539,7 @@
    "join": {
     "board_cell": "v41-flash-1017-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/results-v41-flash-1017-opencode-deepseek-v4.1-flash-20261020-032420"
@@ -1501,7 +1556,7 @@
     "effort": "default"
    },
    "instrument_id": "swe-canonical",
-   "instrument_version": "34t-559c010f",
+   "instrument_version": "34t-875216be",
    "window_end": "2026-10-24T00:00:00Z",
    "benchmark": {
     "population": "latest_per_task",
@@ -1539,7 +1594,7 @@
    "join": {
     "board_cell": "longcat-2.0-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/results-longcat-2.0-opencode-longcat-2.0-20261024-074806"
@@ -1570,7 +1625,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__MiniMax-M3.1-Flash-Preview__anthropic-compatible__default__2026-10-14__58657954.json"
@@ -1601,7 +1656,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__claude-haiku-5-5__claude-native__high__2026-10-12__596c42e7.json"
@@ -1632,7 +1687,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__claude-opus-5-5__claude-native__high__2026-10-12__ecdd7ff0.json"
@@ -1663,7 +1718,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__claude-opus-5-5__claude-native__low__2026-10-12__2a2bb386.json"
@@ -1694,7 +1749,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__claude-sonnet-5-5__claude-native__high__2026-10-12__7c0e8771.json"
@@ -1725,7 +1780,7 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__gemini-4-argon-high__agy__high__2026-10-13__c0da7208.json"
@@ -1756,10 +1811,41 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__gemini-4-argon-low__agy__low__2026-10-13__1bf59dca.json"
+  },
+  {
+   "entry_id": "ad21af9fc5bc4e8b69892ba75c898d8f142801fb75a2f3e793bbbf5db2104b35",
+   "kind": "qualification",
+   "seat": {
+    "engine": "glimmer-1.5",
+    "model": "glimmer-1.5",
+    "model_version": "glimmer-1.5",
+    "runner": "local",
+    "role": "consult",
+    "effort": "default"
+   },
+   "instrument_id": "consult-panel-v1",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-21T13:26:57.939Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "consult-v6.consult-eval-generator-v1",
+    "prompt_config_hash": "cbbbc7ae3c8cf38440b26395089ffc457d9fb8e42590338cea42f296b21de0dc",
+    "administered_at": "2026-12-21T13:26:57.939Z",
+    "record_id": "f017c01cc9eb7d4d66a25fabab0c1e42562a79afef2cf50c9972101b1f8b83a9",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "glimmer-1.5-gw",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/consult__glimmer-1.5__local__default__2026-12-21__f017c01cc9eb7d4d66a25fabab0c1e42562a79afef2cf50c9972101b1f8b83a9.json"
   },
   {
    "entry_id": "37b719d9d80781994a0ce29e165c9f389c33aa2052970dedddcdf6de3d57240c",
@@ -1787,7 +1873,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-sol-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__gpt-6.1-sol__codex__low__2026-10-14__4bf03963.json"
@@ -1818,7 +1904,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-terra-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__gpt-6.1-terra__codex__low__2026-10-27__db0818e6.json"
@@ -1849,7 +1935,7 @@
    "join": {
     "board_cell": "kimi/kimi-k3.1-pro-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__kimi-code_k3.1-pro__kimi__high__2026-10-25__712b2bbe.json"
@@ -1880,7 +1966,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__kimi-k2.8-preview__kimi__high__2026-10-16__fbfe6f23.json"
@@ -1911,7 +1997,7 @@
    "join": {
     "board_cell": "beam-1.0-free-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__opencode-go_beam-free__opencode__default__2026-10-25__7268a5e4.json"
@@ -1942,7 +2028,7 @@
    "join": {
     "board_cell": "longcat-2.0-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/consult__opencode-go_longcat-2.0__opencode__default__2026-10-25__74fb6d23.json"
@@ -1973,7 +2059,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__MiniMax-M3.1-Flash-Preview__anthropic-compatible__default__2026-10-14__21584cd9.json"
@@ -2004,7 +2090,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__claude-haiku-5-5__claude-native__high__2026-10-12__07e1b031.json"
@@ -2035,7 +2121,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__claude-opus-5-5__claude-native__high__2026-10-12__fc1ca6b3.json"
@@ -2066,7 +2152,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__claude-opus-5-5__claude-native__low__2026-10-12__3da098c4.json"
@@ -2097,7 +2183,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__claude-sonnet-5-5__claude-native__high__2026-10-12__53252bd3.json"
@@ -2128,7 +2214,7 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__gemini-4-argon-high__agy__high__2026-10-13__a87d8c27.json"
@@ -2159,10 +2245,41 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__gemini-4-argon-low__agy__low__2026-10-13__c48b259c.json"
+  },
+  {
+   "entry_id": "917593551cefe996d6c018e9bd9139eb5d78224c99c79ab2c7e28a706d3690be",
+   "kind": "qualification",
+   "seat": {
+    "engine": "glimmer-1.5",
+    "model": "glimmer-1.5",
+    "model_version": "glimmer-1.5",
+    "runner": "local",
+    "role": "discuss",
+    "effort": "default"
+   },
+   "instrument_id": "discuss-rounds-v1",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-21T13:29:23.844Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "discuss-v4.discuss-v1",
+    "prompt_config_hash": "61754a89a3a93f986569b26dcdd9a1899ffec614a1401be5a256d6b5ad685391",
+    "administered_at": "2026-12-21T13:29:23.844Z",
+    "record_id": "ad7e27026e68a2c02e422eefbbbcd2578d1f7779581c84f85aa5ddaf85f7abae",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "glimmer-1.5-gw",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/discuss__glimmer-1.5__local__default__2026-12-21__ad7e27026e68a2c02e422eefbbbcd2578d1f7779581c84f85aa5ddaf85f7abae.json"
   },
   {
    "entry_id": "acd1f2bb9b146573f20dfb6f98dd28d97856a899cbddf1e7ef8fea00ff3fd008",
@@ -2190,7 +2307,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-terra-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__gpt-6.1-terra__codex__low__2026-10-27__4c3082e0.json"
@@ -2221,7 +2338,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__kimi-code-k3__kimi__high__2026-10-16__00de16ac.json"
@@ -2252,7 +2369,7 @@
    "join": {
     "board_cell": "kimi/kimi-k3.1-pro-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__kimi-code_k3.1-pro__kimi__high__2026-10-25__68d8ce08.json"
@@ -2283,7 +2400,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__kimi-k2.8-preview__kimi__high__2026-10-16__c030d5e1.json"
@@ -2314,7 +2431,7 @@
    "join": {
     "board_cell": "beam-1.0-free-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__opencode-go_beam-free__opencode__default__2026-10-25__5b1e42b5.json"
@@ -2345,7 +2462,7 @@
    "join": {
     "board_cell": "longcat-2.0-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__opencode-go_longcat-2.0__opencode__default__2026-10-25__8c97824b.json"
@@ -2376,7 +2493,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__GLM-5.3__cc-shim__high__2026-08-21__e9f4c2bd.json"
@@ -2407,7 +2524,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__MiniMax-M3__cc-shim__high__2026-08-21__cd701323.json"
@@ -2438,7 +2555,7 @@
    "join": {
     "board_cell": "minimax/m3.1-flash-direct",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__MiniMax-M3.1-Flash__cc-shim__high__2026-10-19__9405e39c.json"
@@ -2469,7 +2586,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__MiniMax-M3.1-Flash-Preview__cc-shim__high__2026-10-19__5fe16fa4.json"
@@ -2500,7 +2617,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__Qwen3.8-Max__qoderclicn__high__2026-08-21__4b8a856c.json"
@@ -2531,7 +2648,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__claude-haiku-5-5__cc-shim__default__2026-10-12__fad0ac50.json"
@@ -2562,7 +2679,7 @@
    "join": {
     "board_cell": "anthropic/haiku-5.5-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__claude-haiku-5-5__cc-shim__high__2026-10-19__6d22fdb5.json"
@@ -2593,7 +2710,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__claude-opus-5__cc-shim__high__2026-08-22__7f62db71.json"
@@ -2624,7 +2741,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__claude-opus-5-5__cc-shim__default__2026-10-12__eed45abb.json"
@@ -2655,7 +2772,7 @@
    "join": {
     "board_cell": "anthropic/opus-5.5-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__claude-opus-5-5__cc-shim__high__2026-10-19__d364bd03.json"
@@ -2686,7 +2803,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__claude-sonnet-5__cc-shim__high__2026-08-22__eab741b6.json"
@@ -2717,7 +2834,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__claude-sonnet-5-5__cc-shim__default__2026-10-12__36218c73.json"
@@ -2748,7 +2865,7 @@
    "join": {
     "board_cell": "anthropic/sonnet-5.5-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__claude-sonnet-5-5__cc-shim__high__2026-10-19__27d275d3.json"
@@ -2779,7 +2896,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gemini-3.1-pro-high__agy__high__2026-08-21__81c2a03f.json"
@@ -2810,7 +2927,7 @@
    "join": {
     "board_cell": "agy/gemini-3.7-flash-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gemini-3.7-flash-high__agy__high__2026-08-21__2a0a7335.json"
@@ -2841,7 +2958,7 @@
    "join": {
     "board_cell": "agy/gemini-3.7-flash-medium",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gemini-3.7-flash-medium__agy__high__2026-08-22__db5addde.json"
@@ -2872,7 +2989,7 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gemini-4-argon-high__agy__high__2026-10-13__91792d2e.json"
@@ -2903,10 +3020,41 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gemini-4-argon-low__agy__low__2026-10-13__a082375d.json"
+  },
+  {
+   "entry_id": "4229d5db345b0af35fe31156eaedbc49a6a216ae366a8416b9e96aaeef9f4580",
+   "kind": "qualification",
+   "seat": {
+    "engine": "glimmer-1.5",
+    "model": "glimmer-1.5",
+    "model_version": "glimmer-1.5",
+    "runner": "local",
+    "role": "implementer",
+    "effort": "default"
+   },
+   "instrument_id": "impl-live-rail",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-21T13:20:09.293Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "impl-live-rail-v1.impl-live-rail-v1",
+    "prompt_config_hash": "16b45e1a0ed185e494a602fd84e249f12fd6f86be0ab2b18ba3d5a6c64db7a5a",
+    "administered_at": "2026-12-21T13:20:09.293Z",
+    "record_id": "7692da1e6e09bb35032d75a9f6e288fd45a1dc0aae12d8cff559f166eeb3a127",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "glimmer-1.5-gw",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/implementer__glimmer-1.5__local__default__2026-12-21__7692da1e6e09bb35032d75a9f6e288fd45a1dc0aae12d8cff559f166eeb3a127.json"
   },
   {
    "entry_id": "9d2adfaeb98edb98b7f76fbf96f0906331885f5d8c00b2e044984ee9bb5e02a2",
@@ -2934,7 +3082,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.3-spark",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-5.3-codex-spark__codex__default__2026-07-16__a4aad437.json"
@@ -2965,7 +3113,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-5.3-codex-spark__codex__high__2026-08-21__de2fb320.json"
@@ -2996,7 +3144,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-5.6-luna__codex__medium__2026-08-22__21adf937.json"
@@ -3027,7 +3175,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-5.6-sol__codex__high__2026-08-21__641a4e9a.json"
@@ -3058,7 +3206,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6-luna-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-6-luna__codex__low__2026-10-14__c6fb70ec.json"
@@ -3089,7 +3237,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-6-luna__codex__medium__2026-10-14__2941cfac.json"
@@ -3120,7 +3268,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-sol-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-6.1-sol__codex__high__2026-10-14__e911eebd.json"
@@ -3151,7 +3299,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-sol-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-6.1-sol__codex__low__2026-09-30__b547a816.json"
@@ -3182,7 +3330,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-terra-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__gpt-6.1-terra__codex__low__2026-10-27__e31f667b.json"
@@ -3213,7 +3361,7 @@
    "join": {
     "board_cell": "grok/grok-4.5",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__grok-4.5__grok__default__2026-07-17__04e036f9.json"
@@ -3244,7 +3392,7 @@
    "join": {
     "board_cell": "grok/grok-4.5",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__grok-4.5__grok__high__2026-08-21__54bd63c9.json"
@@ -3275,7 +3423,7 @@
    "join": {
     "board_cell": "grok/grok-4.6",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__grok-4.6__grok__high__2026-08-21__da9e80d7.json"
@@ -3306,7 +3454,7 @@
    "join": {
     "board_cell": "grok/grok-4.6-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__grok-4.6__grok__low__2026-08-24__aef2319e.json"
@@ -3337,7 +3485,7 @@
    "join": {
     "board_cell": "grok/grok-4.7-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__grok-4.7__grok__low__2026-09-30__73f0524d.json"
@@ -3368,7 +3516,7 @@
    "join": {
     "board_cell": "kimi/kimi-k3.1-pro-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__kimi-code_k3.1-pro__kimi__high__2026-10-24__b4d29ebb.json"
@@ -3399,7 +3547,7 @@
    "join": {
     "board_cell": "beam-1.0-free-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__opencode-go_beam-free__opencode__default__2026-10-24__915c5fa3.json"
@@ -3430,7 +3578,7 @@
    "join": {
     "board_cell": "v41-flash-1017-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__opencode-go_deepseek-v4.1-flash__opencode__high__2026-10-23__228a3094.json"
@@ -3461,7 +3609,7 @@
    "join": {
     "board_cell": "longcat-2.0-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__opencode-go_longcat-2.0__opencode__default__2026-10-24__73c5fbfe.json"
@@ -3492,10 +3640,41 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/owner__MiniMax-M3.1-Flash-Preview__anthropic-compatible__default__2026-10-14__a6d44844.json"
+  },
+  {
+   "entry_id": "38878062d6f0cf966873c9cb26f65351da20790a753c3c9680e056b64b299ff6",
+   "kind": "qualification",
+   "seat": {
+    "engine": "glimmer-1.5",
+    "model": "glimmer-1.5",
+    "model_version": "glimmer-1.5",
+    "runner": "local",
+    "role": "owner",
+    "effort": "default"
+   },
+   "instrument_id": "owner-intent-control",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-21T13:26:35.553Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "owner-intent-control-v1.owner-intent-control-metamorphic-v1",
+    "prompt_config_hash": "72a9552a654986b0bb856f52763496079c72aae993230f27e36f7ecb057adf1c",
+    "administered_at": "2026-12-21T13:26:35.553Z",
+    "record_id": "d9e61003a2dca23f5dca40ddf266da2ef6caad83a688af42a464a0df554dda5a",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "glimmer-1.5-gw",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/owner__glimmer-1.5__local__default__2026-12-21__d9e61003a2dca23f5dca40ddf266da2ef6caad83a688af42a464a0df554dda5a.json"
   },
   {
    "entry_id": "6605792e359237f2e4b4f8596d955c2a87a5ddf8b96427ed5e5352190e6d34f5",
@@ -3523,7 +3702,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-terra-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/owner__gpt-6.1-terra__codex__low__2026-10-27__01a8bf77.json"
@@ -3554,7 +3733,7 @@
    "join": {
     "board_cell": "kimi/kimi-k3.1-pro-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/owner__kimi-code_k3.1-pro__kimi__high__2026-10-25__f3f466b4.json"
@@ -3585,7 +3764,7 @@
    "join": {
     "board_cell": "beam-1.0-free-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/owner__opencode-go_beam-free__opencode__default__2026-10-25__07416109.json"
@@ -3616,7 +3795,7 @@
    "join": {
     "board_cell": "longcat-2.0-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/owner__opencode-go_longcat-2.0__opencode__default__2026-10-25__166ba0f8.json"
@@ -3647,7 +3826,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__GLM-5.2__anthropic-compatible__default__2026-08-16__1f9ee77e.json"
@@ -3678,7 +3857,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__GLM-5.3__anthropic-compatible__default__2026-08-17__6eb19963.json"
@@ -3709,7 +3888,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__GLM-5.3__anthropic-compatible__high__2026-10-14__f6e1209d.json"
@@ -3740,7 +3919,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__GLM-5.3__anthropic-compatible__low__2026-10-14__601fad7c.json"
@@ -3771,7 +3950,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__MiniMax-M3__anthropic-compatible__default__2026-08-08__cf6a2d04.json"
@@ -3802,7 +3981,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__MiniMax-M3__cc-shim__default__2026-07-17__9425116d.json"
@@ -3833,7 +4012,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__MiniMax-M3.1-Flash-Preview__anthropic-compatible__default__2026-10-14__05449ddb.json"
@@ -3864,7 +4043,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__MiniMax-M3.1-Flash-Preview__anthropic-compatible__high__2026-10-14__181a77de.json"
@@ -3895,7 +4074,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__MiniMax-M3.1-Flash-Preview__anthropic-compatible__low__2026-10-14__30fe551e.json"
@@ -3926,7 +4105,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__Qwen3.8-Max__qoderclicn__high__2026-10-14__0caa67cf.json"
@@ -3957,7 +4136,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__claude-haiku__claude-native__default__2026-07-10__9a3d4a1e.json"
@@ -3988,7 +4167,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__claude-haiku-5-5__claude-native__high__2026-10-14__cc2384f4.json"
@@ -4019,7 +4198,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__claude-haiku-5-5__claude-native__low__2026-10-14__208e50bc.json"
@@ -4050,7 +4229,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__claude-opus__claude-native__default__2026-07-14__56f93ef7.json"
@@ -4081,7 +4260,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__claude-opus-5-5__claude-native__high__2026-10-14__9a197868.json"
@@ -4112,7 +4291,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__claude-opus-5-5__claude-native__low__2026-10-14__9adf8f69.json"
@@ -4143,7 +4322,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__claude-sonnet-5-5__claude-native__high__2026-10-14__526a2dc7.json"
@@ -4174,7 +4353,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__claude-sonnet-5-5__claude-native__low__2026-10-14__fd857e96.json"
@@ -4205,7 +4384,7 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gemini-4-argon-high__agy__high__2026-10-14__63d8ce1d.json"
@@ -4236,10 +4415,41 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gemini-4-argon-low__agy__low__2026-10-14__4f93c9ec.json"
+  },
+  {
+   "entry_id": "f6e7b12ecf67bb6db65f7186d84c281a7813a240911396a8488024223f4f3a4b",
+   "kind": "qualification",
+   "seat": {
+    "engine": "glimmer-1.5",
+    "model": "glimmer-1.5",
+    "model_version": "glimmer-1.5",
+    "runner": "local",
+    "role": "reviewer",
+    "effort": "default"
+   },
+   "instrument_id": "reviewer-metamorphic-executable",
+   "instrument_version": "4.1.0",
+   "window_end": "2026-12-21T13:17:37.359Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "reviewer-known-bad-clean-v2.reviewer-metamorphic-v6",
+    "prompt_config_hash": "707d8a2b2b7e1700665ae623c450221392a3eecd8cd928fa036d9e56b256e7cd",
+    "administered_at": "2026-12-21T13:17:37.359Z",
+    "record_id": "8cf310bbe0346df36194af94c4a7d5e4abc6e79f2d8642fa31d0a1af2583e873",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "glimmer-1.5-gw",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/reviewer__glimmer-1.5__local__default__2026-12-21__8cf310bbe0346df36194af94c4a7d5e4abc6e79f2d8642fa31d0a1af2583e873.json"
   },
   {
    "entry_id": "f4f6490a8c8e780b333fa6ea4ebe9fe018d3a2db19f8ce2156553787167f0d7a",
@@ -4267,7 +4477,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.5",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-5.5__codex__default__2026-06-30__487dcba0.json"
@@ -4298,7 +4508,7 @@
    "join": {
     "board_cell": "openai/codex-gpt5.6-sol",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-5.6-sol__codex__default__2026-07-13__c7faefd6.json"
@@ -4329,7 +4539,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-5.6-sol__codex__high__2026-07-13__19b97ced.json"
@@ -4360,7 +4570,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-5.6-sol__codex__max__2026-10-14__b473060c.json"
@@ -4391,7 +4601,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-5.6-sol__codex-cli__max__2026-08-17__06be0b12.json"
@@ -4422,7 +4632,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-5.6-sol-high__codex__default__2026-07-13__b9bfdd21.json"
@@ -4453,7 +4663,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-6-astra__codex__low__2026-10-14__30ba90cd.json"
@@ -4484,7 +4694,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6-luna-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-6-luna__codex__low__2026-10-14__c708c3ef.json"
@@ -4515,7 +4725,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-6-sol__codex__low__2026-10-14__c54aba60.json"
@@ -4546,7 +4756,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-sol-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-6.1-sol__codex__low__2026-10-14__9e167589.json"
@@ -4577,7 +4787,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-terra-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__gpt-6.1-terra__codex__low__2026-10-27__06a92b3d.json"
@@ -4608,7 +4818,7 @@
    "join": {
     "board_cell": "grok/grok-4.7-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__grok-4.7__grok__low__2026-10-15__38d1f131.json"
@@ -4639,7 +4849,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__kimi-code-k3__kimi__high__2026-10-16__c858b997.json"
@@ -4670,7 +4880,7 @@
    "join": {
     "board_cell": "kimi/kimi-k3.1-pro-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__kimi-code_k3.1-pro__kimi__high__2026-10-25__cbebc10b.json"
@@ -4701,7 +4911,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__kimi-k2.8-preview__kimi__high__2026-10-16__73cb003c.json"
@@ -4732,7 +4942,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__muse-spark-1.3-contributor__anthropic-compatible__high__2026-10-14__d430b500.json"
@@ -4763,7 +4973,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__muse-spark-1.3-contributor__anthropic-compatible__low__2026-10-14__b906e9df.json"
@@ -4794,7 +5004,7 @@
    "join": {
     "board_cell": "beam-1.0-free-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__opencode-go_beam-free__opencode__default__2026-10-25__d674c1dd.json"
@@ -4825,7 +5035,7 @@
    "join": {
     "board_cell": "longcat-2.0-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__opencode-go_longcat-2.0__opencode__default__2026-10-25__62d2110b.json"
@@ -4856,7 +5066,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__GLM-5.3__anthropic-compatible__default__2026-08-17__d3d3f06c.json"
@@ -4887,7 +5097,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__MiniMax-M3.1-Flash-Preview__anthropic-compatible__default__2026-10-14__6c32a6bf.json"
@@ -4918,7 +5128,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__claude-haiku-5-5__claude-native__high__2026-10-12__c6f6ac8b.json"
@@ -4949,7 +5159,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__claude-opus-5-5__claude-native__high__2026-10-12__fc536e6c.json"
@@ -4980,7 +5190,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__claude-opus-5-5__claude-native__low__2026-10-12__9ece3ef8.json"
@@ -5011,7 +5221,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__claude-sonnet-5-5__claude-native__high__2026-10-12__811a79d0.json"
@@ -5042,7 +5252,7 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__gemini-4-argon-high__agy__high__2026-10-13__ccc031ba.json"
@@ -5073,10 +5283,41 @@
    "join": {
     "board_cell": "agy/gemini-4-argon-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__gemini-4-argon-low__agy__low__2026-10-13__215e54a3.json"
+  },
+  {
+   "entry_id": "8d2fc0b71ba6c124921e730935b4ffdf7a23459911f18820fe0bf68b39cbe59a",
+   "kind": "qualification",
+   "seat": {
+    "engine": "glimmer-1.5",
+    "model": "glimmer-1.5",
+    "model_version": "glimmer-1.5",
+    "runner": "local",
+    "role": "verification_author",
+    "effort": "default"
+   },
+   "instrument_id": "va-declared-plan",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-21T13:26:14.135Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "va-declared-plan-v1.va-declared-plan-v1",
+    "prompt_config_hash": "99d8c8386b234f683b787965a70184e4fa1fc789eb9b19420802e4ee13b09aad",
+    "administered_at": "2026-12-21T13:26:14.135Z",
+    "record_id": "1d7cbe33b74430ad33280edd46dbf2dad8df485fa872b0647b2b13e96ae084c2",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "glimmer-1.5-gw",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/verification_author__glimmer-1.5__local__default__2026-12-21__1d7cbe33b74430ad33280edd46dbf2dad8df485fa872b0647b2b13e96ae084c2.json"
   },
   {
    "entry_id": "89b8c229ba41334e3f63185d539d718320de8f94f48cfa0d9985dcf826bbfb53",
@@ -5104,7 +5345,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__glm-5.2__anthropic-compatible__default__2026-06-30__bfe8f949.json"
@@ -5135,7 +5376,7 @@
    "join": {
     "board_cell": "openai/codex-gpt6.1-terra-low",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__gpt-6.1-terra__codex__low__2026-10-27__c30f60b4.json"
@@ -5166,7 +5407,7 @@
    "join": {
     "board_cell": "kimi/kimi-k3.1-pro-high",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__kimi-code_k3.1-pro__kimi__high__2026-10-25__0b374a59.json"
@@ -5197,7 +5438,7 @@
    "join": {
     "board_cell": null,
     "board_join": "unmapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__muse-spark-1.3-contributor__anthropic-compatible__high__2026-10-14__0b2c969c.json"
@@ -5228,7 +5469,7 @@
    "join": {
     "board_cell": "beam-1.0-free-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__opencode-go_beam-free__opencode__default__2026-10-25__91b0cd18.json"
@@ -5259,7 +5500,7 @@
    "join": {
     "board_cell": "longcat-2.0-opencode",
     "board_join": "mapped",
-    "identity_map_version": "2026-10-23.1"
+    "identity_map_version": "2026-12-21.1"
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__opencode-go_longcat-2.0__opencode__default__2026-10-25__19ff9dc5.json"

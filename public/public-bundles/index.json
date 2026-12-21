@@ -2,7 +2,7 @@
   "bundles": [
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-abliterated-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-86b6054f7fd6/",
+      "base_url": "./public-bundles/results-bake-off-huihui-abliterated-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-0465d9c1e60b/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -13,10 +13,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.5666666666666667,
-        0.6666666666666666
+        0.5652173913043478,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -38,7 +38,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinking-on-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-4b0a03665113/",
+      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinking-on-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-6281f9d8d496/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -49,10 +49,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.6666666666666666,
-        0.6666666666666666
+        0.6956521739130435,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -73,7 +73,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinkoff-v2-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-ba2be4a1f8f7/",
+      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinkoff-v2-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-780dd3067127/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -84,10 +84,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.6333333333333333,
-        0.6666666666666666
+        0.6521739130434783,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -109,7 +109,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-thinking-on-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-15578d14883b/",
+      "base_url": "./public-bundles/results-bake-off-huihui-thinking-on-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-cf5c5af2c18a/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -120,10 +120,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.6,
-        0.6666666666666666
+        0.6521739130434783,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -144,7 +144,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinking-off-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-c255b43ba63d/",
+      "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinking-off-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-8e4c395e2849/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -155,10 +155,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.6,
-        0.6666666666666666
+        0.6521739130434783,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · qwopus",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -179,21 +179,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinking-on-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-61fdd79f6201/",
+      "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinking-on-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-e836353fad1a/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 67.0,
+        "trunc_pct": 50.0,
         "verdict": "CAPPED"
       },
       "headline_range": [
-        0.5333333333333333,
-        0.6666666666666666
+        0.5217391304347826,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · qwopus",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -213,7 +213,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinkon-v2-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-b18107498242/",
+      "base_url": "./public-bundles/results-bake-off-qwopus-mtp-thinkon-v2-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-6ac832b85358/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -224,10 +224,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.5666666666666667,
-        0.6666666666666666
+        0.5652173913043478,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · qwopus",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -247,7 +247,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwopus-thinking-off-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-d93feb6bcf24/",
+      "base_url": "./public-bundles/results-bake-off-qwopus-thinking-off-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-35fddbfbe794/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -258,10 +258,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.5666666666666667,
-        0.6666666666666666
+        0.5652173913043478,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · qwopus",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -281,7 +281,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwopus-thinking-on-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-c72c9b8d0b5a/",
+      "base_url": "./public-bundles/results-bake-off-qwopus-thinking-on-local-Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf-4ac6c8267724/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -292,10 +292,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.5,
-        0.6666666666666666
+        0.5217391304347826,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · qwopus",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -314,7 +314,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-n16-nvfp4kv-vendor-local-Qwen3-7db9ada10c2d7859-1ea774b61fb1/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-n16-nvfp4kv-vendor-local-Qwen3-7db9ada10c2d7859-f33a0eb02120/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -324,7 +324,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -351,7 +351,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-dspark-local-Qwen3.8-27B-Q4_K_M-9d2df85f1ff8/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-dspark-local-Qwen3.8-27B-Q4_K_M-dac9b17fb7e7/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -361,7 +361,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -384,21 +384,21 @@
     },
     {
       "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-v4-flash-opencode-deepseek-v4-flash-bc4edf5c982c/",
+      "base_url": "./public-bundles/results-v4-flash-opencode-deepseek-v4-flash-9f73f5261dc6/",
       "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 6.0,
+        "trunc_pct": 8.0,
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.30303030303030304,
-        0.8823529411764706
+        0.32,
+        1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "deepseek-v4-flash · OpenCode",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 3,
@@ -420,21 +420,21 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-m3-fair-MiniMax-M3-dfa751b7dd49/",
+      "base_url": "./public-bundles/results-m3-fair-MiniMax-M3-2793434693f9/",
       "billing": "metered",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.7333333333333333,
-        0.7941176470588235
+        0.7727272727272727,
+        0.9615384615384616
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m3 · Direct",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 3,
@@ -457,7 +457,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-mtp-n6-dds-local-qwen3.8-27b-exl3-3.5bpw-wm-29dde35de9ad/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-mtp-n6-dds-local-qwen3.8-27b-exl3-3.5bpw-wm-3a0004a04fcd/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -467,7 +467,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -492,7 +492,7 @@
     },
     {
       "access_label": "Kimi Code",
-      "base_url": "./public-bundles/results-kimi-k3-a3b35e9d9668/",
+      "base_url": "./public-bundles/results-kimi-k3-76e51301b505/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -502,7 +502,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "kimi-k3 · Kimi Code",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -518,7 +518,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-_data_models_Inkling-2-Mini-2784f216bf25/",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-_data_models_Inkling-2-Mini-e520c6c2cef2/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -532,7 +532,7 @@
         0.9230769230769231,
         0.9230769230769231
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "cuda-inkling2-mini-nospec",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 2,
@@ -551,7 +551,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-basalt072-20261210-fa4e7f0fe364/",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-nospec-local-basalt072-20261210-512b4956a222/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -561,7 +561,7 @@
         "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "cuda-inkling2-mini-nospec",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -580,7 +580,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-glm-53-flash-exl3k4-fp8kv-dflash2-local-glm-5.3-flash-exl3-4bpw-433e67416b36/",
+      "base_url": "./public-bundles/results-glm-53-flash-exl3k4-fp8kv-dflash2-local-glm-5.3-flash-exl3-4bpw-8c5d220c63b5/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -590,7 +590,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "GLM-5.3-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -615,7 +615,7 @@
     },
     {
       "access_label": "qoder-global-cli",
-      "base_url": "./public-bundles/results-qoder-global-deepseek-v4.1-flash-1017-7b6ea7deb13d/",
+      "base_url": "./public-bundles/results-qoder-global-deepseek-v4.1-flash-1017-05c30123cf4c/",
       "billing": null,
       "current": true,
       "gates": {
@@ -625,7 +625,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "deepseek-v4.1-flash · qoder-global-cli",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -640,17 +640,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-mtp-local-qwen3.8-27b-exl3-3.5bpw-wm-e8f5c97c0096/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-mtp-local-qwen3.8-27b-exl3-3.5bpw-wm-dc834cf5b503/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 3.0,
+        "maxstep_pct": 4.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -674,7 +674,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-radixark-bf16head-1catmain-dflash2-vendor-local-Qwen3-2e50157eb91a83b3-b87c15228fd2/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-radixark-bf16head-1catmain-dflash2-vendor-local-Qwen3-2e50157eb91a83b3-d4c3e9b9c57f/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -684,7 +684,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -710,7 +710,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1cat589-e4m3kv-hybridple-mtp4-low-local-Qwen3-b397d21f983a5308-1d38f5ce7ce4/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1cat589-e4m3kv-hybridple-mtp4-low-local-Qwen3-b397d21f983a5308-c624df9eacf5/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -720,7 +720,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -748,7 +748,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-mtp-262k-low-local-qwen3.8-flash-next-9bf9273e762c/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-mtp-262k-low-local-qwen3.8-flash-next-8dfe803ad730/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -758,7 +758,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -785,7 +785,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n5-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-d946f4c3f85f/",
+      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n5-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-a4f203e261a6/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -795,7 +795,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -818,7 +818,7 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-glm-53-coding-plan-glm-5.3-5b3b76bc9d56/",
+      "base_url": "./public-bundles/results-glm-53-coding-plan-glm-5.3-712274ec0dfe/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -828,7 +828,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "glm-5.3 · Direct",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
@@ -852,7 +852,7 @@
       "access_label": "local",
       "base_model": "zai-org/GLM-5.3-Flash-BF16",
       "base_model_url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
-      "base_url": "./public-bundles/results-glm-53-flash-nvfp4-kk-mtp3-fp8kv-4124gs-GLM-5.3-Flash-NVFP4-ad953f2642bf/",
+      "base_url": "./public-bundles/results-glm-53-flash-nvfp4-kk-mtp3-fp8kv-4124gs-GLM-5.3-Flash-NVFP4-de67703dda7d/",
       "billing": "local",
       "current": true,
       "engine": "vLLM karmic-kraken-beta (local-inference-lab, image bc48d33ee167)",
@@ -860,11 +860,11 @@
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "GLM-5.3-Flash",
       "machine": "4×RTX PRO 6000 Blackwell Max-Q (sm_120)",
       "n_runs": 1,
@@ -893,7 +893,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-vendor-local-Qwen3.8-27B-Q4_K_M-b8c4dbc97aae/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-vendor-local-Qwen3.8-27B-Q4_K_M-b10b5cc6dea0/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -903,7 +903,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -926,17 +926,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-jc-thinkon-local-Qwen3.8-27B-Uncensored-Q4_K_M.gguf-3e11bf279b1e/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-jc-thinkon-local-Qwen3.8-27B-Uncensored-Q4_K_M.gguf-4648171d289a/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · JonathanColetti",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -957,17 +957,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkon-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-4b9c4ddfa728/",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkon-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-5f6ef44ba7ff/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -989,7 +989,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-jc-iq4-2080ti-vendor-mtp-local-Qwen3.8-27B-Uncensored-IQ4_XS-ff2000786e1f/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-jc-iq4-2080ti-vendor-mtp-local-Qwen3.8-27B-Uncensored-IQ4_XS-b0f10827bad5/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -999,7 +999,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · JonathanColetti",
       "machine": "1×RTX 2080 Ti 22G mod",
       "n_runs": 1,
@@ -1025,7 +1025,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-nospec-dflash2img-local-Qwen3.8-27B-NVFP4-f8b3cf2bb1c2/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-nospec-dflash2img-local-Qwen3.8-27B-NVFP4-9678cdc1e124/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1036,10 +1036,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.7272727272727273,
-        0.8181818181818182
+        0.76,
+        0.9166666666666666
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 2,
@@ -1064,17 +1064,78 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-fa2-dflash7-local-mimo-nvfp4-7f711532cb6e/",
+      "base_url": "./public-bundles/results-glimmer-1.5-gw-glimmer-1.5-e2a3369e8986/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 5.0,
+        "trunc_pct": 9.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
+      "label": "Muse Glimmer 1.5 30B NVFP4 · Meta",
+      "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Meta",
+      "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
+      "tags": {
+        "draft": "none",
+        "engine": "basalt-0.10.0",
+        "lineage": "base",
+        "placement": "remote",
+        "role": "vendor-settings",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-30010-Qwen4-35B-A3B-c0b227f70ef1/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 3.0,
+        "trunc_pct": 3.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-875216be",
+      "label": "qwen4-35b-a3b-basalt-30010",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 1,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "c4140-team-gpu",
+      "publisher": "",
+      "publisher_url": "",
+      "tags": {
+        "draft": "none",
+        "engine": "basalt-0.7.2",
+        "lineage": "qwen4exp",
+        "placement": "remote-local",
+        "quant": "service-native",
+        "role": "implementer-qual",
+        "thinking": "on"
+      }
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-fa2-dflash7-local-mimo-nvfp4-610a315bc897/",
+      "billing": "local",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 6.0,
+        "verdict": "CLEAN"
+      },
+      "id": "34t-875216be",
       "label": "MiMo-v2.6-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1098,7 +1159,7 @@
     },
     {
       "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-beam-1.0-free-opencode-beam-free-4ef65567bd33/",
+      "base_url": "./public-bundles/results-beam-1.0-free-opencode-beam-free-f1d174681567/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -1108,7 +1169,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "beam-1.0 · OpenCode",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
@@ -1129,7 +1190,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-qwen38-27b-dflash2-local-Qwen3.8-27B-NVFP4-c4a9d60cede8/",
+      "base_url": "./public-bundles/results-cuda-qwen38-27b-dflash2-local-Qwen3.8-27B-NVFP4-8186cb2c6b2d/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1143,7 +1204,7 @@
         0.8846153846153846,
         0.8846153846153846
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 2,
@@ -1162,17 +1223,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-v2.6-flash-mxfp4-splitkv-dflash7-local-mimo-f375b4bb99d8/",
+      "base_url": "./public-bundles/results-mimo-v2.6-flash-mxfp4-splitkv-dflash7-local-mimo-7c01e97942c0/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "MiMo-v2.6-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1197,17 +1258,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-fp4kv-262k-local-mimo-nvfp4-d78bd721182d/",
+      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-fp4kv-262k-local-mimo-nvfp4-951d01259479/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "MiMo-v2.6-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1230,7 +1291,7 @@
     },
     {
       "access_label": "qoder-cli",
-      "base_url": "./public-bundles/results-qoder-qwen3.8-max-f13bf4a4f949/",
+      "base_url": "./public-bundles/results-qoder-qwen3.8-max-457503912f79/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -1241,10 +1302,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.8484848484848485,
-        0.8529411764705882
+        0.84,
+        0.8846153846153846
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "qwen3.8-max · qoder-cli",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 2,
@@ -1259,17 +1320,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-mtp-n6-local-qwen3.8-27b-exl3-3.5bpw-wm-d0d8ff15e735/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-mtp-n6-local-qwen3.8-27b-exl3-3.5bpw-wm-ded34188949c/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 6.0,
+        "maxstep_pct": 4.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1294,7 +1355,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-mrv2b1-gvB-nvfp4kv-vendor-loc-f83bb34508bf03e6-2c501d573416/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-mrv2b1-gvB-nvfp4kv-vendor-loc-f83bb34508bf03e6-d15ec5ffc29e/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1304,7 +1365,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -1331,7 +1392,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-s2-gvB-nvfp4kv-vendor-local-Q-7fac55e23ced9800-27775aacd6ad/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-s2-gvB-nvfp4kv-vendor-local-Q-7fac55e23ced9800-1c4c017a76ba/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1341,7 +1402,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -1368,17 +1429,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-s2-gvB-nvfp4kv-vendor-local-Qw-0fff0082e921ad6c-908b90379576/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-s2-gvB-nvfp4kv-vendor-local-Qw-0fff0082e921ad6c-dfb6d5f21126/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -1405,7 +1466,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-halogen-v2-low-local-halogen-qwen3.8-flash-next-ab51ac3322c7/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-halogen-v2-low-local-halogen-qwen3.8-flash-next-e280cc75f986/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1415,7 +1476,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -1439,7 +1500,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1cat664-e4m3kv-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-3ca7091bea9f/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1cat664-e4m3kv-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-554870dade53/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1449,7 +1510,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -1476,7 +1537,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catmain-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-75b547b51fe8/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catmain-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-bfc1cd462442/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1486,7 +1547,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -1513,7 +1574,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069-e4m3kv-hybridple-mtp4-low-local-Qwen3-96f1d231b8c887cf-caa69598233e/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069-e4m3kv-hybridple-mtp4-low-local-Qwen3-96f1d231b8c887cf-6715cd966c71/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1523,7 +1584,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -1551,7 +1612,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069b-e4m3kv-uva-lowmem-p3-snapv2b-mtp4-lo-d2ecde41f426dd5c-7bad15eacac6/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069b-e4m3kv-uva-lowmem-p3-snapv2b-mtp4-lo-d2ecde41f426dd5c-ce05b70f53e0/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1561,7 +1622,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -1589,7 +1650,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-ablit-dealignai-cyber-fp8kv-low-local-qwen3.8-flash-next-2573f6cefc4f/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-ablit-dealignai-cyber-fp8kv-low-local-qwen3.8-flash-next-3d810df39f36/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1599,7 +1660,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1626,7 +1687,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n6-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-088adbe025e4/",
+      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n6-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-0b0773bd569a/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1636,7 +1697,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -1659,64 +1720,17 @@
     },
     {
       "access_label": "local",
-      "base_model": "zai-org/GLM-5.3-Flash-BF16",
-      "base_model_url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
-      "base_url": "./public-bundles/results-glm-53-flash-nvfp4-kk-mtp3-nvfp4kv-4124gs-GLM-5.3-Flash-NVFP4-dd649ad9e605/",
-      "billing": "local",
-      "current": true,
-      "engine": "vLLM karmic-kraken-beta (local-inference-lab, image bc48d33ee167)",
-      "engine_url": "https://github.com/local-inference-lab/rtx6kpro/blob/master/benchmarks/karmic-kraken-serving.md",
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 0.0,
-        "trunc_pct": 0.0,
-        "verdict": "CLEAN"
-      },
-      "headline_range": [
-        0.8823529411764706,
-        0.92
-      ],
-      "id": "34t-559c010f",
-      "label": "GLM-5.3-Flash",
-      "machine": "4×RTX PRO 6000 Blackwell Max-Q (sm_120)",
-      "n_runs": 2,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "cookys",
-      "publisher": "Z.AI",
-      "publisher_url": "https://z.ai/",
-      "runtime_context": "1M ctx · TP4 · MTP3 · nvfp4_ds_mla KV",
-      "tags": {
-        "draft": "mtp",
-        "draft_n": "3",
-        "engine": "vllm",
-        "kv": "nvfp4_ds_mla",
-        "lineage": "base",
-        "placement": "local",
-        "quant": "NVFP4",
-        "role": "head",
-        "temp": "1.0",
-        "thinking": "on"
-      },
-      "weight_format": "safetensors · ModelOpt NVFP4 (QAD)",
-      "weight_path": "/data/models/GLM-5.3-Flash-NVFP4",
-      "weight_source": "local-inference-lab/GLM-5.3-Flash-NVFP4",
-      "weight_source_url": "https://huggingface.co/local-inference-lab/GLM-5.3-Flash-NVFP4"
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-deepseek-v4-flash-0731-local-DeepSeek-V4-Flash-0731-166f50a45974/",
+      "base_url": "./public-bundles/results-deepseek-v4-flash-0731-local-DeepSeek-V4-Flash-0731-a1af45346001/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 6.0,
+        "maxstep_pct": 8.0,
         "noop_pct": 0.0,
-        "trunc_pct": 58.0,
+        "trunc_pct": 52.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "deepseek-v4-flash-0731",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1740,7 +1754,7 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-m2-minimax-32k-MiniMax-M2-bd3672158ab8/",
+      "base_url": "./public-bundles/results-m2-minimax-32k-MiniMax-M2-4add4ab63be9/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -1750,7 +1764,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m2 · Direct",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1772,17 +1786,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-fp4kv-dflash7-local-mimo-nvfp4-61fdd710d5d0/",
+      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-fp4kv-dflash7-local-mimo-nvfp4-63bac24ac701/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "MiMo-v2.6-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1805,17 +1819,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-muse-glimmer-30b-local-Muse-Glimmer-30B-f2afb19f9660/",
+      "base_url": "./public-bundles/results-muse-glimmer-30b-local-Muse-Glimmer-30B-b236436ff5f7/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 6.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Muse Glimmer 30B · Meta",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1837,7 +1851,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-c4140p8001-gentoo-py314-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-323f0f43d1ea/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-c4140p8001-gentoo-py314-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-12baba895795/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1847,7 +1861,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -1877,17 +1891,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkoff-local-Qwen3.8-27B-NVFP4-3a73d7eae55f/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkoff-local-Qwen3.8-27B-NVFP4-2d3c8ad07a5d/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 6.0,
+        "maxstep_pct": 8.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -1912,7 +1926,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-udq4xl-thinkon-local-Huihui-Qwen3.8-27B-abliter-ba3f2fa351aff47f-e0357445ed99/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-udq4xl-thinkon-local-Huihui-Qwen3.8-27B-abliter-ba3f2fa351aff47f-2df3d68f9f86/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -1922,7 +1936,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -1943,17 +1957,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-exl3-thinkon-local-Qwen3.8-27B-exl3-4.0bpw-2232ab4c5e74/",
+      "base_url": "./public-bundles/results-qwen38-27b-exl3-thinkon-local-Qwen3.8-27B-exl3-4.0bpw-74d462da6d17/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 3.0,
+        "maxstep_pct": 4.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -1974,17 +1988,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-febfee4ef214/",
+      "base_url": "./public-bundles/results-qwen38-27b-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-d13c36260d1f/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 3.0,
+        "maxstep_pct": 4.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -2007,7 +2021,7 @@
     },
     {
       "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-v41-flash-1017-opencode-deepseek-v4.1-flash-2418779f0f3b/",
+      "base_url": "./public-bundles/results-v41-flash-1017-opencode-deepseek-v4.1-flash-82e14641f31a/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -2017,7 +2031,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "deepseek-v4.1-flash · OpenCode",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -2039,7 +2053,54 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-iq4-2080ti-vendor-mtp-Qwen3.8-27B-IQ4_XS-2f8764f3a78b/",
+      "base_model": "zai-org/GLM-5.3-Flash-BF16",
+      "base_model_url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
+      "base_url": "./public-bundles/results-glm-53-flash-nvfp4-kk-mtp3-nvfp4kv-4124gs-GLM-5.3-Flash-NVFP4-888d465f5fff/",
+      "billing": "local",
+      "current": true,
+      "engine": "vLLM karmic-kraken-beta (local-inference-lab, image bc48d33ee167)",
+      "engine_url": "https://github.com/local-inference-lab/rtx6kpro/blob/master/benchmarks/karmic-kraken-serving.md",
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 0.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.875,
+        0.92
+      ],
+      "id": "34t-875216be",
+      "label": "GLM-5.3-Flash",
+      "machine": "4×RTX PRO 6000 Blackwell Max-Q (sm_120)",
+      "n_runs": 2,
+      "operator": "自架",
+      "operator_url": "",
+      "owner": "cookys",
+      "publisher": "Z.AI",
+      "publisher_url": "https://z.ai/",
+      "runtime_context": "1M ctx · TP4 · MTP3 · nvfp4_ds_mla KV",
+      "tags": {
+        "draft": "mtp",
+        "draft_n": "3",
+        "engine": "vllm",
+        "kv": "nvfp4_ds_mla",
+        "lineage": "base",
+        "placement": "local",
+        "quant": "NVFP4",
+        "role": "head",
+        "temp": "1.0",
+        "thinking": "on"
+      },
+      "weight_format": "safetensors · ModelOpt NVFP4 (QAD)",
+      "weight_path": "/data/models/GLM-5.3-Flash-NVFP4",
+      "weight_source": "local-inference-lab/GLM-5.3-Flash-NVFP4",
+      "weight_source_url": "https://huggingface.co/local-inference-lab/GLM-5.3-Flash-NVFP4"
+    },
+    {
+      "access_label": "local",
+      "base_url": "./public-bundles/results-qwen3.8-27b-iq4-2080ti-vendor-mtp-Qwen3.8-27B-IQ4_XS-84eec4bb8537/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2049,7 +2110,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 2080 Ti 22G mod",
       "n_runs": 1,
@@ -2075,38 +2136,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-30010-Qwen4-35B-A3B-09990b08c561/",
-      "billing": "local",
-      "current": true,
-      "gates": {
-        "infra_pct": 0.0,
-        "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
-        "trunc_pct": 3.0,
-        "verdict": "CLEAN"
-      },
-      "id": "34t-559c010f",
-      "label": "qwen4-35b-a3b-basalt-30010",
-      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
-      "n_runs": 1,
-      "operator": "自架",
-      "operator_url": "",
-      "owner": "c4140-team-gpu",
-      "publisher": "",
-      "publisher_url": "",
-      "tags": {
-        "draft": "none",
-        "engine": "basalt-0.7.2",
-        "lineage": "qwen4exp",
-        "placement": "remote-local",
-        "quant": "service-native",
-        "role": "implementer-qual",
-        "thinking": "on"
-      }
-    },
-    {
-      "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-daisyrose-27b-nvfp4-local-_data_models_DaisyRose-27B-NVFP4-f23fa34ffe48/",
+      "base_url": "./public-bundles/results-cuda-daisyrose-27b-nvfp4-local-_data_models_DaisyRose-27B-NVFP4-25dcc17ac9e3/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2116,7 +2146,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "cuda-daisyrose-27b-nvfp4",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2135,7 +2165,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-basalt072-20261210-bca475850410/",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-basalt072-20261210-330a37abcdd6/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2145,7 +2175,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "cuda-inkling2-mini-dspark",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2164,7 +2194,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-e4m3kv-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-8c7d85b4b232/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-e4m3kv-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-c2a0b7dd867c/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2174,7 +2204,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -2201,17 +2231,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-mrv2b2-gvB-nvfp4kv-vendor-loc-8b6d4d826a46b872-2125f5ce5caa/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-mrv2b2-gvB-nvfp4kv-vendor-loc-8b6d4d826a46b872-0f74d7fdff1c/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -2238,17 +2268,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-mrv2b1-nvfp4kv-vendor-local-Qw-cca86b01a55b4ae9-477a8f115070/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-mrv2b1-nvfp4kv-vendor-local-Qw-cca86b01a55b4ae9-53cc749b9b56/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -2275,7 +2305,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-v1-gvB-nvfp4kv-vendor-local-Qw-8ff25e2d2db98511-66d089424d6c/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-v1-gvB-nvfp4kv-vendor-local-Qw-8ff25e2d2db98511-3a6233450c0b/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2285,7 +2315,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -2312,7 +2342,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069b-e4m3kv-uva-lowmem-p3-mtp4-low-local-3eb058e6b1488068-913f7a393b50/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069b-e4m3kv-uva-lowmem-p3-mtp4-low-local-3eb058e6b1488068-64a15e629a8c/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2322,7 +2352,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -2350,7 +2380,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069b-e4m3kv-uva-lowmem-p3-mtp4-low-local-a13c60b9285b4473-714480e01471/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp069b-e4m3kv-uva-lowmem-p3-mtp4-low-local-a13c60b9285b4473-b283b115358b/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2360,7 +2390,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -2388,7 +2418,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp070-e4m3kv-uva-p3-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-55e3edcdcd14/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-1catp070-e4m3kv-uva-p3-mtp4-low-local-Qwen3.8-Flash-Next-NVFP4-5ba062d200d3/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2398,7 +2428,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -2426,7 +2456,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp4kv-fp8scratch-low-local-qwen3.8-flash-next-ffe5638c4662/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp4kv-fp8scratch-low-local-qwen3.8-flash-next-d3156d1b7db6/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2436,7 +2466,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2465,7 +2495,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp4kv-low-local-qwen3.8-flash-next-5b32f97eafb1/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp4kv-low-local-qwen3.8-flash-next-caee65a0482f/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2475,7 +2505,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2503,7 +2533,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp8kv-low-local-qwen3.8-flash-next-61c372768a6a/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-fp8kv-low-local-qwen3.8-flash-next-ca95dbad406c/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2514,10 +2544,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.8235294117647058,
-        0.8823529411764706
+        0.8461538461538461,
+        0.9615384615384616
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 2,
@@ -2544,7 +2574,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-kvarn4-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-0e68f4e44249/",
+      "base_url": "./public-bundles/results-qwen38-27b-kvarn4-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-7287fd358edd/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2554,7 +2584,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -2577,7 +2607,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-632c4bb2319c/",
+      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-a54c0002a7b9/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2587,7 +2617,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -2610,7 +2640,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-nvfp4-int8kv-local-Qwen4-35B-A3B-6324021db15b/",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-nvfp4-int8kv-local-Qwen4-35B-A3B-57f483e13e54/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2620,7 +2650,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "qwen4-35b-a3b-basalt-nvfp4-int8kv",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2645,18 +2675,53 @@
       }
     },
     {
+      "access_label": "Direct",
+      "base_url": "./public-bundles/results-muse-ember-1.1-muse-ember-1.1-eed5300c0cf2/",
+      "billing": "metered",
+      "current": true,
+      "gates": {
+        "infra_pct": 0.0,
+        "maxstep_pct": 0.0,
+        "noop_pct": 0.0,
+        "trunc_pct": 3.0,
+        "verdict": "CLEAN"
+      },
+      "headline_range": [
+        0.75,
+        0.9375
+      ],
+      "id": "34t-875216be",
+      "label": "muse-ember-1.1 · Direct",
+      "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
+      "n_runs": 4,
+      "operator": "Meta",
+      "operator_url": "https://developer.meta.com/ai/models/muse-spark/",
+      "owner": "cookys",
+      "publisher": "Meta",
+      "publisher_url": "https://developer.meta.com/ai/models/muse-spark/",
+      "tags": {
+        "draft": "none",
+        "engine": "n/a",
+        "lineage": "base",
+        "placement": "cloud",
+        "quant": "none",
+        "role": "candidate",
+        "thinking": "on"
+      }
+    },
+    {
       "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-glm-52-opencode-glm-5-320960bcfd6c/",
+      "base_url": "./public-bundles/results-glm-52-opencode-glm-5-4953c5976ee7/",
       "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 27.0,
+        "trunc_pct": 28.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "glm-5.2 · OpenCode",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2679,17 +2744,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-muse-glimmer-30b-dflash-local-Muse-Glimmer-30B-dflash-b2119d34316c/",
+      "base_url": "./public-bundles/results-muse-glimmer-30b-dflash-local-Muse-Glimmer-30B-dflash-f667285d3a65/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Muse Glimmer 30B · Meta",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2711,7 +2776,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-jc-iq4-2080ti-vendor-local-Qwen3.8-27B-Uncensored-IQ4_XS-1bad9db1c5bb/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-jc-iq4-2080ti-vendor-local-Qwen3.8-27B-Uncensored-IQ4_XS-3c663fdbb93f/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2721,7 +2786,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · JonathanColetti",
       "machine": "1×RTX 2080 Ti 22G mod",
       "n_runs": 1,
@@ -2745,7 +2810,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sksmile-vendor-nospec-local-sakamakismile-Qwen3.8-27B-MTP-NVFP4-a79f86e5df84/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sksmile-vendor-nospec-local-sakamakismile-Qwen3.8-27B-MTP-NVFP4-95b05e792154/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2755,7 +2820,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2780,7 +2845,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-thinkon-t0-local-Qwen3.8-27B-Q4_K_M-8a95523e0cf0/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-thinkon-t0-local-Qwen3.8-27B-Q4_K_M-e109d6fada0e/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2790,7 +2855,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2813,17 +2878,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkon-mtp-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-4beb3ac21a43/",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkon-mtp-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-e8b295c9b824/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 6.0,
+        "trunc_pct": 8.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -2845,17 +2910,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-step37-flash-iq4xs-64k-think8k-local-Step-3.7-Flash-IQ4_XS-think-645992ead90a/",
+      "base_url": "./public-bundles/results-step37-flash-iq4xs-64k-think8k-local-Step-3.7-Flash-IQ4_XS-think-8e7d94b84c34/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 45.0,
+        "trunc_pct": 44.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Step-3.7-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -2879,7 +2944,7 @@
       "access_label": "local",
       "base_model": "deepseek-ai/DeepSeek-V4.1-Flash",
       "base_model_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-      "base_url": "./public-bundles/results-v41-flash-1017-exl3-3bpw-diffbot-fp8kv-4124gs-deepseek-v4.1-flash-8a01a74b7185/",
+      "base_url": "./public-bundles/results-v41-flash-1017-exl3-3bpw-diffbot-fp8kv-4124gs-deepseek-v4.1-flash-8ac6680e9c0b/",
       "billing": "local",
       "current": true,
       "engine": "vLLM nightly-5555a2d8f + exl3 fork (image dsv41-flash-1017-exl3-3bpw-sm120)",
@@ -2888,10 +2953,10 @@
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 9.0,
+        "trunc_pct": 8.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "DeepSeek-V4.1-Flash",
       "machine": "4×RTX PRO 6000 Blackwell Max-Q (sm_120)",
       "n_runs": 1,
@@ -2920,7 +2985,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-deepseek-v41-flash-1017-volta-xl270d-deepseek-v4.1-flash-7b4a1bede9e4/",
+      "base_url": "./public-bundles/results-deepseek-v41-flash-1017-volta-xl270d-deepseek-v4.1-flash-7a9c4f057070/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -2930,7 +2995,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "DeepSeek-V4.1-Flash",
       "machine": "8×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -2959,17 +3024,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-iq4-2080ti-vendor-Qwen3.8-27B-IQ4_XS-c22f86bbd0ba/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-iq4-2080ti-vendor-Qwen3.8-27B-IQ4_XS-1108254fb727/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 2080 Ti 22G mod",
       "n_runs": 1,
@@ -2993,17 +3058,17 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-glm-53-flash-coding-plan-glm-5.3-flash-f4bb2f43dea7/",
+      "base_url": "./public-bundles/results-glm-53-flash-coding-plan-glm-5.3-flash-f0b6590de2b9/",
       "billing": "subscription",
       "current": true,
       "gates": {
-        "infra_pct": 2.9,
+        "infra_pct": 3.8,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
-        "trunc_pct": 6.0,
+        "noop_pct": 4.0,
+        "trunc_pct": 8.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "glm-5.3-flash · Direct",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
@@ -3024,7 +3089,7 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-m27-highspeed-minimax-MiniMax-M2.7-highspeed-de281ed75e25/",
+      "base_url": "./public-bundles/results-m27-highspeed-minimax-MiniMax-M2.7-highspeed-e02de6168c82/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -3036,12 +3101,12 @@
       },
       "headline_range": [
         0.0,
-        1.0
+        0.8076923076923077
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m2.7-highspeed · Direct",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
-      "n_runs": 6,
+      "n_runs": 4,
       "operator": "MiniMax",
       "operator_url": "https://www.minimax.io/",
       "owner": "cookys",
@@ -3056,17 +3121,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-tiyuvta-160k-local-mimo-nvfp4-7bb73afe38a0/",
+      "base_url": "./public-bundles/results-mimo-v2.6-flash-nvfp4-tiyuvta-160k-local-mimo-nvfp4-9fdbbf010149/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "MiMo-v2.6-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3089,17 +3154,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-dflash2-local-qwen3.8-27b-exl3-3.5bpw-wm-7cfe1054b690/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-exl3-3.5bpw-3090-vendor-dflash2-local-qwen3.8-27b-exl3-3.5bpw-wm-141d077fcd77/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 6.0,
+        "maxstep_pct": 8.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3124,7 +3189,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-nvfp4kv-fc16-p7-batched-vendo-2a7fc3cad010353e-2379b7c8a984/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-nvfp4kv-fc16-p7-batched-vendo-2a7fc3cad010353e-1102a667abf1/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3134,7 +3199,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -3161,17 +3226,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-nvfp4kv-fc16-vendor-local-Qwe-1153a4ba04a10cb1-3d28acdf7e0b/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-nvfp4kv-fc16-vendor-local-Qwe-1153a4ba04a10cb1-a6f6b9432777/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -3198,7 +3263,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-n16-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-06dd7a759a70/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-nospec-n16-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-c30333672e91/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3208,7 +3273,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -3234,7 +3299,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-gsqrco-iq3s-strata-mtp4-low-local-qwen3.8-flash-next-iq3_s-474f93651518/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-gsqrco-iq3s-strata-mtp4-low-local-qwen3.8-flash-next-iq3_s-13422140f026/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3244,7 +3309,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -3271,17 +3336,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-mtp-262k-vendor-local-qwen3.8-flash-next-5702d9e1f1f6/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-mtp-262k-vendor-local-qwen3.8-flash-next-6afdb5fc9022/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3307,7 +3372,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-4014b1f56234/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-e27d709f5630/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3317,7 +3382,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -3343,17 +3408,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkon-t0-dspark-local-Qwen3.8-27B-NVFP4-1b8386ca7b5c/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkon-t0-dspark-local-Qwen3.8-27B-NVFP4-e3634fe43e87/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 6.0,
-        "noop_pct": 3.0,
+        "maxstep_pct": 8.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3379,17 +3444,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkon-t0-local-Qwen3.8-27B-NVFP4-7006b4ff3caa/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-thinkon-t0-local-Qwen3.8-27B-NVFP4-8fc5587582f1/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 3.0,
-        "noop_pct": 3.0,
+        "maxstep_pct": 4.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3414,17 +3479,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-dspark-local-Qwen3.8-27B-NVFP4-f2f01944cb5c/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-dspark-local-Qwen3.8-27B-NVFP4-7a9e652980a1/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3450,17 +3515,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-local-Qwen3.8-27B-NVFP4-3e7644d29dd1/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-local-Qwen3.8-27B-NVFP4-c72af8b17e86/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
+        "infra_pct": 4.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3485,17 +3550,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-local-Qwen3.8-27B-Q4_K_M-86f27f0a3a30/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-local-Qwen3.8-27B-Q4_K_M-80389c49656b/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 18.0,
+        "maxstep_pct": 20.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
-        "verdict": "CLEAN"
+        "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3518,21 +3583,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-dflash2-tp2-vendor-local-edp1096-abliterated-NVFP4-8bc9a3488d72/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-dflash2-tp2-vendor-local-edp1096-abliterated-NVFP4-cdf361291424/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 6.0,
-        "noop_pct": 3.0,
+        "maxstep_pct": 8.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.6666666666666666,
-        0.7878787878787878
+        0.72,
+        0.84
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · huihui",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 5,
@@ -3559,7 +3624,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-dflash2-vendor-local-edp1096-abliterated-NVFP4-67f1a9d84c3b/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-dflash2-vendor-local-edp1096-abliterated-NVFP4-84134ef4b8ab/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3570,10 +3635,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.696969696969697,
-        0.8787878787878788
+        0.68,
+        0.84
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · huihui",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 6,
@@ -3599,7 +3664,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-mtp-vendor-local-edp1096-abliterated-NVFP4-e2eead1e30de/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-mtp-vendor-local-edp1096-abliterated-NVFP4-9cafd646f931/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3609,7 +3674,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · huihui",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3634,17 +3699,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-vendor-local-Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf-cbc1edfb4d2e/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-vendor-local-Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf-6c3a6ba69750/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -3665,7 +3730,7 @@
     },
     {
       "access_label": "Kimi Code",
-      "base_url": "./public-bundles/results-kimi-kimi-for-coding-5dd2a2535638/",
+      "base_url": "./public-bundles/results-kimi-kimi-for-coding-ad3b4c9a7091/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -3675,7 +3740,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "kimi-k2.7-code · Kimi Code",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3691,7 +3756,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-_data_models_Inkling-2-Mini-34245a7cc16a/",
+      "base_url": "./public-bundles/results-cuda-inkling2-mini-dspark-local-_data_models_Inkling-2-Mini-ef6c53748a9e/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3701,7 +3766,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "cuda-inkling2-mini-dspark",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3720,7 +3785,7 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-glm-52-coding-plan-glm-5.2-7d15cd75a5bd/",
+      "base_url": "./public-bundles/results-glm-52-coding-plan-glm-5.2-63c2c0a39c85/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -3731,10 +3796,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.7878787878787878,
-        0.7941176470588235
+        0.7692307692307693,
+        0.84
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "glm-5.2 · Direct",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 2,
@@ -3757,17 +3822,17 @@
     },
     {
       "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-longcat-2.0-opencode-longcat-2.0-a9851fa288a9/",
+      "base_url": "./public-bundles/results-longcat-2.0-opencode-longcat-2.0-29cbdf773065/",
       "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "longcat-2.0 · OpenCode",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
@@ -3788,17 +3853,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1cat-dflash2-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-9084b20d83d7/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1cat-dflash2-vendor-local-Qwen3.8-27B-QUASAR-NVFP4-93f528004ab9/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -3824,7 +3889,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-s1v4a5-gvB-nvfp4kv-vendor-loc-79b7356d97732944-ecc2374c0c0b/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-s1v4a5-gvB-nvfp4kv-vendor-loc-79b7356d97732944-85b267e13e52/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3834,7 +3899,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -3861,7 +3926,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-ablit-dealignai-old-fp8kv-low-local-qwen3.8-flash-next-b327225e2d97/",
+      "base_url": "./public-bundles/results-qwen3.8-flash-next-nvfp4-ablit-dealignai-old-fp8kv-low-local-qwen3.8-flash-next-8c77d4fe04b0/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3871,7 +3936,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-Flash-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3898,7 +3963,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n4-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-2fafb081b83e/",
+      "base_url": "./public-bundles/results-qwen38-27b-tbq4-mtp-n4-vendor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-0f4bf64b48f9/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3908,7 +3973,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -3931,17 +3996,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-hy3-mxfp4-98k-mtp-local-4kout-hy3-9c74d226c89d/",
+      "base_url": "./public-bundles/results-hy3-mxfp4-98k-mtp-local-4kout-hy3-302a56f7dd3a/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
+        "infra_pct": 4.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 30.0,
+        "trunc_pct": 40.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "hy3-mxfp4-98k-mtp-local-4kout",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3963,7 +4028,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.5-122b-a10b-mtp-udq4xl-64k-local-Qwen3.5-122B-A10B-MTP-UD-Q4_K_XL-561226b55384/",
+      "base_url": "./public-bundles/results-qwen3.5-122b-a10b-mtp-udq4xl-64k-local-Qwen3.5-122B-A10B-MTP-UD-Q4_K_XL-238dcc74b485/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -3973,7 +4038,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.5-122B-A10B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -3996,17 +4061,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-dspark-local-Qwen3.8-27B-NVFP4-ec517b0497fc/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-dspark-local-Qwen3.8-27B-NVFP4-e3982e683d85/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 6.1,
-        "maxstep_pct": 18.0,
+        "infra_pct": 8.0,
+        "maxstep_pct": 20.0,
         "noop_pct": 0.0,
-        "trunc_pct": 9.0,
-        "verdict": "CLEAN"
+        "trunc_pct": 12.0,
+        "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4032,7 +4097,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-dflash2-local-Qwen3.8-27B-NVFP4-e27d579a66c7/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendor-dflash2-local-Qwen3.8-27B-NVFP4-1412b942d2b7/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -4042,7 +4107,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4068,7 +4133,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-vendor-trimfloor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-555b78f6f351/",
+      "base_url": "./public-bundles/results-qwen38-27b-vendor-trimfloor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-81274fbfbc71/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -4078,7 +4143,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -4102,7 +4167,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-thinkingcap-qwen3.6-27b-thinkoff-local-ThinkingCap-Qwen3.6-27B-Q4_K_M.gguf-b53b2afd52eb/",
+      "base_url": "./public-bundles/results-thinkingcap-qwen3.6-27b-thinkoff-local-ThinkingCap-Qwen3.6-27B-Q4_K_M.gguf-5a313e86bf26/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -4112,7 +4177,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "thinkingcap-qwen3.6-27b-thinkoff",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -4135,7 +4200,7 @@
     },
     {
       "access_label": "OpenRouter",
-      "base_url": "./public-bundles/results-hy3-openrouter-paid-tencent_hy3-5d5f1a156721/",
+      "base_url": "./public-bundles/results-hy3-openrouter-paid-tencent_hy3-f35c405593ac/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -4145,7 +4210,7 @@
         "trunc_pct": 19.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "hy3 · OpenRouter",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -4167,17 +4232,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-llamacpp-vulkan-huihui-3.6-27b-mtp-huihui-qwen3.6-27b-abliterated-mtp-ba0c44a84aef/",
+      "base_url": "./public-bundles/results-llamacpp-vulkan-huihui-3.6-27b-mtp-huihui-qwen3.6-27b-abliterated-mtp-e510195fb3e3/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 17.0,
+        "maxstep_pct": 22.0,
         "noop_pct": 0.0,
         "trunc_pct": 17.0,
-        "verdict": "CLEAN"
+        "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -4197,21 +4262,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwen35a3b-mxfp4-remote-Qwen3.6-35B-A3B-MXFP4_MOE.gguf-87696c77ee92/",
+      "base_url": "./public-bundles/results-bake-off-qwen35a3b-mxfp4-remote-Qwen3.6-35B-A3B-MXFP4_MOE.gguf-cd27880d941a/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 18.0,
+        "maxstep_pct": 12.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.3333333333333333,
-        0.6764705882352942
+        0.391304347826087,
+        0.7307692307692307
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-35B-A3B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 4,
@@ -4227,7 +4292,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-nvfp4-int8kv-local-parallel-w16-20261210-30709cecd6cc/",
+      "base_url": "./public-bundles/results-qwen4-35b-a3b-basalt-nvfp4-int8kv-local-parallel-w16-20261210-e2441cf9eb84/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -4237,7 +4302,7 @@
         "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "qwen4-35b-a3b-basalt-nvfp4-int8kv",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4263,7 +4328,7 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-agy-gemini-3.6-flash-high-0fe5b5229931/",
+      "base_url": "./public-bundles/results-agy-gemini-3.6-flash-high-2858f3ae4067/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -4273,7 +4338,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "gemini-3.6-flash-high · Direct",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
@@ -4288,21 +4353,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinking-off-local-Huihui-Qwen3.6-27B-abliterated-g-a416ec1d2bffe5a6-c5fc47c98c5a/",
+      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinking-off-local-Huihui-Qwen3.6-27B-abliterated-g-a416ec1d2bffe5a6-e47f85302a96/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
-        "maxstep_pct": 6.0,
+        "infra_pct": 4.0,
+        "maxstep_pct": 8.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
       "headline_range": [
         0.25,
-        0.6363636363636364
+        0.72
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 3,
@@ -4324,21 +4389,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-thinking-off-local-Huihui-Qwen3.6-27B-abliterated-ggml-model-Q4_K.gguf-8956458d3f14/",
+      "base_url": "./public-bundles/results-bake-off-huihui-thinking-off-local-Huihui-Qwen3.6-27B-abliterated-ggml-model-Q4_K.gguf-73dc300d5db1/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 6.0,
+        "maxstep_pct": 8.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
       "headline_range": [
         0.25,
-        0.6363636363636364
+        0.72
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 4,
@@ -4360,17 +4425,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-deepseek-v4-flash-lucifer-low-local-DeepSeek-V4-Flash-fffb66d32c67/",
+      "base_url": "./public-bundles/results-deepseek-v4-flash-lucifer-low-local-DeepSeek-V4-Flash-f8fd7ea2a2e3/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 3.0,
+        "maxstep_pct": 4.0,
         "noop_pct": 0.0,
-        "trunc_pct": 9.0,
+        "trunc_pct": 8.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "deepseek-v4-flash-lucifer-low",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4392,17 +4457,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-hy3-iq1m-32k-thinkoff-local-hy3-iq1m-local-cf9e7b68b7a1/",
+      "base_url": "./public-bundles/results-hy3-iq1m-32k-thinkoff-local-hy3-iq1m-local-75d18844313a/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 15.0,
+        "trunc_pct": 12.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "hy3-iq1m-32k-thinkoff",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4424,7 +4489,7 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-m21-minimax-32k-MiniMax-M2.1-fc36c1b8e0f5/",
+      "base_url": "./public-bundles/results-m21-minimax-32k-MiniMax-M2.1-60b129243333/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -4434,7 +4499,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m2.1 · Direct",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4457,7 +4522,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-resident-csg20-gvB-nvfp4kv-ve-847c6b337f557ec5-6acc98b77252/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-quasar-1catmain-dflash2-resident-csg20-gvB-nvfp4kv-ve-847c6b337f557ec5-455b064e5d2e/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -4467,7 +4532,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "4×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -4494,17 +4559,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-dspark-miaai-local-Qwen3.8-27B-NVFP4-d37a6c1799ec/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-dspark-miaai-local-Qwen3.8-27B-NVFP4-e4e911a932f5/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 21.0,
+        "maxstep_pct": 20.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4531,17 +4596,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendorinstruct-local-Qwen3.8-27B-NVFP4-c80713493bf1/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-nvfp4-sglang-vendorinstruct-local-Qwen3.8-27B-NVFP4-a73cb5e55671/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 27.0,
+        "maxstep_pct": 24.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4566,17 +4631,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-unsloth-mtp-local-Qwen3.8-27B-Q4_K_M-unsloth-7a1c67711ec0/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-unsloth-mtp-local-Qwen3.8-27B-Q4_K_M-unsloth-918627e09985/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 18.0,
+        "maxstep_pct": 24.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
-        "verdict": "CLEAN"
+        "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4599,21 +4664,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-vendor-local-edp1096-abliterated-NVFP4-db13a45a4843/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-edp1096-nvfp4-vendor-local-edp1096-abliterated-NVFP4-c59a0ba8c9e7/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
-        "noop_pct": 3.0,
+        "noop_pct": 4.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.7272727272727273,
-        0.8787878787878788
+        0.72,
+        0.96
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · huihui",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 2,
@@ -4638,17 +4703,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-b302adba12e1/",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-836ed55d0950/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
-        "maxstep_pct": 18.0,
+        "infra_pct": 4.0,
+        "maxstep_pct": 24.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
-        "verdict": "CLEAN"
+        "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -4671,17 +4736,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-trimfloor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-e62f05221009/",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-trimfloor-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-bfd09f1d9a75/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 21.0,
+        "maxstep_pct": 24.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -4705,17 +4770,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-unsloth-mtp-n2-local-Qwen3.8-27B-Q4_K_M-unsloth-2ef77de32595/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-unsloth-mtp-n2-local-Qwen3.8-27B-Q4_K_M-unsloth-f295e6263bb5/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
-        "maxstep_pct": 21.0,
+        "infra_pct": 4.2,
+        "maxstep_pct": 25.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4738,17 +4803,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinking-off-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-62e63bfcbd5d/",
+      "base_url": "./public-bundles/results-bake-off-huihui-mtp-thinking-off-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-eac8ad02883b/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 6.7,
-        "maxstep_pct": 7.0,
+        "infra_pct": 8.7,
+        "maxstep_pct": 9.0,
         "noop_pct": 0.0,
-        "trunc_pct": 7.0,
+        "trunc_pct": 9.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -4770,17 +4835,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bonsai2-27b-pq2-medium-vendor-local-Ternary-Bonsai-2-27B-PQ2_0.gguf-c5e3ed8d6904/",
+      "base_url": "./public-bundles/results-bonsai2-27b-pq2-medium-vendor-local-Ternary-Bonsai-2-27B-PQ2_0.gguf-2ad53c0bf4a2/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 3.0,
-        "noop_pct": 4.0,
-        "trunc_pct": 26.0,
+        "maxstep_pct": 4.0,
+        "noop_pct": 5.0,
+        "trunc_pct": 27.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4803,7 +4868,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-deepseek-v41-flash-1017-volta-xl270d-text-deepseek-v4.1-flash-455939cbe199/",
+      "base_url": "./public-bundles/results-deepseek-v41-flash-1017-volta-xl270d-text-deepseek-v4.1-flash-6e55e4a13315/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -4813,7 +4878,7 @@
         "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "DeepSeek-V4.1-Flash",
       "machine": "8×Tesla V100-SXM2-32GB (Volta, sm_70)",
       "n_runs": 1,
@@ -4842,17 +4907,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-huihui-mtp-runswe-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-1f9f1aa6a06c/",
+      "base_url": "./public-bundles/results-huihui-mtp-runswe-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-c9591d6d92a0/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -4875,17 +4940,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-laguna-xs21-bf16-256k-vllm-local-laguna-0afb5635e342/",
+      "base_url": "./public-bundles/results-laguna-xs21-bf16-256k-vllm-local-laguna-264ce067f8c2/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 3.0,
+        "maxstep_pct": 4.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Laguna XS 2.1",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4908,7 +4973,7 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-m27-highspeed-minimax-32k-MiniMax-M2.7-highspeed-28a1646b309f/",
+      "base_url": "./public-bundles/results-m27-highspeed-minimax-32k-MiniMax-M2.7-highspeed-785e0ec69947/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -4919,10 +4984,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.6,
-        0.6764705882352942
+        0.5454545454545454,
+        0.68
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m2.7-highspeed · Direct",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 2,
@@ -4940,17 +5005,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3-coder-next-q4km-64k-local-Qwen3-Coder-Next-Q4_K_M-8187f5be81e0/",
+      "base_url": "./public-bundles/results-qwen3-coder-next-q4km-64k-local-Qwen3-Coder-Next-Q4_K_M-28701b9fc2f0/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 18.0,
+        "maxstep_pct": 16.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3-Coder-Next",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -4973,17 +5038,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-mtp-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-00942b4fbe65/",
+      "base_url": "./public-bundles/results-qwen38-27b-thinkoff-mtp-local-Qwen3.8-27B-UD-Q4_K_XL.gguf-064e339a2cda/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
-        "maxstep_pct": 24.0,
+        "infra_pct": 4.0,
+        "maxstep_pct": 28.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -5006,7 +5071,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-thinkingcap-dflash-local-ThinkingCap-Qwen3.6-27B-Q4_K_M.gguf-e53691a5e349/",
+      "base_url": "./public-bundles/results-thinkingcap-dflash-local-ThinkingCap-Qwen3.6-27B-Q4_K_M.gguf-a9905b803459/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -5016,7 +5081,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "thinkingcap-dflash",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -5039,21 +5104,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-heretic-thinkon-v2-Qwen3.6-27B-Abliterated-Heretic-Uncensored-Q4_K_M.gguf-ee38be3b89b3/",
+      "base_url": "./public-bundles/results-bake-off-heretic-thinkon-v2-Qwen3.6-27B-Abliterated-Heretic-Uncensored-Q4_K_M.gguf-fc55da611656/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 12.0,
+        "maxstep_pct": 17.0,
         "noop_pct": 0.0,
-        "trunc_pct": 9.0,
+        "trunc_pct": 12.0,
         "verdict": "CLEAN"
       },
       "headline_range": [
         0.3333333333333333,
         1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 4,
@@ -5072,7 +5137,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-thinkon-local-Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf-0d2a6daa4666/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-thinkon-local-Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf-c11edfb8c2b6/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -5082,7 +5147,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -5103,17 +5168,17 @@
     },
     {
       "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-v41-flash-opencode-deepseek-v4.1-flash-72d444b40e53/",
+      "base_url": "./public-bundles/results-v41-flash-opencode-deepseek-v4.1-flash-cda66b9357b3/",
       "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 6.0,
-        "noop_pct": 10.0,
-        "trunc_pct": 9.0,
+        "maxstep_pct": 8.0,
+        "noop_pct": 13.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "deepseek-v4.1-flash · OpenCode",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
@@ -5135,7 +5200,7 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-m25-highspeed-minimax-32k-MiniMax-M2.5-highspeed-608601724afd/",
+      "base_url": "./public-bundles/results-m25-highspeed-minimax-32k-MiniMax-M2.5-highspeed-a00204852289/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -5145,7 +5210,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m2.5-highspeed · Direct",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5168,17 +5233,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.6-35b-a3b-mtp-runswe-local-Qwen3.6-35B-A3B-UD-IQ4_XS.gguf-700bf69f1b24/",
+      "base_url": "./public-bundles/results-qwen3.6-35b-a3b-mtp-runswe-local-Qwen3.6-35B-A3B-UD-IQ4_XS.gguf-20eaa3988816/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
+        "infra_pct": 4.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 6.0,
+        "trunc_pct": 8.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-35B-A3B",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -5201,17 +5266,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-mtp-local-Qwen3.8-27B-Q4_K_M-07fd56608668/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-mtp-local-Qwen3.8-27B-Q4_K_M-65eb76a44fde/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 24.0,
+        "maxstep_pct": 28.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5234,17 +5299,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen36-27b-nvfp4-unsloth-128k-thinkoff-local-qwen36-27b-nvfp4-unsloth-local-73e20680a6c4/",
+      "base_url": "./public-bundles/results-qwen36-27b-nvfp4-unsloth-128k-thinkoff-local-qwen36-27b-nvfp4-unsloth-local-a16123b53157/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "qwen36-27b-nvfp4-unsloth-128k-thinkoff",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5267,7 +5332,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-nvfp4-vendor-local-Huihui-Qwen3.8-27B-abliterated-NVFP4-732e12acdb38/",
+      "base_url": "./public-bundles/results-qwen38-27b-ablit-huihui-nvfp4-vendor-local-Huihui-Qwen3.8-27B-abliterated-NVFP4-eb0333865d7f/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -5277,7 +5342,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B · huihui",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5302,17 +5367,17 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-m21-highspeed-minimax-32k-MiniMax-M2.1-highspeed-5891595e9d7f/",
+      "base_url": "./public-bundles/results-m21-highspeed-minimax-32k-MiniMax-M2.1-highspeed-476c6a513bda/",
       "billing": "metered",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
+        "infra_pct": 4.2,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m2.1-highspeed · Direct",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5335,17 +5400,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-control-thinking-on-Qwen3.6-27B-Abliterated-Heretic-Uncensored-Q4_K_M.gguf-a5a988537732/",
+      "base_url": "./public-bundles/results-bake-off-control-thinking-on-Qwen3.6-27B-Abliterated-Heretic-Uncensored-Q4_K_M.gguf-99e4cebdcce5/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 12.0,
+        "maxstep_pct": 16.0,
         "noop_pct": 0.0,
-        "trunc_pct": 15.0,
-        "verdict": "CLEAN"
+        "trunc_pct": 20.0,
+        "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -5364,7 +5429,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-ornith-1.0-35b-local-ornith-1.0-35b-504d38de0632/",
+      "base_url": "./public-bundles/results-ornith-1.0-35b-local-ornith-1.0-35b-aaed1ede5586/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -5374,7 +5439,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "ornith-1.0-35b",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5396,17 +5461,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-mtp-bf16-local-Qwen3.8-27B-Q4_K_M-7cf7cffc5120/",
+      "base_url": "./public-bundles/results-qwen3.8-27b-q4km-mtp-bf16-local-Qwen3.8-27B-Q4_K_M-4fb875343a77/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 24.0,
+        "maxstep_pct": 28.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.8-27B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5430,17 +5495,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwen35a3b-apex-remote-OpenYourMind-Qwen3.6-35B-A3B-abliterated-062031abdfde6f2c-2bf80e02a586/",
+      "base_url": "./public-bundles/results-bake-off-qwen35a3b-apex-remote-OpenYourMind-Qwen3.6-35B-A3B-abliterated-062031abdfde6f2c-496ad0157ad9/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 26.0,
+        "maxstep_pct": 31.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-35B-A3B",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
@@ -5459,17 +5524,17 @@
     },
     {
       "access_label": "Direct",
-      "base_url": "./public-bundles/results-gemini-35-flash-lite-direct-gemini-3.5-flash-lite-e10396502920/",
+      "base_url": "./public-bundles/results-gemini-35-flash-lite-direct-gemini-3.5-flash-lite-8af86a85f61c/",
       "billing": "metered",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "gemini-3.5-flash-lite · Direct",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 1,
@@ -5491,17 +5556,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-thinking-off-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-926a1cdc1372/",
+      "base_url": "./public-bundles/results-bake-off-huihui-thinking-off-local-Huihui-Qwen3.6-27B-abliterated-Q4_K.gguf-ddfbb171dc47/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 10.0,
-        "maxstep_pct": 17.0,
+        "infra_pct": 13.0,
+        "maxstep_pct": 22.0,
         "noop_pct": 0.0,
-        "trunc_pct": 10.0,
+        "trunc_pct": 13.0,
         "verdict": "INFRA"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -5523,7 +5588,7 @@
     },
     {
       "access_label": "OpenRouter",
-      "base_url": "./public-bundles/results-hy3-free-openrouter-tencent_hy3_free-a0d422257755/",
+      "base_url": "./public-bundles/results-hy3-free-openrouter-tencent_hy3_free-75d858a43ca2/",
       "billing": "subscription",
       "current": true,
       "gates": {
@@ -5533,7 +5598,7 @@
         "trunc_pct": 26.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "hy3 · OpenRouter",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -5555,21 +5620,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-qwen35a3b-local-_data_models_Qwen3.6-35B-A3B-GGUF_Qwen3.6-35B-87b2637034bb0eb2-8ff8aa083eda/",
+      "base_url": "./public-bundles/results-bake-off-qwen35a3b-local-_data_models_Qwen3.6-35B-A3B-GGUF_Qwen3.6-35B-87b2637034bb0eb2-f4786434fa7b/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 20.0,
+        "maxstep_pct": 17.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
-        "verdict": "CAPPED"
+        "verdict": "CLEAN"
       },
       "headline_range": [
-        0.52,
-        0.6060606060606061
+        0.5416666666666666,
+        0.6
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-35B-A3B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 3,
@@ -5585,21 +5650,21 @@
     },
     {
       "access_label": "OpenCode",
-      "base_url": "./public-bundles/results-mimo-v25-opencode-mimo-v2.5-2a52f986611c/",
+      "base_url": "./public-bundles/results-mimo-v25-opencode-mimo-v2.5-414cf0a5d2ff/",
       "billing": "subscription",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 15.0,
+        "maxstep_pct": 20.0,
         "noop_pct": 100.0,
-        "trunc_pct": 15.0,
+        "trunc_pct": 16.0,
         "verdict": "TOOL-USE"
       },
       "headline_range": [
         0.0,
-        0.5294117647058824
+        0.52
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "mimo-v2.5 · OpenCode",
       "machine": "1×Radeon 780M (gfx1103, RDNA 3)",
       "n_runs": 2,
@@ -5618,21 +5683,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-local-gemma-4-12b-it-Q4_K_M.gguf-a3188e794aed/",
+      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-local-gemma-4-12b-it-Q4_K_M.gguf-ff9fc88b5ac6/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 33.0,
+        "trunc_pct": 50.0,
         "verdict": "CAPPED"
       },
       "headline_range": [
-        0.03333333333333333,
-        0.3333333333333333
+        0.0,
+        0.5
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Gemma-4-12B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -5649,7 +5714,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-gemma4-coder-fable5-thinkon-local-gemma4-coding-Q8_0.gguf-cec145297456/",
+      "base_url": "./public-bundles/results-bake-off-gemma4-coder-fable5-thinkon-local-gemma4-coding-Q8_0.gguf-c257f5f8f524/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -5660,10 +5725,10 @@
         "verdict": "CLEAN"
       },
       "headline_range": [
-        0.06666666666666667,
-        0.3333333333333333
+        0.0,
+        0.5
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Gemma-4-12B · coder",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -5681,7 +5746,7 @@
     },
     {
       "access_label": "OpenRouter",
-      "base_url": "./public-bundles/results-nex-n2-pro-openrouter-paid-nex-agi_nex-n2-pro-16fd907b2b44/",
+      "base_url": "./public-bundles/results-nex-n2-pro-openrouter-paid-nex-agi_nex-n2-pro-ce6301fcd1f1/",
       "billing": "metered",
       "current": true,
       "gates": {
@@ -5691,7 +5756,7 @@
         "trunc_pct": 50.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "nex-n2-pro · OpenRouter",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -5713,17 +5778,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3.6-35b-a3b-mtp-promptcache-qwen3.6-35b-a3b-mtp-42c9aedb0826/",
+      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3.6-35b-a3b-mtp-promptcache-qwen3.6-35b-a3b-mtp-ec16a80fb69d/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 12.0,
+        "maxstep_pct": 15.0,
         "noop_pct": 0.0,
-        "trunc_pct": 15.0,
+        "trunc_pct": 19.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-35B-A3B",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -5740,7 +5805,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-control-base-no-heretic-Qwen3.6-27B-Q4_K_M.gguf-b06d9515703a/",
+      "base_url": "./public-bundles/results-bake-off-control-base-no-heretic-Qwen3.6-27B-Q4_K_M.gguf-9564cbde458f/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -5750,7 +5815,7 @@
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -5771,17 +5836,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-control-qwen36-27b-dflash-local-Qwen3.6-27B-Abliterated-Hereti-d5b7e19c4f8f27f3-3538b61940bc/",
+      "base_url": "./public-bundles/results-bake-off-control-qwen36-27b-dflash-local-Qwen3.6-27B-Abliterated-Hereti-d5b7e19c4f8f27f3-6f4263d18cc5/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 42.0,
+        "maxstep_pct": 46.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -5802,17 +5867,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-fair-q4km-MiMo-V2.5-Q4KM-1cefc9ed8050/",
+      "base_url": "./public-bundles/results-mimo-fair-q4km-MiMo-V2.5-Q4KM-6975b13703e2/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 33.0,
+        "maxstep_pct": 36.0,
         "noop_pct": 0.0,
-        "trunc_pct": 21.0,
+        "trunc_pct": 20.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "MiMo-v2.5",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5834,17 +5899,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3.6-35b-a3b-mtp-qwen3.6-35b-a3b-mtp-86890e2d6be0/",
+      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3.6-35b-a3b-mtp-qwen3.6-35b-a3b-mtp-f94e3d64dce8/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 30.0,
+        "maxstep_pct": 39.0,
         "noop_pct": 0.0,
-        "trunc_pct": 47.0,
+        "trunc_pct": 43.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-35B-A3B",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -5862,17 +5927,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-base-v2-Qwen3.6-27B-Q4_K_M.gguf-59c39509f92a/",
+      "base_url": "./public-bundles/results-bake-off-base-v2-Qwen3.6-27B-Q4_K_M.gguf-160d7ac9672e/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 9.1,
-        "maxstep_pct": 30.0,
+        "infra_pct": 12.5,
+        "maxstep_pct": 29.0,
         "noop_pct": 0.0,
-        "trunc_pct": 9.0,
-        "verdict": "CAPPED"
+        "trunc_pct": 12.0,
+        "verdict": "INFRA"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -5891,17 +5956,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mimo-fair-MiMo-V2.5-f8f287fe9932/",
+      "base_url": "./public-bundles/results-mimo-fair-MiMo-V2.5-3b735e7129be/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
-        "maxstep_pct": 36.0,
+        "infra_pct": 4.2,
+        "maxstep_pct": 38.0,
         "noop_pct": 0.0,
-        "trunc_pct": 39.0,
+        "trunc_pct": 38.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "MiMo-v2.5",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5923,17 +5988,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-agents-a1-q4km-64k-local-Agents-A1-Q4_K_M-9010899fb1b3/",
+      "base_url": "./public-bundles/results-agents-a1-q4km-64k-local-Agents-A1-Q4_K_M-0cb82c6fc045/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 33.0,
+        "maxstep_pct": 40.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Agents-A1",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5956,7 +6021,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nemotron-cascade-2-30b-a3b-bf16-128k-local-openhands-prequal-nemotron-c-12f285f55f2dabbf-f7405a7554d7/",
+      "base_url": "./public-bundles/results-nemotron-cascade-2-30b-a3b-bf16-128k-local-openhands-prequal-nemotron-c-12f285f55f2dabbf-c312429b60f2/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -5966,7 +6031,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Nemotron Cascade 2 30B-A3B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -5989,17 +6054,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-heretic-dflash-v2-Qwen3.6-27B-Abliterated-Heretic-Uncensored-Q4_K_M.gguf-8eeac827f402/",
+      "base_url": "./public-bundles/results-bake-off-heretic-dflash-v2-Qwen3.6-27B-Abliterated-Heretic-Uncensored-Q4_K_M.gguf-6ca0dac6deea/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 39.0,
+        "maxstep_pct": 44.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -6020,17 +6085,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-ornith-1.5-35b-a3b-rocmfp4-256k-vendor-think8k-local-Ornith-1.5-35B-A3B-ROCmFP4-d4221626cca1/",
+      "base_url": "./public-bundles/results-ornith-1.5-35b-a3b-rocmfp4-256k-vendor-think8k-local-Ornith-1.5-35B-A3B-ROCmFP4-1ba50f3d95a3/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 6.1,
-        "maxstep_pct": 9.0,
-        "noop_pct": 21.0,
-        "trunc_pct": 27.0,
+        "infra_pct": 0.0,
+        "maxstep_pct": 8.0,
+        "noop_pct": 24.0,
+        "trunc_pct": 24.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "ornith-1.5-35b-a3b-rocmfp4-256k-vendor-think8k",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -6052,7 +6117,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-ornith-1.5-35b-a3b-rocmfp4-256k-vendor-local-Ornith-1.5-35B-A3B-ROCmFP4-98807629a856/",
+      "base_url": "./public-bundles/results-ornith-1.5-35b-a3b-rocmfp4-256k-vendor-local-Ornith-1.5-35B-A3B-ROCmFP4-58f16fee9494/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6062,7 +6127,7 @@
         "trunc_pct": 29.0,
         "verdict": "INFRA"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "ornith-1.5-35b-a3b-rocmfp4-256k-vendor",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -6084,17 +6149,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-gemma-4-31b-dflash-turbo3-local-gemma-4-31B-it-IQ4_XS.gguf-ec4a15074e94/",
+      "base_url": "./public-bundles/results-gemma-4-31b-dflash-turbo3-local-gemma-4-31B-it-IQ4_XS.gguf-65702225c0b7/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
+        "infra_pct": 4.2,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 36.0,
+        "trunc_pct": 42.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "gemma-4-31b-dflash-turbo3",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -6117,7 +6182,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nemotron-puzzle-75b-a9b-nvfp4-mtp-128k-local-prequal-nemotron-puzzle-75b-a9b-nvfp4-local-b08986272e62/",
+      "base_url": "./public-bundles/results-nemotron-puzzle-75b-a9b-nvfp4-mtp-128k-local-prequal-nemotron-puzzle-75b-a9b-nvfp4-local-48e6cc468e12/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6127,7 +6192,7 @@
         "trunc_pct": 67.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Nemotron Puzzle 75B-A9B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6150,7 +6215,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nex-n2-pro-iq3xxs-64k-local-prequal-nex-n2-pro-local-34a8cc919a4c/",
+      "base_url": "./public-bundles/results-nex-n2-pro-iq3xxs-64k-local-prequal-nex-n2-pro-local-8c52df9a3338/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6160,7 +6225,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Nex-N2-Pro",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6183,7 +6248,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-qwen3-coder-next-vulkan-local-qwen3-coder-next-dfedc85e0655/",
+      "base_url": "./public-bundles/results-qwen3-coder-next-vulkan-local-qwen3-coder-next-bf0a5e396d30/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6193,7 +6258,7 @@
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3-Coder-Next",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -6215,17 +6280,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-gemma-4-26b-a4b-dflash-turbo3-local-gemma-4-26B-A4B-it-UD-Q4_K_M.gguf-df9ad0f27aa7/",
+      "base_url": "./public-bundles/results-gemma-4-26b-a4b-dflash-turbo3-local-gemma-4-26B-A4B-it-UD-Q4_K_M.gguf-fc8d1a809513/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.0,
-        "maxstep_pct": 9.0,
+        "infra_pct": 4.0,
+        "maxstep_pct": 12.0,
         "noop_pct": 0.0,
         "trunc_pct": 76.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "gemma-4-26b-a4b-dflash-turbo3",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -6248,7 +6313,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-glm47flash-local-_data_models_GLM-4.7-Flash-Q4_GLM-4.7-Flash-Q4_K_M.gguf-2bb499375bd3/",
+      "base_url": "./public-bundles/results-bake-off-glm47flash-local-_data_models_GLM-4.7-Flash-Q4_GLM-4.7-Flash-Q4_K_M.gguf-24d0a3bd5692/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6259,10 +6324,10 @@
         "verdict": "CAPPED"
       },
       "headline_range": [
-        0.037037037037037035,
-        0.16666666666666666
+        0.0,
+        0.2
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "GLM-4.7-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 2,
@@ -6281,7 +6346,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-minimax-m3-iq3xxs-64k-local-prequal-minimax-m3-local-2c939235b710/",
+      "base_url": "./public-bundles/results-minimax-m3-iq3xxs-64k-local-prequal-minimax-m3-local-8cdb68683309/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6291,7 +6356,7 @@
         "trunc_pct": 17.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m3-iq3xxs-64k-local-prequal",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6315,7 +6380,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nemotron-cascade-2-30b-a3b-bf16-128k-local-prequal-nemotron-cascade-2-30b-a3b-local-5904f14cd16a/",
+      "base_url": "./public-bundles/results-nemotron-cascade-2-30b-a3b-bf16-128k-local-prequal-nemotron-cascade-2-30b-a3b-local-112678bd80a1/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6325,7 +6390,7 @@
         "trunc_pct": 83.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Nemotron Cascade 2 30B-A3B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6348,7 +6413,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nex-n2-pro-iq2m-64k-local-prequal-nex-n2-pro-local-27b476ca37fd/",
+      "base_url": "./public-bundles/results-nex-n2-pro-iq2m-64k-local-prequal-nex-n2-pro-local-08cac9ef4403/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6358,7 +6423,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Nex-N2-Pro",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6381,17 +6446,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3-30b-a3b-qwen3-30b-a3b-instruct-2507-913dd5be0cb3/",
+      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3-30b-a3b-qwen3-30b-a3b-instruct-2507-5989cb5a6f3c/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 17.0,
+        "maxstep_pct": 22.0,
         "noop_pct": 0.0,
-        "trunc_pct": 7.0,
-        "verdict": "CLEAN"
+        "trunc_pct": 4.0,
+        "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3-30B-A3B",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -6408,17 +6473,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-thinkoff-local-Gemma-4-12B-it-fd821142d4df/",
+      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-thinkoff-local-Gemma-4-12B-it-9604e5f32953/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 4.0,
+        "maxstep_pct": 5.0,
         "noop_pct": 0.0,
-        "trunc_pct": 50.0,
+        "trunc_pct": 47.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Gemma-4-12B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -6437,17 +6502,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-lemonade-qwen3-30b-a3b-rocm-Qwen3-30B-A3B-Instruct-2507-GGUF-af6395ca92ee/",
+      "base_url": "./public-bundles/results-lemonade-qwen3-30b-a3b-rocm-Qwen3-30B-A3B-Instruct-2507-GGUF-c12b111545df/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 4.8,
-        "maxstep_pct": 14.0,
+        "infra_pct": 5.0,
+        "maxstep_pct": 15.0,
         "noop_pct": 0.0,
-        "trunc_pct": 14.0,
+        "trunc_pct": 15.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3-30B-A3B",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -6464,17 +6529,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-mlx-qwen3-30b-a3b-qwen3-30b-a3b-instruct-2507-mlx-4bit-f677179e6900/",
+      "base_url": "./public-bundles/results-mlx-qwen3-30b-a3b-qwen3-30b-a3b-instruct-2507-mlx-4bit-46ca6c048469/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.3,
-        "maxstep_pct": 10.0,
+        "infra_pct": 4.3,
+        "maxstep_pct": 4.0,
         "noop_pct": 0.0,
-        "trunc_pct": 13.0,
+        "trunc_pct": 9.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3-30B-A3B",
       "machine": "1×Apple M4 Max GPU (32-core, Metal 4)",
       "n_runs": 1,
@@ -6491,17 +6556,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-local-Gemma-4-12B-it-5080ce9d6862/",
+      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-local-Gemma-4-12B-it-a2668ec7a9b4/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 62.0,
+        "trunc_pct": 74.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Gemma-4-12B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -6518,17 +6583,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-lemonade-qwen3-30b-a3b-Qwen3-30B-A3B-Instruct-2507-GGUF-e2283cdbfaf3/",
+      "base_url": "./public-bundles/results-lemonade-qwen3-30b-a3b-Qwen3-30B-A3B-Instruct-2507-GGUF-04d6d7d7dd54/",
       "billing": "local",
       "current": true,
       "gates": {
-        "infra_pct": 3.3,
-        "maxstep_pct": 20.0,
+        "infra_pct": 4.5,
+        "maxstep_pct": 18.0,
         "noop_pct": 0.0,
-        "trunc_pct": 10.0,
-        "verdict": "CAPPED"
+        "trunc_pct": 5.0,
+        "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3-30B-A3B",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -6545,17 +6610,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3-30b-a3b-ee4c505-qwen3-30b-a3b-instruct-2507-54ffe71ff227/",
+      "base_url": "./public-bundles/results-llamacpp-vulkan-qwen3-30b-a3b-ee4c505-qwen3-30b-a3b-instruct-2507-32c1e2f35aaa/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 12.0,
-        "noop_pct": 15.0,
-        "trunc_pct": 15.0,
-        "verdict": "CLEAN"
+        "maxstep_pct": 16.0,
+        "noop_pct": 12.0,
+        "trunc_pct": 20.0,
+        "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3-30B-A3B",
       "machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "n_runs": 1,
@@ -6571,17 +6636,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-vibethinker-3b-local-VibeThinker-3B.Q8_0.gguf-c74798290cf1/",
+      "base_url": "./public-bundles/results-vibethinker-3b-local-VibeThinker-3B.Q8_0.gguf-896e93fb4d7a/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 33.0,
+        "maxstep_pct": 40.0,
         "noop_pct": 0.0,
-        "trunc_pct": 27.0,
+        "trunc_pct": 32.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "VibeThinker-3B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -6598,21 +6663,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-thinkoff-local-gemma-4-12b-it-Q4_K_M.gguf-e47c941c1f2c/",
+      "base_url": "./public-bundles/results-bake-off-gemma-4-12b-fixed-thinkoff-local-gemma-4-12b-it-Q4_K_M.gguf-d9dd3b05138d/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
         "noop_pct": 0.0,
-        "trunc_pct": 67.0,
+        "trunc_pct": 50.0,
         "verdict": "CAPPED"
       },
       "headline_range": [
         0.0,
-        0.06666666666666667
+        0.043478260869565216
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Gemma-4-12B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 2,
@@ -6631,17 +6696,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-glm47flash-local-GLM-4.7-Flash-Q4_K_M.gguf-20260517-095011.nonrtr-superseded-75716f6e1326/",
+      "base_url": "./public-bundles/results-bake-off-glm47flash-local-GLM-4.7-Flash-Q4_K_M.gguf-20260517-095011.nonrtr-superseded-7ee813dc7021/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 97.0,
+        "maxstep_pct": 100.0,
         "noop_pct": 0.0,
-        "trunc_pct": 3.0,
+        "trunc_pct": 4.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "GLM-4.7-Flash",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -6660,17 +6725,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-glm47flash-local-_data_models_GLM-4.7-Flash-Q4_GLM-4.7-Flash-Q-b3fcc6f8865be0cb-5d56f235f20d/",
+      "base_url": "./public-bundles/results-bake-off-glm47flash-local-_data_models_GLM-4.7-Flash-Q4_GLM-4.7-Flash-Q-b3fcc6f8865be0cb-9af53b0de287/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 92.0,
+        "maxstep_pct": 95.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "GLM-4.7-Flash",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6689,7 +6754,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-bake-off-huihui-abliterated-local-_home_cookys_models_Huihui-Qwen3.6-27-5afb79c64232527c-c6486889e27a/",
+      "base_url": "./public-bundles/results-bake-off-huihui-abliterated-local-_home_cookys_models_Huihui-Qwen3.6-27-5afb79c64232527c-b62a25a6fced/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6699,7 +6764,7 @@
         "trunc_pct": 0.0,
         "verdict": "INFRA"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Qwen3.6-27B · huihui",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -6721,21 +6786,21 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-devstral2-24b-thinkoff-local-Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf-7fa2361e6e17/",
+      "base_url": "./public-bundles/results-devstral2-24b-thinkoff-local-Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf-c0e9383c8ee9/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 33.0,
+        "maxstep_pct": 100.0,
         "noop_pct": 0.0,
-        "trunc_pct": 33.0,
+        "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
       "headline_range": [
-        0.3333333333333333,
+        0.0,
         1.0
       ],
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "devstral2-24b-thinkoff",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 3,
@@ -6757,7 +6822,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-minimax-m3-moq3-64k-local-prequal-minimax-m3-moq3-local-6128bb9e36f2/",
+      "base_url": "./public-bundles/results-minimax-m3-moq3-64k-local-prequal-minimax-m3-moq3-local-ef31c0c32454/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6767,7 +6832,7 @@
         "trunc_pct": 17.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m3-moq3-64k-local-prequal",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6791,7 +6856,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-minimax-m3-reap50-128k-sglang-prequal-minimax-m3-reap50-local-d7f827a27f3b/",
+      "base_url": "./public-bundles/results-minimax-m3-reap50-128k-sglang-prequal-minimax-m3-reap50-local-85ccdccae895/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6801,7 +6866,7 @@
         "trunc_pct": 0.0,
         "verdict": "CLEAN"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "minimax-m3-reap50-128k-sglang-prequal",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6824,7 +6889,7 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-nemotron-super-120b-a12b-nvfp4-mtp-128k-local-prequal-nemotron-super-12-a20d75a79e21fac7-954553f469e2/",
+      "base_url": "./public-bundles/results-nemotron-super-120b-a12b-nvfp4-mtp-128k-local-prequal-nemotron-super-12-a20d75a79e21fac7-b7e0f197b132/",
       "billing": "local",
       "current": true,
       "gates": {
@@ -6834,7 +6899,7 @@
         "trunc_pct": 67.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "Nemotron Super 120B-A12B",
       "machine": "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2",
       "n_runs": 1,
@@ -6857,17 +6922,17 @@
     },
     {
       "access_label": "local",
-      "base_url": "./public-bundles/results-vibethinker-3b-local-vibethinker-3b-c56cf4b1524e/",
+      "base_url": "./public-bundles/results-vibethinker-3b-local-vibethinker-3b-90014844f4a9/",
       "billing": "local",
       "current": true,
       "gates": {
         "infra_pct": 0.0,
-        "maxstep_pct": 53.0,
+        "maxstep_pct": 52.0,
         "noop_pct": 0.0,
         "trunc_pct": 0.0,
         "verdict": "CAPPED"
       },
-      "id": "34t-559c010f",
+      "id": "34t-875216be",
       "label": "VibeThinker-3B",
       "machine": "1×RTX 4090 (Ada, sm_89)",
       "n_runs": 1,
@@ -9012,9 +9077,9 @@
     }
   ],
   "comparable_min": 31,
-  "content_digest": "d36ff13e35783d773b8e94c531ceb1ab1c23d2b151eaa6920d03c77876843bc5",
-  "current_exam": "34t-559c010f",
-  "current_exam_label": "cookys-frontier v1.1.1",
+  "content_digest": "fe5c8987b6cfc2fc7638d2064eb45a03e10435bc8e4ca06c8af1a40f7d3290eb",
+  "current_exam": "34t-875216be",
+  "current_exam_label": "cookys-frontier v1.1.3",
   "current_exam_n_tasks": 34,
   "current_exam_name": "cookys-frontier",
   "display_floor": 6,
@@ -9038,12 +9103,12 @@
       "version": "34t-4885e69a"
     },
     {
-      "current": true,
+      "current": false,
       "date": "2026-08-26",
       "label": "cookys-frontier v1.1.1",
       "n_tasks": 34,
       "name": "cookys-frontier",
-      "note": "PATCH of v1.1 (exam membership identical — same 34 tasks; only one task's verifier changed, hence 1.1.1 not 1.2). Made one task's gold-test-injection idempotent (it appended a test module without a guard, so the harness's pre-fix + post-fix passes appended it twice → duplicate-definition compile error → the task was unpassable-by-construction: 1 pass in 158 fleet attempts, and the model wrote the correct fix every time). Verified the repaired verifier still fails on the unfixed base and passes on the fixed reference, twice. Exam membership unchanged (34 tasks); only that task's verification changed, so scores for it under 34t-4885e69a and earlier are NOT comparable to v1.1.1. All other tasks' versions are unchanged and remain comparable across v1.1↔v1.1.1. Companion harness bump run-swe-personal.py@7 (plan 059) fixed three grading-correctness bugs (committed-solution false no-op, seeded self-check mis-flagged as leakage, pure-append test mis-flagged as tampering); those are @N-level and do not change task_version, and historical records are corrected offline by scripts/eval/regrade-records.py without re-running. CURRENT EXAM (restored 2026-12-10, operator decision via PM 01M9FF1ZAE3): the 2026-11-19 redaction of the operator's private-source tasks (v1.1.2) was reversed — all 34 tasks are de-identified extracts kept directly in the repo bank, with no privacy concern. The 15 bank rows were restored verbatim from git history and the canonical membership list returned to this original 34, so the exam hash reads back exactly 34t-559c010f and is again the current exam.",
+      "note": "PATCH of v1.1 (exam membership identical — same 34 tasks; only one task's verifier changed, hence 1.1.1 not 1.2). Made one task's gold-test-injection idempotent (it appended a test module without a guard, so the harness's pre-fix + post-fix passes appended it twice → duplicate-definition compile error → the task was unpassable-by-construction: 1 pass in 158 fleet attempts, and the model wrote the correct fix every time). Verified the repaired verifier still fails on the unfixed base and passes on the fixed reference, twice. Exam membership unchanged (34 tasks); only that task's verification changed, so scores for it under 34t-4885e69a and earlier are NOT comparable to v1.1.1. All other tasks' versions are unchanged and remain comparable across v1.1↔v1.1.1. Companion harness bump run-swe-personal.py@7 (plan 059) fixed three grading-correctness bugs (committed-solution false no-op, seeded self-check mis-flagged as leakage, pure-append test mis-flagged as tampering); those are @N-level and do not change task_version, and historical records are corrected offline by scripts/eval/regrade-records.py without re-running. CURRENT EXAM (restored 2026-12-10, operator decision via PM 01M9FF1ZAE3): the 2026-11-19 redaction of the operator's private-source tasks (v1.1.2) was reversed — all 34 tasks are de-identified extracts kept directly in the repo bank, with no privacy concern. The 15 bank rows were restored verbatim from git history and the canonical membership list returned to this original 34, so the exam hash read back exactly 34t-559c010f. SUPERSEDED 2026-12-14 by 34t-875216be (v1.1.3), which is now the current exam.",
       "version": "34t-559c010f"
     },
     {
@@ -9072,9 +9137,18 @@
       "name": "cookys-seeded",
       "note": "MINOR of v1.2 (membership change, exam size stays 34). The 26 remaining non-seeded tasks are replaced by 26 newly authored, de-identified seeded tasks (14 rust, 3 go, 3 markdown, 2 js, 2 shell, 1 bash, 1 vue; written by non-Anthropic engines; flip-validated: broken tree FAIL, fixed tree PASS, wrong fixes FAIL; test files checksum-pinned). The 8 seeded tasks of v1.2 are unchanged. Scores under v1.2 and earlier are NOT comparable for the 26 replaced tasks; only the 8 unchanged tasks carry across. Re-labeled 2026-12-10 (was cookys-frontier v1.3): now shown as cookys-seeded — a fully seeded exam (all 34 tasks de-identified and authored in-repo), no longer the current exam. Historical runs under this version keep their scores (joined by version id).",
       "version": "34t-199acc57"
+    },
+    {
+      "current": true,
+      "date": "2026-12-14",
+      "label": "cookys-frontier v1.1.3",
+      "n_tasks": 34,
+      "name": "cookys-frontier",
+      "note": "PATCH of v1.1.1 (membership identical, same 34 tasks). Two tasks had their verification and notes de-identified (a host path in the gold test), in commit cf000f659 under fleet task 01M9SQ0W2073RT261NEV206TM0. Hash 34t-559c010f -> 34t-875216be. Scores on those 2 tasks under 34t-559c010f are not comparable; the other 32 tasks carry across. This is the current exam.",
+      "version": "34t-875216be"
     }
   ],
-  "generated_at": "2026-12-10T23:37:02Z",
+  "generated_at": "2026-12-21T13:51:19Z",
   "n_canon": 34,
   "n_exam": 34,
   "schema_version": "dashboard_public_bundle_feed.v1",

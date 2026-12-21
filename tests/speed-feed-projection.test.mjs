@@ -10,8 +10,30 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
+import ts from 'typescript'
 
 const root = new URL('..', import.meta.url).pathname
+
+async function importTsModule(relativePath) {
+  const source = readFileSync(join(root, relativePath), 'utf8')
+  const output = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  return import(`data:text/javascript;base64,${Buffer.from(output, 'utf8').toString('base64')}`)
+}
+
+// The feed keeps the current exam and its parent (ranking falls back to the parent), so a
+// cell can appear once per kept exam. The speed projection shows each cell exactly once:
+// the newest exam's record, the older one only when no newer exam has the cell.
+async function speedProjection(feed, entries) {
+  const { dedupeCellsAcrossExams, examFreeCellKey } = await importTsModule('src/lib/examSelect.ts')
+  return dedupeCellsAcrossExams(
+    entries,
+    feed.exam_versions,
+    (e) => e.id,
+    (e) => examFreeCellKey({ model: e.label, profile: (e.base_url || '').replace(/\/$/, ''), machine: e.machine, tags: e.tags }),
+  )
+}
 
 test('the published snapshot declares the speed keys the routes need', () => {
   const snap = JSON.parse(readFileSync(join(root, 'public/public-bundles/dashboard-snapshot.json'), 'utf8'))
@@ -116,7 +138,7 @@ test('every published machine can be used for fit arithmetic', () => {
   }
 })
 
-test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
+test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', async () => {
   const snap = JSON.parse(readFileSync(join(root, 'public/public-bundles/dashboard-snapshot.json'), 'utf8'))
   const feed = JSON.parse(readFileSync(join(root, 'public/public-bundles/index.json'), 'utf8'))
   const itx = snap.machines.find((m) => m.profile === 'itx-5950x')
@@ -145,14 +167,12 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
   assert.ok(recipes.every((c) => c.model === 'Qwen3.8-27B-IQ4_XS'))
   assert.ok(recipes.every((c) => c.ctx_size === 65536))
 
-  const cells = [
+  const cells = await speedProjection(feed, [
     ...snap.bundles.map((b) => b.entry),
     ...feed.bundles,
-  ].filter((e) => (e.base_url || '').includes('2080ti') && !(e.base_url || '').includes('jc-iq4'))
+  ].filter((e) => (e.base_url || '').includes('2080ti') && !(e.base_url || '').includes('jc-iq4')))
   const slugs = new Set(cells.map((e) => e.base_url))
-  // Two cells (nospec + mtp) per exam; the feed keeps the current exam plus its
-  // parent (01MACGKYY58EEN4T2A5YE3H8R6), so 2 or 4 slugs, always one pair per exam.
-  assert.ok(slugs.size >= 2 && slugs.size <= 4 && slugs.size % 2 === 0, `itx slugs ${slugs.size}`)
+  assert.equal(slugs.size, 2)
   const drafts = new Set(cells.map((e) => e.tags && e.tags.draft))
   assert.deepEqual([...drafts].sort(), ['mtp', 'none'])
   // Bundle entries carry the hardware description in `machine` since
@@ -168,12 +188,12 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
   assert.equal(jcRecipes.length, 2, 'JC IQ4 nospec + mtp serve recipes')
   assert.ok(jcRecipes.every((c) => c.model === 'Qwen3.8-27B-Uncensored-IQ4_XS'))
   assert.ok(jcRecipes.every((c) => c.ctx_size === 65536))
-  const jcCells = [
+  const jcCells = await speedProjection(feed, [
     ...snap.bundles.map((b) => b.entry),
     ...feed.bundles,
-  ].filter((e) => (e.base_url || '').includes('jc-iq4-2080ti'))
+  ].filter((e) => (e.base_url || '').includes('jc-iq4-2080ti')))
   const jcSlugs = new Set(jcCells.map((e) => e.base_url))
-  assert.ok(jcSlugs.size >= 2 && jcSlugs.size <= 4 && jcSlugs.size % 2 === 0, `JC IQ4 nospec + mtp SWE cells (one pair per kept exam): ${jcSlugs.size}`)
+  assert.equal(jcSlugs.size, 2, 'JC IQ4 nospec + mtp SWE cells')
   assert.ok(jcCells.every((e) => e.machine === '1×RTX 2080 Ti 22G mod'))
   assert.ok(jcCells.every((e) => e.tags && e.tags.lineage === 'abliterated'))
   const jcDrafts = new Set(jcCells.map((e) => e.tags && e.tags.draft))

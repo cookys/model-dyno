@@ -45,6 +45,58 @@ export function rankableCount(v: string, cells: readonly ExamPickCell[]): number
   return keys.size
 }
 
+/**
+ * One row per cell across exams, for the speed projection.
+ * A cell is "the same" in two exams when `keyOf` agrees. Per cell the record from the
+ * newest exam wins; an older exam's record is used only when no newer exam has the
+ * cell. `versions` is in registry order (chronological, oldest first) - the same
+ * order pickSelectedExam walks for "previous exam". Rows whose exam is not in
+ * `versions` rank oldest (never shadow a registered exam). The first row wins within
+ * the winning exam, so each cell appears exactly once.
+ */
+export function dedupeCellsAcrossExams<T>(
+  items: readonly T[],
+  versions: readonly ExamVersionPick[],
+  versionOf: (item: T) => string | null | undefined,
+  keyOf: (item: T) => string,
+): T[] {
+  const rank = new Map(versions.map((v, i) => [v.version, i]))
+  const rankOf = (item: T) => rank.get(versionOf(item) ?? '') ?? -1
+  const best = new Map<string, number>()
+  for (const item of items) {
+    const k = keyOf(item)
+    const r = rankOf(item)
+    if (r > (best.get(k) ?? -2)) best.set(k, r)
+  }
+  const seen = new Set<string>()
+  const out: T[] = []
+  for (const item of items) {
+    const k = keyOf(item)
+    if (rankOf(item) !== best.get(k)) continue
+    if (seen.has(k)) continue
+    seen.add(k)
+    out.push(item)
+  }
+  return out
+}
+
+/**
+ * Cell identity independent of the exam. `profile` / the bundle slug end in a
+ * 12-hex digest that changes with the exam, so it is stripped; the readable part
+ * (e.g. thinking-on vs thinkon-v2) stays so distinct cells never merge.
+ */
+export function examFreeCellKey(c: {
+  model?: string | null
+  profile?: string | null
+  machine?: string | null
+  harness?: string | null
+  tags?: Record<string, string> | null
+}): string {
+  const tags = Object.entries(c.tags ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  const profile = (c.profile ?? '').replace(/-[0-9a-f]{12}\/?$/, '')
+  return JSON.stringify([c.model ?? '', profile, c.machine ?? '', c.harness ?? '', tags])
+}
+
 export function orderedExamVersions<T extends ExamVersionPick>(versions: T[]): T[] {
   if (!versions.length) return []
   const current = versions.find((v) => v.current)

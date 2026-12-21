@@ -77,3 +77,33 @@ test('(f) exam-filtered views give each model exactly one cell', async () => {
     assert.ok(/sweCellsByExam/.test(src), `${f} must read sweCellsByExam`)
   }
 })
+
+const v12 = (exam) => (exam === PREV ? 'aaaaaaaaaaaa' : 'bbbbbbbbbbbb')
+test('speed projection: one row per cell, newest exam wins; older only when alone', async () => {
+  const { dedupeCellsAcrossExams, examFreeCellKey } = await importTsModule('src/lib/examSelect.ts')
+  const row = (exam, model, extra = {}) => ({ canonical_version: exam, model, profile: `r-x-${v12(exam)}`, machine: 'm', tags: { draft: 'none' }, ...extra })
+  const cells = [
+    row(PREV, 'both', { tok: 'old' }),
+    row(CUR, 'both', { tok: 'new' }), // same cell in two exams -> the newer
+    row(PREV, 'old-only', { tok: 'old' }), // only the older exam has it -> older used
+    row(CUR, 'new-only', { tok: 'new' }),
+    row(CUR, 'both', { tok: 'new', tags: { draft: 'mtp' } }), // different cell (tags differ)
+  ]
+  const out = dedupeCellsAcrossExams(cells, versions, (c) => c.canonical_version, examFreeCellKey)
+  const by = (m, d) => out.filter((c) => c.model === m && c.tags.draft === d)
+  assert.equal(by('both', 'none').length, 1)
+  assert.equal(by('both', 'none')[0].tok, 'new')
+  assert.equal(by('old-only', 'none').length, 1)
+  assert.equal(by('old-only', 'none')[0].canonical_version, PREV)
+  assert.equal(by('new-only', 'none').length, 1)
+  assert.equal(by('both', 'mtp').length, 1)
+  // same tags, different readable profile prefix = different cells (not merged by the hash strip)
+  const twins = dedupeCellsAcrossExams(
+    [row(CUR, 'twin', { profile: 'r-thinking-on-bbbbbbbbbbbb' }), row(CUR, 'twin', { profile: 'r-thinkon-v2-bbbbbbbbbbbb' })],
+    versions, (c) => c.canonical_version, examFreeCellKey)
+  assert.equal(twins.length, 2)
+  assert.equal(out.length, 4)
+  // input order must not matter: newest still wins when the newer row comes first
+  const rev = dedupeCellsAcrossExams([...cells].reverse(), versions, (c) => c.canonical_version, examFreeCellKey)
+  assert.equal(rev.find((c) => c.model === 'both' && c.tags.draft === 'none').tok, 'new')
+})

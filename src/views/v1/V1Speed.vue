@@ -10,7 +10,7 @@ import { computed, ref, watch } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
 import { useI18n } from '@/lib/i18n'
 import {
-  sweCellsByExam,
+  speedCells,
   dashboardRecords,
   modelRegistry,
   fleetMachines,
@@ -50,11 +50,11 @@ const router = useRouter()
 const zh = computed(() => locale.value === 'zh')
 
 const explorerBoards = computed(() =>
-  machineExplorerBoards(sweCellsByExam.value, dashboardRecords.value, modelRegistry.value),
+  machineExplorerBoards(speedCells.value, dashboardRecords.value, modelRegistry.value),
 )
 
 const harnessPool = computed(() =>
-  codingHarnessRows(sweCellsByExam.value, dashboardRecords.value, modelRegistry.value),
+  codingHarnessRows(speedCells.value, dashboardRecords.value, modelRegistry.value),
 )
 const harnessSort = ref<HarnessSortKey>('efficiency')
 const harnessRows = computed(() => sortHarnessRows(harnessPool.value, harnessSort.value))
@@ -63,7 +63,7 @@ const harnessCloudCount = computed(() => harnessPool.value.filter((r) => !r.isLo
 
 const benchRealSummary = computed(() =>
   benchVsRealSummary(
-    benchVsRealRows(sweCellsByExam.value, dashboardRecords.value, modelRegistry.value),
+    benchVsRealRows(speedCells.value, dashboardRecords.value, modelRegistry.value),
   ),
 )
 

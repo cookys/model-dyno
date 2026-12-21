@@ -420,7 +420,7 @@ export const qualificationFeedError = ref<string | null>(null)
 export const loading = computed<boolean>(() => speedLoading.value || sweLoading.value)
 export const error = ref<string | null>(null)
 
-import { pickSelectedExam } from './examSelect'
+import { pickSelectedExam, dedupeCellsAcrossExams, examFreeCellKey } from './examSelect'
 export {
   orderedExamVersions,
   pickSelectedExam,
@@ -450,6 +450,17 @@ export const sweCellsByExam = computed<SweCell[]>(() => {
   if (!target) return activeSweCells
   return activeSweCells.filter((c) => c.canonical_version === target)
 })
+
+/** Speed projection: each cell once, from its newest exam (an older exam only when the
+ * cell is absent from every newer one). Ranking keeps using sweCellsByExam. */
+export const speedCells = computed<SweCell[]>(() =>
+  dedupeCellsAcrossExams(
+    scorecardSweCells.value,
+    examVersions.value,
+    (c) => c.canonical_version,
+    examFreeCellKey,
+  ),
+)
 
 export async function loadAllData() {
   speedLoading.value = true

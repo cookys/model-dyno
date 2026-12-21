@@ -1081,6 +1081,7 @@
       "billing": "local",
       "client_machine": "1×Radeon 8060S (gfx1151, RDNA 3.5)",
       "current": true,
+      "exam_cell": "glimmer-1.5-gw",
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
@@ -1181,6 +1182,7 @@
       "base_url": "./public-bundles/results-beam-1.0-free-opencode-beam-free-f1d174681567/",
       "billing": "subscription",
       "current": true,
+      "exam_cell": "beam-1.0-free-opencode",
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
@@ -2055,6 +2057,7 @@
       "base_url": "./public-bundles/results-v41-flash-1017-opencode-deepseek-v4.1-flash-82e14641f31a/",
       "billing": "subscription",
       "current": true,
+      "exam_cell": "v41-flash-1017-opencode",
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
@@ -3890,6 +3893,7 @@
       "base_url": "./public-bundles/results-longcat-2.0-opencode-longcat-2.0-29cbdf773065/",
       "billing": "subscription",
       "current": true,
+      "exam_cell": "longcat-2.0-opencode",
       "gates": {
         "infra_pct": 0.0,
         "maxstep_pct": 0.0,
@@ -16179,7 +16183,7 @@
     }
   ],
   "comparable_min": 31,
-  "content_digest": "2dbd749d7ddcd4da740acd75a9d3201294a1de2057330167561936871d22097e",
+  "content_digest": "b71304b38975656cc23e0bd195edd0eaaaa2619f2ca7b8c178785f39b8183d29",
   "current_exam": "34t-875216be",
   "current_exam_label": "cookys-frontier v1.1.3",
   "current_exam_n_tasks": 34,
@@ -16250,7 +16254,7 @@
       "version": "34t-875216be"
     }
   ],
-  "generated_at": "2026-12-21T22:34:35Z",
+  "generated_at": "2026-12-21T23:30:32Z",
   "n_canon": 34,
   "n_exam": 34,
   "schema_version": "dashboard_public_bundle_feed.v1",

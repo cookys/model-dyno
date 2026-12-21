@@ -109,6 +109,14 @@ const machineShortLabel = (profile: string): string => {
   return tokens.join('-') || profile
 }
 
+/** A row's own hardware text, shown when it differs from its board's label —
+ * one physical host carries several `machine` strings (`1×X`, `1×X (2 replicas)`,
+ * `2×X`) and the board groups them, so the row must still say which one it was. */
+const rowMachineLabel = (cellMachine: string | null | undefined, boardMachine: string): string | null => {
+  const label = cellMachine?.trim()
+  return label && label !== '?' && label !== boardMachine ? label : null
+}
+
 /** Hardware receipt for one board. `benchMachine` is the board's raw bench-host
  * label: the fleet registry is keyed by that text, so a corrected `machine`
  * label would otherwise find nothing. */
@@ -562,6 +570,13 @@ const METRICS = [
                                 : 'Machine was filled in afterwards from evidence, not recorded during the run'"
                             >{{ zh ? '補登' : 'backfilled' }}</span>
                             <span v-if="!r.rankable" class="text-[10px]" title="experiment leg">🧪</span>
+                            <span
+                              v-if="rowMachineLabel(r.cell.machine, activeLocalBoard.machine)"
+                              class="text-[10px] text-muted-foreground font-mono"
+                              :title="zh
+                                ? '这条记录自己的机器标签（与上方看板标签不同）'
+                                : 'Own machine label of this run (differs from the board label above)'"
+                            >{{ rowMachineLabel(r.cell.machine, activeLocalBoard.machine) }}</span>
                           </div>
                           <div v-if="r.alias" class="text-[10px] text-muted-foreground font-mono truncate max-w-[280px] mt-0.5" :title="r.alias">
                             {{ r.alias }}
@@ -651,6 +666,13 @@ const METRICS = [
                         :key="chip"
                         class="rounded border border-border/60 bg-muted/40 px-1.5 py-0.5 font-mono text-[10px]"
                       >{{ chip }}</span>
+                      <span
+                        v-if="rowMachineLabel(r.cell.machine, activeLocalBoard.machine)"
+                        class="text-[10px] text-muted-foreground font-mono"
+                        :title="zh
+                          ? '这条记录自己的机器标签（与上方看板标签不同）'
+                          : 'Own machine label of this run (differs from the board label above)'"
+                      >{{ rowMachineLabel(r.cell.machine, activeLocalBoard.machine) }}</span>
                       <span
                         v-if="r.alias"
                         class="text-[10px] text-muted-foreground font-mono truncate max-w-[280px]"

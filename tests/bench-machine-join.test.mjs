@@ -183,3 +183,89 @@ test('V1Speed passes the cells\' bench_machine values to the bench-only filter',
   const src = readFileSync(join(new URL('..', import.meta.url).pathname, 'src/views/v1/V1Speed.vue'), 'utf8')
   assert.match(src, /bench_machine/, 'the speed page knows about bench_machine')
 })
+
+// ---------------------------------------------------------------------------
+// Physical-host grouping: `machine` names the hardware the serving process
+// really used, so one host carries several labels. Grouping must key on the
+// host, and every row must still say which label it was.
+// ---------------------------------------------------------------------------
+
+const hostCell = (machine, overrides = {}) =>
+  cell({ cell: `results-${ALIAS}-${machine}`, machine, ...overrides })
+
+test('one physical host with three hardware labels is ONE board with three rows', () => {
+  const boards = machineExplorerBoards(
+    [
+      hostCell('1×X', { bench_machine: BENCH_MACHINE }),
+      hostCell('1×X (2 replicas)', { bench_machine: BENCH_MACHINE }),
+      hostCell('2×X', { bench_machine: BENCH_MACHINE }),
+    ],
+    benchRecords,
+    REGISTRY,
+  )
+  assert.equal(boards.length, 1, 'three labels of one host must not split into three boards')
+  assert.equal(boards[0].totalRuns, 3)
+  assert.equal(boards[0].groups.length, 1)
+  // Each row keeps its OWN hardware text — that is what distinguishes the runs.
+  assert.deepEqual(
+    boards[0].groups[0].runs.map((r) => r.cell.machine).sort(),
+    ['1×X', '1×X (2 replicas)', '2×X'],
+  )
+})
+
+test('an incomplete cell on the same host joins that host board', () => {
+  const boards = machineExplorerBoards(
+    [
+      hostCell('1×X', { bench_machine: BENCH_MACHINE }),
+      hostCell('1×X (2 replicas)', {
+        bench_machine: BENCH_MACHINE,
+        // Corrected label, partial exam → no rankable agentic number.
+        comparable: false,
+        n_graded: 26,
+        agentic_tok_s: null,
+      }),
+    ],
+    benchRecords,
+    REGISTRY,
+  )
+  assert.equal(boards.length, 1, 'the incomplete cell must land on the same host board')
+  assert.equal(boards[0].totalRuns, 1)
+  assert.equal(boards[0].totalIncomplete, 1)
+  assert.equal(boards[0].incompleteGroups.flatMap((g) => g.rows).length, 1)
+})
+
+test('two different hosts stay two boards', () => {
+  const boards = machineExplorerBoards(
+    [
+      hostCell('1×X', { bench_machine: 'RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2' }),
+      hostCell('1×Y', { bench_machine: '1×Apple M4 Max GPU (32-core, Metal 4)' }),
+    ],
+    benchRecords,
+    REGISTRY,
+  )
+  assert.equal(boards.length, 2)
+  assert.deepEqual(
+    boards.map((b) => b.totalRuns).sort(),
+    [1, 1],
+  )
+})
+
+test('a cell without bench_machine groups by machine and joins the host board when sameMachine matches', () => {
+  const OS_VARIANT = 'RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2 -linux'
+  const boards = machineExplorerBoards(
+    [
+      // No bench_machine at all: `machine` is the only host text it has.
+      hostCell(OS_VARIANT),
+      hostCell(BENCH_MACHINE, { bench_machine: BENCH_MACHINE }),
+    ],
+    benchRecords,
+    REGISTRY,
+  )
+  assert.equal(
+    sameMachine(OS_VARIANT, BENCH_MACHINE),
+    true,
+    'precondition: the OS variant and the host text are the same machine',
+  )
+  assert.equal(boards.length, 1, 'an OS-variant label must not split off its own board')
+  assert.equal(boards[0].totalRuns, 2)
+})

@@ -22,7 +22,7 @@ import {
 } from './receipts.ts'
 import { matchedPairsForModel, type MatchedPair } from './matchedPairs.ts'
 import { flipDiff, type FlipDiff } from './taskMatrix.ts'
-import { sameMachine } from './machineMatch.ts'
+import { canonicalMachineKey, sameMachine } from './machineMatch.ts'
 
 // ---------------------------------------------------------------------------
 // Bench vs real-workload decode (the anti-marketing join)
@@ -58,6 +58,41 @@ export interface BenchVsReal {
  */
 const benchJoinMachine = (cell: SweCell): string | null | undefined =>
   cell.bench_machine ?? cell.machine
+
+/** The machine label a cell attributes its hardware to: the corrected bench-host
+ * text when present, else the raw `machine` label. `null` when the cell carries
+ * neither (nothing to attribute — such cells are dropped from local boards). */
+const hostLabelOf = (cell: SweCell): string | null => {
+  const label = benchJoinMachine(cell)
+  return label && label !== '?' ? label : null
+}
+
+/**
+ * Grouping key for the physical host a cell ran on.
+ *
+ * `machine` is now the hardware the serving process really used — `1×RTX PRO
+ * 6000 Blackwell`, `1×RTX PRO 6000 Blackwell (2 replicas)`, `2×X` — so raw-text
+ * grouping splits one physical box across several boards. Grouping instead keys
+ * on the canonical hardware sequence (`sameMachine`'s own key), so any two host
+ * labels it treats as equal collapse into ONE board. A label with no canonical
+ * form (e.g. `未記錄（經閘道）`) keeps its raw text as its own key — unmatchable
+ * text must never be silently merged with anything.
+ */
+const hostGroupKey = (cell: SweCell): string | null => {
+  const label = hostLabelOf(cell)
+  if (!label) return null
+  return canonicalMachineKey(label) || label
+}
+
+/**
+ * Display label for a host group: the first cell's own host text.
+ *
+ * Every group derives from at least one cell, so this is always the text the
+ * rest of the fleet already renders for that hardware — a board never gets
+ * renamed to some other label that merely canonicalises to the same key.
+ */
+const hostGroupLabel = (cells: SweCell[]): string =>
+  hostLabelOf(cells[0]) ?? ''
 
 /** Normalized alias with any trailing `.gguf`/`gguf` stripped — for EXACT
  * checkpoint identity. Containment is too loose here: `…-Q4_K_M-unsloth`
@@ -344,14 +379,18 @@ function buildIncompleteGroups(
  * Per-machine (or cloud-reference) explorer: every agentic measurement as its
  * own row, canonical models as collapsible groups, bench numbers joined inline,
  * matched pairs attached to the group they belong to.
+ *
+ * Local cells are grouped by PHYSICAL HOST, not by their raw `machine` text:
+ * that field names the hardware the serving process used, so `1×X`,
+ * `1×X (2 replicas)` and `2×X` on one box are three rows of ONE board.
  */
 export function machineExplorerBoards(
   cells: SweCell[],
   records: SpeedRecord[],
   registry: RegistryModel[],
 ): MachineExplorerBoard[] {
-  const localByMachine = new Map<string, SweCell[]>()
-  const localIncompleteByMachine = new Map<string, SweCell[]>()
+  const localByHost = new Map<string, SweCell[]>()
+  const localIncompleteByHost = new Map<string, SweCell[]>()
   const cloudPool: SweCell[] = []
 
   for (const c of cells) {
@@ -360,30 +399,31 @@ export function machineExplorerBoards(
       // No rankable agentic number — keep the measurement visible in the
       // machine's 未考完 section instead of dropping it (plan 053 PARTIAL).
       if (!isLocal) continue
-      const machine = c.machine && c.machine !== '?' ? c.machine : null
-      if (!machine) continue
-      const arr = localIncompleteByMachine.get(machine) ?? []
+      const key = hostGroupKey(c)
+      if (!key) continue
+      const arr = localIncompleteByHost.get(key) ?? []
       arr.push(c)
-      localIncompleteByMachine.set(machine, arr)
+      localIncompleteByHost.set(key, arr)
       continue
     }
     if (!isLocal) {
       cloudPool.push(c)
       continue
     }
-    const machine = c.machine && c.machine !== '?' ? c.machine : null
-    if (!machine) continue
-    const arr = localByMachine.get(machine) ?? []
+    const key = hostGroupKey(c)
+    if (!key) continue
+    const arr = localByHost.get(key) ?? []
     arr.push(c)
-    localByMachine.set(machine, arr)
+    localByHost.set(key, arr)
   }
 
   const boards: MachineExplorerBoard[] = []
-  const machines = new Set<string>([...localByMachine.keys(), ...localIncompleteByMachine.keys()])
-  for (const machine of machines) {
-    const pool = localByMachine.get(machine) ?? []
+  const hosts = new Set<string>([...localByHost.keys(), ...localIncompleteByHost.keys()])
+  for (const key of hosts) {
+    const pool = localByHost.get(key) ?? []
+    const incomplete = localIncompleteByHost.get(key) ?? []
+    const machine = hostGroupLabel(pool.length ? pool : incomplete)
     const board = buildExplorerBoard(machine, pool, false, records, registry, cells)
-    const incomplete = localIncompleteByMachine.get(machine) ?? []
     if (incomplete.length) {
       board.incompleteGroups = buildIncompleteGroups(incomplete, registry)
       board.totalIncomplete = incomplete.length

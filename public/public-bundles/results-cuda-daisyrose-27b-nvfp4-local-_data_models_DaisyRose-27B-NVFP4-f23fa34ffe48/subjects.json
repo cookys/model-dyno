@@ -1,0 +1,1 @@
+[{"backend":"local","display_slug":"results-cuda-daisyrose-27b-nvfp4-local-_data_models_DaisyRose-27B-NVFP4-f23fa34ffe48","evaluation_mode":"capability","harness":"scripts/run-swe-personal.py@11","model":"daisyrose-27b","policy":"dashboard-public-feed","subject_digest":"fa48edb2bd3b1cc4521b1189f5d0d7eb3f626c8d275168fbf1081d6c57b9cb95"}]

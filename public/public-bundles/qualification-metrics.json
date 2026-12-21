@@ -1,8 +1,8 @@
 {
  "schema": "model-dyno.qualification-metrics.v2",
- "generated_at": "2026-12-21T13:52:18.000Z",
+ "generated_at": "2026-12-21T15:01:09.000Z",
  "producer": "build-qualification-feed.py@2",
- "source_revision": "f3741fda7d0becd2e95994efff667a1722141582",
+ "source_revision": "af9f180da564ac45edd15fe318057a5d24f76f0d",
  "seat_metrics": [
   {
    "entry_id": "d9b5017598b6babf4c49917c68b8f7ac468b9d4f806f4fc58b7b12bee9fbb18a",

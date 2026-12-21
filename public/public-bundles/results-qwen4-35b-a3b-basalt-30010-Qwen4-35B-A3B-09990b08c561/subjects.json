@@ -1,0 +1,1 @@
+[{"backend":"local","display_slug":"results-qwen4-35b-a3b-basalt-30010-Qwen4-35B-A3B-09990b08c561","evaluation_mode":"capability","harness":"scripts/run-swe-personal.py@11","model":"qwen4-35b-a3b","policy":"dashboard-public-feed","subject_digest":"1b59f2a1a4d4e79132102253090b733292acdf82daac395578d7bc585195ced2"}]

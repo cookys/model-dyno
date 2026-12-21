@@ -50,6 +50,15 @@ export interface BenchVsReal {
 
 // (sameMachine imported from ./machineMatch.ts)
 
+/**
+ * The machine label a bench record actually matches on. A cell whose `machine`
+ * label was corrected afterwards carries `bench_machine` — the raw host text
+ * `speed_records[].profile` was collected under — and only that text joins to
+ * the bench side. Grouping, board names and A/B pairing keep using `machine`.
+ */
+const benchJoinMachine = (cell: SweCell): string | null | undefined =>
+  cell.bench_machine ?? cell.machine
+
 /** Normalized alias with any trailing `.gguf`/`gguf` stripped — for EXACT
  * checkpoint identity. Containment is too loose here: `…-Q4_K_M-unsloth`
  * contains `…-Q4_K_M`, but those are two different publishers' weights and
@@ -79,7 +88,7 @@ export function benchVsRealRows(
       if (r.tg128_tps == null) return false
       const recAlias = norm(r.model_alias)
       if (!recAlias || recAlias !== aliasKey) return false
-      return sameMachine(r.profile, cell.machine)
+      return sameMachine(r.profile, benchJoinMachine(cell))
     })
     if (!record) continue
     const key = `${aliasKey}|${norm(record.profile)}`
@@ -171,6 +180,10 @@ export interface MachineIncompleteGroup {
 
 export interface MachineExplorerBoard {
   machine: string
+  /** Raw bench-host text for this machine, when its `machine` label was
+   * corrected afterwards — the text bench records and the fleet registry use.
+   * `machine` stays the grouping/label value. */
+  benchMachine: string | null
   isCloud: boolean
   groups: MachineModelGroup[]
   maxAgentic: number
@@ -193,7 +206,7 @@ function benchRecordForCell(
     records.find((r) => {
       if (r.tg128_tps == null) return false
       if (norm(r.model_alias) !== aliasKey) return false
-      return sameMachine(r.profile, cell.machine)
+      return sameMachine(r.profile, benchJoinMachine(cell))
     }) ?? null
   )
 }
@@ -283,7 +296,8 @@ function buildExplorerBoard(
   )
   const maxAgentic = Math.max(0, ...groups.flatMap((g) => g.runs.map((r) => r.agentic)))
   const totalRuns = groups.reduce((n, g) => n + g.runs.length, 0)
-  return { machine, isCloud, groups, maxAgentic, totalRuns, totalPairs, incompleteGroups: [], totalIncomplete: 0 }
+  const benchMachine = pool.map((c) => c.bench_machine).find((m): m is string => !!m) ?? null
+  return { machine, benchMachine, isCloud, groups, maxAgentic, totalRuns, totalPairs, incompleteGroups: [], totalIncomplete: 0 }
 }
 
 /** Group a machine's cells that carry no rankable agentic number by canonical
@@ -578,20 +592,29 @@ export function benchBoards(records: SpeedRecord[]): BenchBoard[] {
 /**
  * Merge all OS-variant bench boards belonging to the same physical machine
  * (e.g. `-linux` + `-windows` on the same GPU box), sorted by tg128 desc.
+ *
+ * `machine` is the board/explorer label; `benchMachine` is that machine's raw
+ * bench-host text (a cell's `bench_machine`) and is tried first, so a corrected
+ * label still finds its own bench grid. Falls back to `machine` alone.
  */
 export function benchBoardForMachine(
   boards: readonly BenchBoard[],
   machine: string | null | undefined,
+  benchMachine?: string | null,
 ): BenchBoard | null {
-  if (!machine) return null
-  const matching = boards.filter((b) => sameMachine(b.profile, machine))
+  if (!machine && !benchMachine) return null
+  const matching = boards.filter(
+    (b) =>
+      (benchMachine != null && sameMachine(b.profile, benchMachine)) ||
+      sameMachine(b.profile, machine),
+  )
   if (!matching.length) return null
   if (matching.length === 1) return matching[0]
   const rows = matching
     .flatMap((b) => b.rows)
     .sort((a, b) => (b.tg128_tps ?? 0) - (a.tg128_tps ?? 0))
   return {
-    profile: machine,
+    profile: machine ?? benchMachine ?? '—',
     rows,
     maxTg: rows[0]?.tg128_tps ?? 0,
   }
@@ -600,14 +623,20 @@ export function benchBoardForMachine(
 /**
  * Bench boards whose hardware is not represented in `localMachines` (machines
  * with raw tg128 bench records but no real-workload SWE exam runs on this exam).
+ *
+ * `benchMachines` are the cells' raw bench-host labels: a corrected `machine`
+ * label does not textually match the bench profile, so without them a machine
+ * WITH exam runs would still be listed here as bench-only.
  */
 export function benchOnlyBoardsFor(
   boards: readonly BenchBoard[],
   localMachines: readonly string[],
+  benchMachines: readonly (string | null | undefined)[] = [],
 ): BenchBoard[] {
+  const examMachines = [...localMachines, ...benchMachines.filter((m): m is string => !!m)]
   return boards.filter((board) => {
     if (board.profile === '—') return false
-    return !localMachines.some((m) => sameMachine(board.profile, m))
+    return !examMachines.some((m) => sameMachine(board.profile, m))
   })
 }
 

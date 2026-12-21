@@ -150,7 +150,9 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
     ...feed.bundles,
   ].filter((e) => (e.base_url || '').includes('2080ti') && !(e.base_url || '').includes('jc-iq4'))
   const slugs = new Set(cells.map((e) => e.base_url))
-  assert.equal(slugs.size, 2)
+  // Two cells (nospec + mtp) per exam; the feed keeps the current exam plus its
+  // parent (01MACGKYY58EEN4T2A5YE3H8R6), so 2 or 4 slugs, always one pair per exam.
+  assert.ok(slugs.size >= 2 && slugs.size <= 4 && slugs.size % 2 === 0, `itx slugs ${slugs.size}`)
   const drafts = new Set(cells.map((e) => e.tags && e.tags.draft))
   assert.deepEqual([...drafts].sort(), ['mtp', 'none'])
   // Bundle entries carry the hardware description in `machine` since
@@ -171,7 +173,7 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
     ...feed.bundles,
   ].filter((e) => (e.base_url || '').includes('jc-iq4-2080ti'))
   const jcSlugs = new Set(jcCells.map((e) => e.base_url))
-  assert.equal(jcSlugs.size, 2, 'JC IQ4 nospec + mtp SWE cells')
+  assert.ok(jcSlugs.size >= 2 && jcSlugs.size <= 4 && jcSlugs.size % 2 === 0, `JC IQ4 nospec + mtp SWE cells (one pair per kept exam): ${jcSlugs.size}`)
   assert.ok(jcCells.every((e) => e.machine === '1×RTX 2080 Ti 22G mod'))
   assert.ok(jcCells.every((e) => e.tags && e.tags.lineage === 'abliterated'))
   const jcDrafts = new Set(jcCells.map((e) => e.tags && e.tags.draft))

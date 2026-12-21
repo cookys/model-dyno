@@ -252,8 +252,8 @@ test('production data routes read active dashboard projections, not legacy store
     ['src/views/SweScorecard.vue', 'sweCellsByExam'],
     ['src/views/SweByDomain.vue', 'dashboardDomainIndex'],
     ['src/views/ExamHistory.vue', 'scorecardSweMeta'],
-    ['src/views/ModelDetail.vue', 'scorecardSweCells'],
-    ['src/views/OwnerDetail.vue', 'scorecardSweCells'],
+    ['src/views/ModelDetail.vue', 'sweCellsByExam'],
+    ['src/views/OwnerDetail.vue', 'sweCellsByExam'],
   ])
   const forbiddenLegacyImport = /import \{[^}]*\b(records|comp|norm|sharedCells|domainIndex|sweCells|sweMeta)\b[^}]*\} from '@\/lib\/store'/
 

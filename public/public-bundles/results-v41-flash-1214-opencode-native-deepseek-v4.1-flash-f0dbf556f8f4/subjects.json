@@ -1,0 +1,1 @@
+[{"backend":"opencode-go","display_slug":"results-v41-flash-1214-opencode-native-deepseek-v4.1-flash-f0dbf556f8f4","evaluation_mode":"capability","harness":"scripts/run-swe-personal.py@11+nativetools","model":"deepseek-v4.1-flash","policy":"dashboard-public-feed","subject_digest":"44118c3f1ef3e3608277f99d94b369db4bf488d5134e7fe4fefc844212b5b0a2"}]

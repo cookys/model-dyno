@@ -11,7 +11,7 @@ import {
   DEFAULT_STATE, listLines, parseState, pickedFor, rowOfPicked, stateToQuery, togglePicked, visibleColumns,
 } from '../src/lib/pageState.ts'
 import { loadPublicBundleDashboardFeed } from '../src/lib/publicBundle.ts'
-import { loadTests, shortTests } from '../src/lib/speed.ts'
+import { examSpeeds, loadTests, shortTests, withoutExamSpeed } from '../src/lib/speed.ts'
 
 const root = new URL('..', import.meta.url).pathname
 
@@ -168,6 +168,21 @@ test('local and cloud speeds get separate trade-off lines', () => {
   assert.deepEqual(frontiers.map((f) => [f.place, f.points.map((p) => p.row.model.id)]), [['cloud', ['alpha-1']], ['local', ['beta-2']]])
 })
 
+test('exam speeds stand under the machine that served the model, full runs first', () => {
+  const at = (machine, solved_per_hour) => ({ local: true, machine, solved_per_hour })
+  const index = indexOf(
+    run('alpha-1', 30, at('1×Card A', 20)), run('alpha-1', 28, { ...at('1×Card A', 60), tags: { placement: 'local', quant: 'Q4' } }),
+    run('alpha-1', 29, at('2×Card B', 40)),
+    run('beta-2', 5, { ...at('1×Card A', 90), graded: 6 }),
+    run('gamma-3', 30, { local: true, machine: '1×Card A' }),
+    run('delta-4', 30, { solved_per_hour: 70, machine: '1×Card A', operator: 'Some API' }),
+  )
+  const lines = (place) => examSpeeds(index, place).map((m) => [m.setup.machine, m.rows.map((r) => [r.model.id, r.readings.solved.value])])
+  assert.deepEqual(lines('local'), [['1× Card A', [['alpha-1', 20], ['beta-2', 90]]], ['2× Card B', [['alpha-1', 40]]]])
+  assert.deepEqual(lines('cloud'), [[null, [['delta-4', 70]]]], 'the machine of a cloud run is the test client, not the server')
+  assert.equal(withoutExamSpeed(index, 'local').length, 1, 'a model without a speed is named, not dropped')
+})
+
 // ---------------------------------------------------------------------------
 // The address
 // ---------------------------------------------------------------------------
@@ -262,6 +277,12 @@ test('the published feed: every result is kept, every number is the feed number'
   // Once a loader fault emptied the ranking while the page still looked complete.
   assert.ok(lines.filter((l) => l.kind === 'model' && l.row.standing === 'ranked').length >= 50, 'the ranking lost its models')
 
+  // A model that is missing on the speed page looks as if it had never been measured.
+  for (const place of ['local', 'cloud']) {
+    const listed = examSpeeds(index, place).flatMap((m) => m.rows)
+    const expected = index.models.filter((m) => m.places.includes(place)).length
+    assert.equal(new Set(listed.map((r) => r.model.id)).size + withoutExamSpeed(index, place).length, expected, `${place} models on the speed page`)
+  }
   // The speed page is empty when these blocks are not read.
   const load = loadTests(feed.concurrencyRecords, index, feed.machines)
   const short = shortTests(feed.records, index, feed.machines)

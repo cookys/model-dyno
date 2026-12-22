@@ -1,21 +1,32 @@
 <script setup lang="ts">
-/** Token speed per machine, without coding tasks. */
+/** Speeds by machine: while solving the exam tasks, then in tests without a task. */
 import { computed, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
 import JumpList from '@/components/JumpList.vue'
-import { loadTests, shortTests, type MachineTests } from '@/lib/speed'
+import WordList from '@/components/WordList.vue'
+import { examSpeeds, loadTests, shortTests, withoutExamSpeed, type ExamMachine, type MachineTests } from '@/lib/speed'
 import { feed } from '@/lib/store'
-import { modelIndex, usePage } from '@/lib/ui'
+import { basisWords, formatMeasure, modelIndex, placeNoted, setupWords, usePage } from '@/lib/ui'
 
-const { s, linkTo, modelLink } = usePage()
+const { s, modelLink } = usePage()
 const t = computed(() => s.value.speed)
 const load = computed(() => loadTests(feed.value?.concurrencyRecords ?? [], modelIndex.value, feed.value?.machines ?? []))
 const short = computed(() => shortTests(feed.value?.records ?? [], modelIndex.value, feed.value?.machines ?? []))
+const exams = computed(() => ([
+  { id: 'exam', place: 'local', title: t.value.examTitle, help: t.value.examHelp },
+  { id: 'cloud', place: 'cloud', title: t.value.cloudTitle, help: t.value.cloudHelp },
+] as const).map((x) => ({ ...x, machines: examSpeeds(modelIndex.value, x.place), without: withoutExamSpeed(modelIndex.value, x.place) })).filter((x) => x.machines.length))
 const sections = computed(() => [
+  ...exams.value.map((x) => ({ id: x.id, label: x.title, on: true })),
   { id: 'long', label: t.value.loadTitle, on: load.value.length },
   { id: 'short', label: t.value.shortTitle, on: short.value.length },
 ].filter((x) => x.on))
 
+const names = (list: string[]) => list.join(s.value.facts.listComma)
+const setupOf = ({ setup }: ExamMachine['rows'][number]) => {
+  const words = [...setupWords(setup, s.value), ...(setup.place === 'cloud' ? [placeNoted(setup, s.value)] : [])]
+  return words.length ? words : [s.value.notRecorded]
+}
 const about = (m: MachineTests<unknown>) => [m.os, m.memoryGb && t.value.memory(m.memoryGb, m.shared)].filter(Boolean).join(s.value.facts.listComma)
 const speed = (v: number | null) => (v === null ? null : v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US'))
 const context = (k: number | null) => (k === null ? null : `${k < 10 ? k.toFixed(1) : Math.round(k)}K`)
@@ -25,8 +36,33 @@ watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
 <template>
   <div class="speed">
     <h1>{{ t.title }}</h1>
-    <p class="quiet">{{ t.intro }} <RouterLink :to="linkTo('/')" class="link">{{ s.nav.explore }}</RouterLink></p>
+    <p class="quiet">{{ t.intro }}</p>
     <JumpList :items="sections" :label="t.title" />
+
+    <section v-for="x in exams" :id="x.id" :key="x.id" tabindex="-1">
+      <h2>{{ x.title }}</h2>
+      <p class="quiet help">{{ x.help }}</p>
+      <template v-for="m in x.machines" :key="m.key">
+        <h3 v-if="x.place === 'local'">{{ placeNoted(m.setup, s) }}</h3>
+        <table class="num">
+          <colgroup><col style="width: 27%" /><col style="width: 34%" /><col style="width: 12%" /><col style="width: 11%" /><col style="width: 16%" /></colgroup>
+          <thead><tr><th scope="col">{{ t.model }}</th><th scope="col">{{ t.setup }}</th><th scope="col" class="r">{{ s.columns.solved }}</th><th scope="col" class="r">{{ s.columns.toks }}</th><th scope="col" class="r">{{ t.solvedTasks }}</th></tr></thead>
+          <tbody>
+            <tr v-for="r in m.rows" :key="r.model.id" :class="{ off: r.standing !== 'ranked' }">
+              <th scope="row"><RouterLink :to="modelLink(r.model.id)" class="name">{{ r.model.name }}</RouterLink></th>
+              <td class="engine"><WordList :words="setupOf(r)" :comma="s.facts.listComma" /></td>
+              <td v-for="c in (['solved', 'toks'] as const)" :key="c" class="r" :data-label="s.columns[c]" :title="r.readings[c].from ? s.compare.from(r.readings[c].from!) : undefined">
+                <span v-if="r.readings[c].value === null" class="none">{{ s.notRecorded }}</span>
+                <b v-else>{{ formatMeasure(c, r.readings[c].value) }}</b>
+              </td>
+              <td class="r" :data-label="t.solvedTasks">{{ basisWords(r, s) }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p v-if="m.workedOut.length" class="quiet note">{{ m.workedOut.length === m.rows.length ? s.page.machineLater : t.machineLater(names(m.workedOut)) }}</p>
+      </template>
+      <p v-if="x.without.length" class="quiet note">{{ t.noSpeed(names(x.without)) }}</p>
+    </section>
 
     <section v-if="load.length" id="long" tabindex="-1">
       <h2>{{ t.loadTitle }}</h2>
@@ -87,6 +123,10 @@ thead th { border-bottom-color: var(--ink); color: var(--ink-2); font-size: 13px
 tbody th { font-weight: 600; font-size: 14px; }
 .name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .r { padding-right: 0; text-align: right; }
+.off b { font-weight: 400; }
+.off th { font-weight: 500; }
+.off td { color: var(--ink-2); }
+.note { margin-top: 6px; font-size: 13px; }
 .unit { color: var(--ink-3); font-size: 12px; }
 @media (max-width: 859px) {
   .speed { padding: 16px 16px 48px; }

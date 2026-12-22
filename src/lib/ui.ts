@@ -114,6 +114,10 @@ export const placeShort = (setup: Setup, s: typeof STRINGS['en']): string =>
 export const placeNoted = (setup: Setup, s: typeof STRINGS['en']): string =>
   setup.machine && setup.machineNote === 'gpuCountUnknown' ? s.noted(placeShort(setup, s), s.gpuCountUnknown) : placeWords(setup, s)
 
+/** What a pass rate rests on: the count, and the exam or why it does not rank. */
+export const basisWords = ({ result, standing }: ModelRow, s: typeof STRINGS['en']): string =>
+  `${result.passed}/${result.graded}, ${standing === 'ranked' || standing === 'otherExam' ? result.exam.label : s.standing[standing]}`
+
 export function clientWords(setup: Setup, s: typeof STRINGS['en']): string | null {
   if (!setup.client) return null
   return setup.client === 'own' ? `${s.ownClient} v${setup.clientVersion}` : setup.client

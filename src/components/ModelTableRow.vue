@@ -10,7 +10,7 @@ import IntervalLine from './IntervalLine.vue'
 import WordList from './WordList.vue'
 import type { MeasureId, ModelRow, RoleState } from '@/lib/modelIndex'
 import type { ColumnId } from '@/lib/pageState'
-import { TABLE_SCALE_FROM, formatMeasure, formatMonth, placeNoted, placeShort, setupWords, usePage } from '@/lib/ui'
+import { TABLE_SCALE_FROM, basisWords, formatMeasure, formatMonth, placeNoted, placeShort, setupWords, usePage } from '@/lib/ui'
 
 const props = defineProps<{
   row: ModelRow
@@ -36,11 +36,6 @@ const how = computed(() => {
   if (!props.cols.includes('solved') && !props.cols.includes('toks')) words.push(placeShort(props.row.setup, s.value))
   return words.length ? words : [s.value.notRecorded]
 })
-const basis = computed(() => {
-  const { result, standing } = props.row
-  const label = ranked.value || standing === 'otherExam' ? result.exam.label : s.value.standing[standing]
-  return `${result.passed}/${result.graded}, ${label}`
-})
 const taken = computed(() => props.row.model.roles.filter((x) => x.state !== 'untested').length)
 const tally = computed(() => {
   const n = (state: RoleState) => props.row.model.roles.filter((r) => r.state === state).length
@@ -59,7 +54,7 @@ const bar = (c: ColumnId, v: number) => `${Math.max(2, Math.min(1, v / (props.to
         <RouterLink :to="modelLink(row.model.id)" class="name">{{ row.model.name }}</RouterLink>
         <SlotBadge v-if="kinSlot !== null" small hollow :slot-index="kinSlot" :title="s.table.otherSetup" />
         <button v-if="row.model.setups.length > 1" type="button" class="open num" :aria-expanded="open" :aria-label="s.table.openSetups(row.model.name)" :title="row.pickedFrom > 1 ? s.table.bestOf(row.pickedFrom) : undefined" @click="emit('toggle')">
-          {{ row.model.name.length > 19 ? row.model.setups.length : row.pickedFrom > 1 ? s.table.bestOf(row.pickedFrom) : s.table.setups(row.model.setups.length) }}<ChevronDown :size="13" />
+          {{ s.table.setups(row.model.setups.length) }}<ChevronDown :size="13" />
         </button>
       </span>
       <WordList class="second" :class="{ words: sub }" :title="how.join(s.facts.listComma)" :words="how" :comma="s.facts.listComma" />
@@ -67,7 +62,7 @@ const bar = (c: ColumnId, v: number) => `${Math.max(2, Math.min(1, v / (props.to
     <td v-for="c in cols" :key="c" :class="`c-${c}`" class="num">
       <template v-if="c === 'pass'">
         <span class="pct">{{ formatMeasure('pass', row.result.rate) }}<small v-if="row.result.logCheck === 'not_checked'" class="unchecked" :title="s.page.copyCheckHelp">{{ s.table.unchecked }}</small></span>
-        <span class="second">{{ basis }}</span>
+        <span class="second">{{ basisWords(row, s) }}</span>
         <span class="iv" :title="`95%: ${Math.round(row.result.lo * 100)}-${Math.round(row.result.hi * 100)}%`">
           <IntervalLine :rate="row.result.rate" :lo="row.result.lo" :hi="row.result.hi" :from="TABLE_SCALE_FROM" :edge="ranked ? edge : null" :muted="!ranked" :colour="slot !== null ? `var(--slot-${slot})` : 'var(--ink)'" />
         </span>

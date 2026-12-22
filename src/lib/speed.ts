@@ -1,9 +1,9 @@
-/** Plain speed tests: no coding tasks, only tokens. Grouped by the machine they belong to. */
+/** Speeds, grouped by the machine they belong to: during the exam, and in plain tests without a task. */
 
 import type { ConcurrencyRecord, FleetMachine } from './publicBundle'
 import type { SpeedRecord } from './store'
 import { machineVramGb } from './machines.ts'
-import { engineName, findModel, tidyMachine, type ModelIndex } from './modelIndex.ts'
+import { engineName, findModel, representativeRow, rowOf, sortRows, tidyMachine, type ModelIndex, type ModelRow, type Place, type Setup } from './modelIndex.ts'
 import { modelName } from './names.ts'
 
 export interface MachineTests<T> {
@@ -133,3 +133,50 @@ export function shortTests(records: SpeedRecord[], index: ModelIndex, machines: 
     return [...best.values()].sort((a, b) => b.output - a.output)
   })
 }
+
+export interface ExamMachine {
+  key: string
+  /** One setup of the group, for the words about the machine. */
+  setup: Setup
+  /** Models whose machine was worked out afterwards from other records. */
+  workedOut: string[]
+  rows: ModelRow[]
+}
+
+/** Exactly known machines come first, then those with an open number of GPUs, then no machine at all. */
+const doubt = (s: Setup) => (s.machine === null ? 2 : s.machineNote ? 1 : 0)
+const fullRuns = (m: ExamMachine) => m.rows.filter((r) => r.standing === 'ranked').length
+const hasSpeed = ({ readings }: ModelRow) => readings.solved.value !== null || readings.toks.value !== null
+
+/**
+ * What the models reached while they solved the exam tasks. One row for each model on a machine:
+ * its best exam result there, as in the model list. The machine is the one that served the model.
+ * Cloud results are one group, since the service's machine is not known.
+ */
+export function examSpeeds(index: ModelIndex, place: Place): ExamMachine[] {
+  const groups = new Map<string, Map<string, Setup[]>>()
+  for (const model of index.models) {
+    for (const setup of model.setups) {
+      if (setup.place !== place || !hasSpeed(rowOf(model, setup))) continue
+      const key = place === 'cloud' ? 'cloud' : [setup.machine, setup.machineNote].join('|')
+      const group = groups.get(key) ?? new Map<string, Setup[]>()
+      group.set(model.id, [...(group.get(model.id) ?? []), setup])
+      groups.set(key, group)
+    }
+  }
+  return [...groups].map(([key, group]) => {
+    const rows = sortRows([...group].map(([id, setups]) => representativeRow(index.byId.get(id)!, setups)!), { key: 'solved', dir: 'desc' })
+    return {
+      key,
+      setup: rows[0].setup,
+      workedOut: rows.filter((r) => r.setup.machineBackfilled).map((r) => r.model.name),
+      rows,
+    }
+  }).sort((a, b) => doubt(a.setup) - doubt(b.setup) || fullRuns(b) - fullRuns(a)
+    || b.rows.length - a.rows.length || a.key.localeCompare(b.key, 'en', { numeric: true }))
+}
+
+/** Models that took the exam at this place without any recorded speed. */
+export const withoutExamSpeed = (index: ModelIndex, place: Place): string[] =>
+  index.models.filter((m) => m.places.includes(place) && !m.setups.some((s) => s.place === place && hasSpeed(rowOf(m, s))))
+    .map((m) => m.name)

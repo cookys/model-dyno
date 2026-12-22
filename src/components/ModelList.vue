@@ -10,7 +10,7 @@ import IntervalLine from './IntervalLine.vue'
 import WordList from './WordList.vue'
 import { leadersByPass, type ModelRow } from '@/lib/modelIndex'
 import { listLines, type ColumnId } from '@/lib/pageState'
-import { TABLE_SCALE_FROM, formatMeasure, formatMonth, placeShort, setupWords, usePage } from '@/lib/ui'
+import { TABLE_SCALE_FROM, basisWords, formatMeasure, formatMonth, placeShort, setupWords, usePage } from '@/lib/ui'
 
 const props = defineProps<{
   rows: ModelRow[]
@@ -37,7 +37,6 @@ function value(c: ColumnId, row: ModelRow): string | null {
   if (c === 'released') return formatMonth(row.model.released)
   return c === 'roles' ? null : formatMeasure(c, row.readings[c].value)
 }
-const basis = (row: ModelRow) => `${row.result.passed}/${row.result.graded}, ${row.standing === 'ranked' || row.standing === 'otherExam' ? row.result.exam.label : s.value.standing[row.standing]}`
 </script>
 
 <template>
@@ -54,7 +53,7 @@ const basis = (row: ModelRow) => `${row.result.passed}/${row.result.graded}, ${r
           <p class="how"><WordList :words="[...setupWords(l.row.setup, s, l.kind === 'setup' ? 'full' : 'short'), placeShort(l.row.setup, s), ...(l.row.result.logCheck === 'not_checked' ? [s.table.uncheckedFull] : [])]" :comma="s.facts.listComma" /></p>
           <dl class="nums num">
             <div v-for="c in cells" :key="c">
-              <dt>{{ c === 'pass' ? basis(l.row) : s.columns[c] }}</dt>
+              <dt>{{ c === 'pass' ? basisWords(l.row, s) : s.columns[c] }}</dt>
               <dd v-if="c === 'pass'" class="pass">
                 {{ formatMeasure('pass', l.row.result.rate) }}
                 <span class="iv"><IntervalLine :rate="l.row.result.rate" :lo="l.row.result.lo" :hi="l.row.result.hi" :from="TABLE_SCALE_FROM" :edge="l.row.standing === 'ranked' ? edge : null" :muted="l.row.standing !== 'ranked'" :colour="slotOf(l.row) !== null ? `var(--slot-${slotOf(l.row)})` : 'var(--ink)'" /></span>
@@ -67,7 +66,7 @@ const basis = (row: ModelRow) => `${row.result.passed}/${row.result.graded}, ${r
         </div>
         <div class="side">
           <PickButton :row="l.row" />
-          <button v-if="l.kind === 'model' && l.row.model.setups.length > 1" type="button" class="open num" :aria-expanded="state.openRow === l.row.model.id" :aria-label="s.table.openSetups(l.row.model.name)" @click="toggleOpen(l.row.model.id)">{{ l.row.model.setups.length }}<ChevronDown :size="15" /></button>
+          <button v-if="l.kind === 'model' && l.row.model.setups.length > 1" type="button" class="open num" :aria-expanded="state.openRow === l.row.model.id" :aria-label="s.table.openSetups(l.row.model.name)" @click="toggleOpen(l.row.model.id)">{{ s.table.setups(l.row.model.setups.length) }}<ChevronDown :size="15" /></button>
         </div>
       </li>
     </template>
@@ -92,8 +91,9 @@ dd.none { font-size: 13px; line-height: 21.6px; }
 .pass { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .iv { flex: 1; height: 20px; margin-right: 8px; }
 .off .pass { font-weight: 400; }
-.side { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-.open { display: inline-flex; align-items: center; justify-content: center; gap: 1px; width: 48px; height: 36px; color: var(--ink-3); font-size: 13px; }
+.side { flex: none; width: 52px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.open { display: flex; align-items: flex-end; justify-content: center; width: 100%; min-height: 40px; color: var(--ink-3); font-size: 12px; line-height: 15px; word-break: keep-all; }
+.open svg { flex: none; }
 .open[aria-expanded='true'] svg { transform: rotate(180deg); }
 .split { padding: 22px 16px 10px; color: var(--ink-3); font-size: 13.5px; border-bottom: 1px solid var(--ink); }
 .split b { display: block; color: var(--ink); font-size: 16px; }

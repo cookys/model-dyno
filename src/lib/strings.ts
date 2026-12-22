@@ -11,7 +11,7 @@ const en = {
   basis: (models: number, tasks: number, exam: string) => `${models} models on ${tasks} real coding tasks (exam ${exam})`,
   nav: { explore: 'Explore', compare: 'Compare', roles: 'Role exams', findings: 'Findings', method: 'How we measure' },
   navShort: { explore: 'Explore', compare: 'Compare', roles: 'Roles', findings: 'Findings', method: 'Method' },
-  footer: { speed: 'Speed tests', code: 'Source code', data: 'Data files' },
+  footer: { speed: 'Speed', code: 'Source code', data: 'Data files' },
   skip: 'Skip to the models',
   dataOf: (d: string) => `Data of ${d}`,
   theme: { auto: 'Theme: follow system', light: 'Theme: light', dark: 'Theme: dark' },
@@ -302,11 +302,16 @@ const en = {
   },
 
   speed: {
-    title: 'Speed tests', intro: 'Tokens per second without any coding task. They tell machines and engines apart; they do not tell how soon a coding task is done. For that, look at tasks solved per hour.',
-    loadTitle: 'Long prompts and several requests', loadHelp: 'For each model and context length, the run with the highest total speed. Whether the server already held the prompt is not recorded, so do not compare first-token times between rows.',
-    shortTitle: 'Short prompt, one request', shortHelp: '512 tokens in, 128 tokens out. For each model and quantization, the fastest run.',
-    model: 'Model', engine: 'Engine', context: 'Context', streams: 'Requests', total: 'All together', each: 'Each request', first: 'First token', date: 'Date', quant: 'Quantization', reads: 'Reads', writes: 'Writes',
-    memory: (gb: number, shared: boolean) => `${Math.round(gb)} GB ${shared ? 'shared memory' : 'graphics memory'}`, jump: 'Machines',
+    title: 'Speed', intro: 'The exam speeds tell how soon real coding tasks get done. The speed tests have no task: they tell machines and engines apart.',
+    examTitle: 'Real speed during the exam', examHelp: 'What a model reached while it solved the coding tasks, tool time included, on the machine that served it. Each model has one row for each machine: its best exam result there. Full runs come first, then the most tasks per hour.',
+    cloudTitle: 'Cloud services during the exam', cloudHelp: 'The same for models behind an API. The speed belongs to the service on the day of the test.',
+    setup: 'Setup', solvedTasks: 'Tasks solved',
+    noSpeed: (names: string) => `Took the exam, but no speed was recorded: ${names}.`,
+    machineLater: (names: string) => `Machine worked out afterwards from other records: ${names}.`,
+    loadTitle: 'Speed test: long prompts, several requests', loadHelp: 'For each model and context length, the run with the highest total speed. Whether the server already held the prompt is not recorded, so do not compare first-token times between rows.',
+    shortTitle: 'Speed test: short prompt, one request', shortHelp: '512 tokens in, 128 tokens out. For each model and quantization, the fastest run.',
+    model: 'Model', engine: 'Engine', context: 'Context', streams: 'Requests', total: 'All together', each: 'Each request', first: 'First token', quant: 'Quantization', reads: 'Reads', writes: 'Writes',
+    memory: (gb: number, shared: boolean) => `${Math.round(gb)} GB ${shared ? 'shared memory' : 'graphics memory'}`,
   },
 }
 
@@ -325,7 +330,7 @@ const zh: Strings = {
   basis: (models, tasks, exam) => `${models} 個模型，真實程式任務實測（考題 ${exam}，${tasks} 題）`,
   nav: { explore: '找模型', compare: '比較', roles: '角色考試', findings: '實驗結論', method: '怎麼量的' },
   navShort: { explore: '找模型', compare: '比較', roles: '角色', findings: '實驗', method: '方法' },
-  footer: { speed: '速度測試', code: '原始碼', data: '資料檔' },
+  footer: { speed: '速度', code: '原始碼', data: '資料檔' },
   skip: '跳到模型列表',
   dataOf: (d) => `資料日期 ${d}`,
   theme: { auto: '主題：跟隨系統', light: '主題：淺色', dark: '主題：深色' },
@@ -609,11 +614,16 @@ const zh: Strings = {
   },
 
   speed: {
-    title: '速度測試', intro: '不含任何程式任務，只看每秒 token 數。可以比較機器和引擎，但不代表程式任務多久做完。那要看每小時解題數。',
-    loadTitle: '長提示與多個請求', loadHelp: '每個模型、每種上下文長度，列出合計最快的一次。伺服器是否已留著提示沒有記錄，所以各列的第一個 token 時間不能互比。',
-    shortTitle: '短提示，一個請求', shortHelp: '輸入 512 個 token，輸出 128 個。每個模型、每種量化列出最快的一次。',
-    model: '模型', engine: '推理引擎', context: '上下文', streams: '同時請求', total: '合計', each: '每個請求', first: '第一個 token', date: '日期', quant: '量化', reads: '讀入', writes: '輸出',
-    memory: (gb, shared) => `${Math.round(gb)} GB ${shared ? '共用記憶體' : '顯示記憶體'}`, jump: '機器',
+    title: '速度', intro: '考試時的速度說明真實程式任務多久做完。速度測試不含任務，用來比較機器和引擎。',
+    examTitle: '考試時的實際速度', examHelp: '模型解程式任務時達到的速度，含工具執行時間，機器是供應模型的那一台。每個模型在每台機器列一次，取它在那裡考得最好的一次。完整考試排前面，再依每小時解題數排序。',
+    cloudTitle: '雲端服務考試時的實際速度', cloudHelp: '同樣的量法，模型在 API 後面。速度屬於測試當天的服務。',
+    setup: '配置', solvedTasks: '解出題數',
+    noSpeed: (names) => `考過試，但沒有記錄速度：${names}。`,
+    machineLater: (names) => `機器是事後從其他記錄查出來的：${names}。`,
+    loadTitle: '速度測試：長提示、多個請求', loadHelp: '每個模型、每種上下文長度，列出合計最快的一次。伺服器是否已留著提示沒有記錄，所以各列的第一個 token 時間不能互比。',
+    shortTitle: '速度測試：短提示、一個請求', shortHelp: '輸入 512 個 token，輸出 128 個。每個模型、每種量化列出最快的一次。',
+    model: '模型', engine: '推理引擎', context: '上下文', streams: '同時請求', total: '合計', each: '每個請求', first: '第一個 token', quant: '量化', reads: '讀入', writes: '輸出',
+    memory: (gb, shared) => `${Math.round(gb)} GB ${shared ? '共用記憶體' : '顯示記憶體'}`,
   },
 }
 

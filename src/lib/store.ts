@@ -81,6 +81,9 @@ export interface SweCell {
    * equality — never derived from the display label or the cell id. Absent → the
    * row has no known board cell and shows no qualification badge. */
   exam_cell?: string
+  /** Release date of the model itself (`YYYY-MM-DD` or `YYYY-MM`), as the feed states it.
+   * Absent → "not recorded"; never derived from the test date or the model name. */
+  model_released?: string
   display?: string
   source?: string
   owner?: string

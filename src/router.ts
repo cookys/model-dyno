@@ -26,6 +26,12 @@ const V1Exam = () => import('@/views/v1/V1Exam.vue')
 const V1Qualification = () => import('@/views/v1/V1Qualification.vue')
 const V1ModelDetail = () => import('@/views/v1/V1ModelDetail.vue')
 
+// Redesign prototype: explore, compare, one model, method. Own frame, see Root.vue.
+const NextExplore = () => import('@/views/next/NextExplore.vue')
+const NextCompare = () => import('@/views/next/NextCompare.vue')
+const NextModel = () => import('@/views/next/NextModel.vue')
+const NextMethod = () => import('@/views/next/NextMethod.vue')
+
 const routes = [
   {
     path: '/',
@@ -70,6 +76,10 @@ const routes = [
     component: () => (isV1.value ? V1ModelDetail() : ModelDetail()),
     props: true,
   },
+  { path: '/next', name: 'NextExplore', component: NextExplore },
+  { path: '/next/compare', name: 'NextCompare', component: NextCompare },
+  { path: '/next/model/:id', name: 'NextModel', component: NextModel, props: true },
+  { path: '/next/method', name: 'NextMethod', component: NextMethod },
   { path: '/owner/:id', name: 'OwnerDetail', component: OwnerDetail, props: true },
   {
     path: '/:pathMatch(.*)*',

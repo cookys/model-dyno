@@ -66,6 +66,8 @@ export interface PublicBundleFeedEntry {
    * qualification feed's `board.cell`). Optional: absent when the identity is not
    * known — see SweCell.exam_cell. Carried through verbatim, never derived. */
   exam_cell?: string
+  /** Release date of the model itself, `YYYY-MM-DD` or `YYYY-MM`. Optional; see SweCell.model_released. */
+  model_released?: string
   /** Producer-supplied deployment provenance (engine / weights / base model / links). */
   provenance?: RowProvenance
   /** Producer's structured experiment-axis tags (engine/quant/draft/lineage/thinking/temp/variant/…). */
@@ -221,6 +223,8 @@ interface PublicBundleProjectionMetadata {
   bench_machine?: string
   /** See PublicBundleFeedEntry.exam_cell — copied onto the projected cell. */
   exam_cell?: string
+  /** See PublicBundleFeedEntry.model_released — copied onto the projected cell. */
+  model_released?: string
   publisher?: string
   operator?: string
   access_label?: string
@@ -559,6 +563,7 @@ export function projectScorecardRowsFromPublicBundle(
       model: stringOrNull(comparisonKey.model) ?? subjectDisplay(subject, comparisonKey, run),
       cell: stringOrNull(subject?.display_slug) ?? undefined,
       exam_cell: metadata.exam_cell,
+      model_released: metadata.model_released,
       display: subjectDisplay(subject, comparisonKey, run),
       source: `public-bundle:${benchId}`,
       owner: metadata.owner,
@@ -1008,6 +1013,12 @@ function normalizeEntryProvenance(entry: JsonObject): RowProvenance | undefined 
   return Object.keys(out).length ? out : undefined
 }
 
+/** `YYYY-MM-DD` or `YYYY-MM`; anything else is dropped so the page says "not recorded". */
+function normalizeReleaseDate(raw: unknown): string | undefined {
+  const text = stringOrNull(raw)
+  return text && /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(text) ? text : undefined
+}
+
 function normalizeFeedEntry(raw: unknown): PublicBundleFeedEntry | null {
   const entry = asObject(raw)
   const base = stringOrNull(entry.base_url)
@@ -1023,6 +1034,7 @@ function normalizeFeedEntry(raw: unknown): PublicBundleFeedEntry | null {
     serving_backfilled: boolOrNull(entry.serving_backfilled) === true ? true : undefined,
     bench_machine: stringOrNull(entry.bench_machine) ?? undefined,
     exam_cell: stringOrNull(entry.exam_cell) ?? undefined,
+    model_released: normalizeReleaseDate(entry.model_released),
     publisher: stringOrNull(entry.publisher) ?? undefined,
     operator: stringOrNull(entry.operator) ?? undefined,
     access_label: stringOrNull(entry.access_label) ?? undefined,

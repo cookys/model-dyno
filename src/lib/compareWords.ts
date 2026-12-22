@@ -4,9 +4,9 @@
  */
 
 import type { Comparison, Fact, Warning } from './modelCompare'
-import type { Strings } from './nextStrings'
-import type { Lang } from './nextState'
-import { domainLabel } from './domainBreakdown.ts'
+import type { Strings } from './strings'
+import type { Lang } from './pageState'
+import { domainLabel } from './domains.ts'
 import { formatMeasure, formatTimes } from './format.ts'
 
 export const nameToken = (i: number) => `⟦${i}⟧`
@@ -56,6 +56,7 @@ function warningText(w: Warning, s: Strings): string {
     case 'clients': return s.warn.clients(w.clients.map((c) => (c === 'own' ? s.ownClient : c)).join(s.facts.listComma))
     case 'places': return s.warn.places
     case 'luck': return s.warn.luck(nameToken(w.column), w.of)
+    case 'unchecked': return s.warn.unchecked(names(w.columns, s))
   }
 }
 

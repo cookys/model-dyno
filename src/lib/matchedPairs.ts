@@ -19,7 +19,7 @@
  *    its role on the card. Pairing never feeds the leaderboard.
  */
 
-import { slugCoreOfCell, type VariantReceipt } from './receipts.ts'
+import { slugCoreOfCell, wilsonLowOf, type VariantReceipt } from './receipts.ts'
 
 export type PairAxis =
   | 'engine'
@@ -130,12 +130,13 @@ export interface MatchedPair {
   /** Better-scoring side first. */
   a: VariantReceipt
   b: VariantReceipt
+  /** The two settings, as recorded. An empty variant means the standard one. */
   aValue: string
   bValue: string
   /** a.n_passed - b.n_passed (same denominator by construction). */
   deltaPassed: number
-  /** Wilson CIs overlap → the gap is within exam noise. Null when a CI is missing. */
-  withinNoise: boolean | null
+  /** The 95% intervals overlap: the gap is within exam noise. */
+  withinNoise: boolean
   /** a.agentic_tok_s / b.agentic_tok_s when both known. */
   speedRatio: number | null
 }
@@ -144,25 +145,11 @@ function eligible(r: VariantReceipt): boolean {
   return r.cell.comparable === true && (r.cell.n_graded ?? 0) >= 30
 }
 
-function ciOverlap(a: VariantReceipt, b: VariantReceipt): boolean | null {
-  const ca = a.cell.headline_ci
-  const cb = b.cell.headline_ci
-  if (!ca || !cb) return null
-  return Math.max(ca[0], cb[0]) <= Math.min(ca[1], cb[1])
-}
-
-const DISPLAY_VALUE: Record<PairAxis, (v: string) => string> = {
-  engine: (v) => v,
-  quant: (v) => v,
-  publisher: (v) => v,
-  drafter: (v) => v,
-  tp: (v) => `TP${v}`,
-  thinking: (v) => `thinking ${v}`,
-  temp: (v) => `temp ${v}`,
-  variant: (v) => (v === '' ? 'standard' : v),
-  effort: (v) => `effort ${v}`,
-  ctx: (v) => `ctx ${v}`,
-  machine: (v) => v,
+function ciOverlap(a: VariantReceipt, b: VariantReceipt): boolean {
+  const { n_passed: pa = 0, n_graded: na = 0 } = a.cell
+  const { n_passed: pb = 0, n_graded: nb = 0 } = b.cell
+  const low = (p: number, n: number) => wilsonLowOf({ n_passed: p, n_graded: n })
+  return low(pa, na) <= 1 - low(nb - pb, nb) && low(pb, nb) <= 1 - low(na - pa, na)
 }
 
 /** All single-variable pairs among one model's receipts. */
@@ -192,13 +179,12 @@ export function matchedPairsForModel(receipts: VariantReceipt[]): MatchedPair[] 
         (A.r.cell.n_passed ?? 0) >= (B.r.cell.n_passed ?? 0) ? [A, B] : [B, A]
       const sa = hi.r.cell.agentic_tok_s
       const sb = lo.r.cell.agentic_tok_s
-      const fmt = DISPLAY_VALUE[differing]
       pairs.push({
         axis: differing,
         a: hi.r,
         b: lo.r,
-        aValue: fmt(hi.sig.axes[differing]),
-        bValue: fmt(lo.sig.axes[differing]),
+        aValue: hi.sig.axes[differing],
+        bValue: lo.sig.axes[differing],
         deltaPassed: (hi.r.cell.n_passed ?? 0) - (lo.r.cell.n_passed ?? 0),
         withinNoise: ciOverlap(hi.r, lo.r),
         speedRatio: sa != null && sb != null && sb > 0 ? sa / sb : null,
@@ -206,18 +192,4 @@ export function matchedPairsForModel(receipts: VariantReceipt[]): MatchedPair[] 
     }
   }
   return pairs
-}
-
-export const AXIS_LABELS: Record<PairAxis, { en: string; zh: string }> = {
-  quant: { zh: '量化精度', en: 'Quantization' },
-  engine: { zh: '推論引擎', en: 'Engine' },
-  publisher: { zh: '同量化不同出品者', en: 'Same quant, different publisher' },
-  drafter: { zh: '推測解碼 drafter', en: 'Spec-decode drafter' },
-  tp: { zh: 'Tensor Parallel (TP)', en: 'Tensor parallel (TP)' },
-  thinking: { zh: 'Thinking 開關', en: 'Thinking on/off' },
-  temp: { zh: '取樣溫度', en: 'Sampling temperature' },
-  variant: { zh: '特殊旗標 (variant)', en: 'Variant flags' },
-  effort: { zh: 'Reasoning effort', en: 'Reasoning effort' },
-  ctx: { zh: 'Context 上限', en: 'Context budget' },
-  machine: { zh: '同配置不同機器', en: 'Same config, different machine' },
 }

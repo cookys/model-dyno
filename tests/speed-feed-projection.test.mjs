@@ -1,38 +1,22 @@
-// The speed routes' data path, end to end through the projector.
-//
-// This is the regression that hid for a whole platform migration: publicBundle.ts
-// returned `records: []` unconditionally, so /speed/heatmap, /speed/leaderboard and
-// /speed/contributors were empty in production while a dev checkout — where the
-// private INDEX.json still exists — looked completely healthy. A test that only
-// exercises the dev path cannot see that, so this one drives the PUBLISHED snapshot
-// shape directly.
+// The speed and hardware blocks of the published snapshot. Once they were missing, every speed
+// page was empty while a development copy looked healthy.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
-import ts from 'typescript'
 
 const root = new URL('..', import.meta.url).pathname
 
-async function importTsModule(relativePath) {
-  const source = readFileSync(join(root, relativePath), 'utf8')
-  const output = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
-  }).outputText
-  return import(`data:text/javascript;base64,${Buffer.from(output, 'utf8').toString('base64')}`)
-}
-
-// The feed keeps the current exam and its parent (ranking falls back to the parent), so a
-// cell can appear once per kept exam. The speed projection shows each cell exactly once:
-// the newest exam's record, the older one only when no newer exam has the cell.
-async function speedProjection(feed, entries) {
-  const { dedupeCellsAcrossExams, examFreeCellKey } = await importTsModule('src/lib/examSelect.ts')
-  return dedupeCellsAcrossExams(
-    entries,
-    feed.exam_versions,
-    (e) => e.id,
-    (e) => examFreeCellKey({ model: e.label, profile: (e.base_url || '').replace(/\/$/, ''), machine: e.machine, tags: e.tags }),
-  )
+/** The feed lists a run once per exam version it was graded under; the newest stands for it. */
+function newestPerRun(feed, entries) {
+  const order = new Map(feed.exam_versions.map((v, i) => [v.version, i]))
+  const byRun = new Map()
+  for (const e of entries) {
+    const key = [e.label, e.machine, JSON.stringify(e.tags)].join('|')
+    const other = byRun.get(key)
+    if (!other || (order.get(e.id) ?? -1) > (order.get(other.id) ?? -1)) byRun.set(key, e)
+  }
+  return [...byRun.values()]
 }
 
 test('the published snapshot declares the speed keys the routes need', () => {
@@ -52,28 +36,6 @@ test('published speed records carry no hostname or local path', () => {
   for (const forbidden of ['hostname', 'source_file', 'model_sha256', 'engine_sha']) {
     assert.ok(!keys.has(forbidden), `${forbidden} must not be published`)
   }
-})
-
-test('the three speed routes read dashboardRecords, so it must not be hard-coded empty', () => {
-  const src = readFileSync(join(root, 'src/lib/publicBundle.ts'), 'utf8')
-  const dashboardReturn = src.slice(src.indexOf('loadPublicBundleDashboardFeed'))
-  assert.match(dashboardReturn, /normalizeSpeedRecords\(snapshot\.speed_records\)/)
-  assert.match(dashboardReturn, /normalizeSpecDecodeFindings\(snapshot\.spec_decode_findings\)/)
-})
-
-test('spec-decode findings are wired through the store (v1 surfaces them on /v1/mods)', () => {
-  const storeSrc = readFileSync(join(root, 'src/lib/store.ts'), 'utf8')
-  const modsView = readFileSync(join(root, 'src/views/v1/V1Mods.vue'), 'utf8')
-  assert.match(storeSrc, /specDecodeFindings\.value = publicDashboard\.specDecodeFindings/)
-  assert.match(modsView, /specDecodeFindings/)
-})
-
-test('legacy heatmap spec-decode card is deprecated in favour of v1 mods', () => {
-  const heatmap = readFileSync(join(root, 'src/views/SpeedHeatmap.vue'), 'utf8')
-  const router = readFileSync(join(root, 'src/router.ts'), 'utf8')
-  assert.ok(router.includes('/v1/mods'), 'v1 mods route exists')
-  // Heatmap may still carry a static card until removed; v1 is the feed-driven surface.
-  assert.match(heatmap, /dashboardRecords/)
 })
 
 test('the snapshot carries the hardware and footprint blocks the fit view needs', () => {
@@ -138,7 +100,7 @@ test('every published machine can be used for fit arithmetic', () => {
   }
 })
 
-test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', async () => {
+test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', () => {
   const snap = JSON.parse(readFileSync(join(root, 'public/public-bundles/dashboard-snapshot.json'), 'utf8'))
   const feed = JSON.parse(readFileSync(join(root, 'public/public-bundles/index.json'), 'utf8'))
   const itx = snap.machines.find((m) => m.profile === 'itx-5950x')
@@ -167,7 +129,7 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', async () => 
   assert.ok(recipes.every((c) => c.model === 'Qwen3.8-27B-IQ4_XS'))
   assert.ok(recipes.every((c) => c.ctx_size === 65536))
 
-  const cells = await speedProjection(feed, [
+  const cells = newestPerRun(feed, [
     ...snap.bundles.map((b) => b.entry),
     ...feed.bundles,
   ].filter((e) => (e.base_url || '').includes('2080ti') && !(e.base_url || '').includes('jc-iq4')))
@@ -188,7 +150,7 @@ test('itx-5950x 2080 Ti IQ4 vendor cells are on the official feed', async () => 
   assert.equal(jcRecipes.length, 2, 'JC IQ4 nospec + mtp serve recipes')
   assert.ok(jcRecipes.every((c) => c.model === 'Qwen3.8-27B-Uncensored-IQ4_XS'))
   assert.ok(jcRecipes.every((c) => c.ctx_size === 65536))
-  const jcCells = await speedProjection(feed, [
+  const jcCells = newestPerRun(feed, [
     ...snap.bundles.map((b) => b.entry),
     ...feed.bundles,
   ].filter((e) => (e.base_url || '').includes('jc-iq4-2080ti')))

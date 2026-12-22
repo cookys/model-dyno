@@ -1,0 +1,101 @@
+<script setup lang="ts">
+/** Token speed per machine, without coding tasks. */
+import { computed, watchEffect } from 'vue'
+import { RouterLink } from 'vue-router'
+import JumpList from '@/components/JumpList.vue'
+import { loadTests, shortTests, type MachineTests } from '@/lib/speed'
+import { feed } from '@/lib/store'
+import { modelIndex, usePage } from '@/lib/ui'
+
+const { s, linkTo, modelLink } = usePage()
+const t = computed(() => s.value.speed)
+const load = computed(() => loadTests(feed.value?.concurrencyRecords ?? [], modelIndex.value, feed.value?.machines ?? []))
+const short = computed(() => shortTests(feed.value?.records ?? [], modelIndex.value, feed.value?.machines ?? []))
+const sections = computed(() => [
+  { id: 'long', label: t.value.loadTitle, on: load.value.length },
+  { id: 'short', label: t.value.shortTitle, on: short.value.length },
+].filter((x) => x.on))
+
+const about = (m: MachineTests<unknown>) => [m.os, m.memoryGb && t.value.memory(m.memoryGb, m.shared)].filter(Boolean).join(s.value.facts.listComma)
+const speed = (v: number | null) => (v === null ? null : v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US'))
+const context = (k: number | null) => (k === null ? null : `${k < 10 ? k.toFixed(1) : Math.round(k)}K`)
+watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
+</script>
+
+<template>
+  <div class="speed">
+    <h1>{{ t.title }}</h1>
+    <p class="quiet">{{ t.intro }} <RouterLink :to="linkTo('/')" class="link">{{ s.nav.explore }}</RouterLink></p>
+    <JumpList :items="sections" :label="t.title" />
+
+    <section v-if="load.length" id="long" tabindex="-1">
+      <h2>{{ t.loadTitle }}</h2>
+      <p class="quiet help">{{ t.loadHelp }}</p>
+      <template v-for="m in load" :key="m.key">
+        <h3>{{ m.name }} <span class="quiet">{{ about(m) }}</span></h3>
+        <table class="num">
+          <colgroup><col style="width: 26%" /><col style="width: 19%" /><col style="width: 10%" /><col style="width: 10%" /><col style="width: 12%" /><col style="width: 12%" /><col style="width: 11%" /></colgroup>
+          <thead><tr><th scope="col">{{ t.model }}</th><th scope="col">{{ t.engine }}</th><th scope="col" class="r">{{ t.context }}</th><th scope="col" class="r">{{ t.streams }}</th><th scope="col" class="r">{{ t.total }}</th><th scope="col" class="r">{{ t.each }}</th><th scope="col" class="r">{{ t.first }}</th></tr></thead>
+          <tbody>
+            <tr v-for="(r, i) in m.rows" :key="i">
+              <th scope="row"><RouterLink v-if="r.modelId" :to="modelLink(r.modelId)" class="name">{{ r.model }}</RouterLink><template v-else>{{ r.model }}</template></th>
+              <td class="engine">{{ r.engine ?? s.notRecorded }}</td>
+              <td class="r" :data-label="t.context"><template v-if="r.contextK !== null">{{ context(r.contextK) }}</template><span v-else class="none">{{ s.notRecorded }}</span></td>
+              <td class="r" :data-label="t.streams">{{ r.streams }}</td>
+              <td class="r" :data-label="t.total"><b>{{ speed(r.total) }}</b> <span class="unit">tok/s</span></td>
+              <td class="r" :data-label="t.each"><template v-if="r.perStream !== null">{{ speed(r.perStream) }} <span class="unit">tok/s</span></template><span v-else class="none">{{ s.notRecorded }}</span></td>
+              <td class="r" :data-label="t.first"><template v-if="r.firstTokenS !== null">{{ r.firstTokenS.toFixed(1) }} <span class="unit">s</span></template><span v-else class="none">{{ s.notRecorded }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </template>
+    </section>
+
+    <section v-if="short.length" id="short" tabindex="-1">
+      <h2>{{ t.shortTitle }}</h2>
+      <p class="quiet help">{{ t.shortHelp }}</p>
+      <template v-for="m in short" :key="m.key">
+        <h3>{{ m.name }} <span class="quiet">{{ about(m) }}</span></h3>
+        <table class="num">
+          <colgroup><col style="width: 30%" /><col style="width: 20%" /><col style="width: 24%" /><col style="width: 13%" /><col style="width: 13%" /></colgroup>
+          <thead><tr><th scope="col">{{ t.model }}</th><th scope="col">{{ t.quant }}</th><th scope="col">{{ t.engine }}</th><th scope="col" class="r">{{ t.reads }}</th><th scope="col" class="r">{{ t.writes }}</th></tr></thead>
+          <tbody>
+            <tr v-for="(r, i) in m.rows" :key="i">
+              <th scope="row"><RouterLink v-if="r.modelId" :to="modelLink(r.modelId)" class="name">{{ r.model }}</RouterLink><template v-else>{{ r.model }}</template></th>
+              <td :data-label="t.quant"><template v-if="r.quant">{{ r.quant }}</template><span v-else class="none">{{ s.notRecorded }}</span></td>
+              <td :data-label="t.engine">{{ [r.engine ?? s.notRecorded, r.draft].filter(Boolean).join(s.facts.listComma) }}</td>
+              <td class="r" :data-label="t.reads"><template v-if="r.prompt !== null">{{ speed(r.prompt) }} <span class="unit">tok/s</span></template><span v-else class="none">{{ s.notRecorded }}</span></td>
+              <td class="r" :data-label="t.writes"><b>{{ speed(r.output) }}</b> <span class="unit">tok/s</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </template>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.speed { max-width: 1120px; margin: 0 auto; padding: 18px 24px 64px; }
+section { margin-top: 32px; scroll-margin-top: 12px; }
+section:focus { outline: none; }
+.help { margin-top: 2px; font-size: 13.5px; }
+h3 { margin: 20px 0 2px; font-size: 15px; }
+h3 .quiet { margin-left: 6px; font-size: 13px; font-weight: 400; }
+table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+th, td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
+thead th { border-bottom-color: var(--ink); color: var(--ink-2); font-size: 13px; font-weight: 500; }
+tbody th { font-weight: 600; font-size: 14px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.r { padding-right: 0; text-align: right; }
+.unit { color: var(--ink-3); font-size: 12px; }
+@media (max-width: 859px) {
+  .speed { padding: 16px 16px 48px; }
+  table, tbody { display: block; }
+  thead, colgroup { display: none; }
+  tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 14px; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+  tbody th { grid-column: 1 / -1; padding: 0; border: 0; font-size: 15px; }
+  .engine { grid-column: 1 / -1; }
+  td, .r { padding: 0; border: 0; text-align: left; }
+  td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 12px; }
+}
+</style>

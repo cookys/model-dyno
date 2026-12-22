@@ -43,7 +43,7 @@ test('fixture is a v1 feed and sanitizes into typed entries with effort in the s
   assert.ok(feed.disclosure_notice.length > 100 && feed.adr_0001_notice.length > 50, 'notices verbatim')
 })
 
-test('board block is integer-only (permille) and formats without inventing precision', async () => {
+test('board block is integer-only (permille)', async () => {
   const m = await loadModule()
   const feed = m.sanitizeQualificationFeed(fixture)
   const withBoard = feed.defaults.filter((e) => e.board && e.board.cell)
@@ -53,8 +53,6 @@ test('board block is integer-only (permille) and formats without inventing preci
       if (typeof v === 'number') assert.ok(Number.isInteger(v), `${e.default_id}.board.${k} must be an integer`)
     }
   }
-  assert.equal(m.formatPermille(764), '76%')
-  assert.equal(m.formatPermille(null), '—')
 })
 
 test('adopt command names the exact seat, including effort, against the published feed URL', async () => {
@@ -91,93 +89,4 @@ test('a payload that is not a v1 feed sanitizes to null (page says not-published
   assert.equal(m.sanitizeQualificationFeed(null), null)
   const partial = m.sanitizeQualificationFeed({ schema: m.QUALIFICATION_FEED_SCHEMA, defaults: [{ role: 'x' }, 42] })
   assert.equal(partial.n_defaults, 0, 'entries without a seat are dropped, not invented')
-})
-
-test('licences page is routed, navigable, localized, and fed non-fatally from the store', () => {
-  const router = read('src/router.ts')
-  const app = read('src/App.vue')
-  const i18n = read('src/lib/i18n.ts')
-  const store = read('src/lib/store.ts')
-  const view = read('src/views/SweLicences.vue')
-
-  assert.match(router, /path: '\/swe\/licences', name: 'SweLicences', component: SweLicences/)
-  assert.match(app, /to="\/swe\/licences"/)
-  assert.match(app, /route\.path === '\/swe\/licences'/)
-  for (const key of ['subtab.swe.licences', 'crumb.swe.licences', 'licences.title', 'licences.notPublished',
-                     'licences.disclosure', 'licences.expiryNote', 'licences.envNote', 'licences.copy']) {
-    const hits = i18n.match(new RegExp(`"${key.replace(/\./g, '\\.')}":`, 'g')) || []
-    assert.equal(hits.length, 2, `${key} must exist in both en and zh`)
-  }
-  assert.match(store, /export const qualificationFeed = ref<QualificationFeed \| null>\(null\)/)
-  assert.match(store, /loadQualificationFeed\(\)/)
-  assert.match(store, /qualificationFeedError\.value = /, 'feed failure is surfaced, not swallowed')
-  assert.doesNotMatch(store.slice(store.indexOf('export async function loadAllData')), /throw new Error\([^)]*qualification/i,
-    'a missing feed must not take the whole dashboard down')
-  assert.match(view, /feed\.disclosure_notice/)
-  assert.match(view, /adoptCommand\(feed, e\)/)
-  assert.match(view, /strikesForEntry\(feed, e\)/)
-  assert.doesNotMatch(view, /expires/, 'no expiry column: calendar never gates (autopilot rule)')
-})
-
-test('V1 rank exposes token + cost columns with honest empty states', () => {
-  const view = read('src/views/v1/V1Rank.vue')
-  const store = read('src/lib/store.ts')
-  const loader = read('src/lib/publicBundle.ts')
-
-  // the columns exist and read the projected fields
-  assert.match(view, /tokPerSolved: c\.tok_per_solved/)
-  assert.match(view, /usdPerSolved: c\.usd_per_solved/)
-  assert.match(view, /priceKnown: c\.price_known === true/)
-
-  // plan 056: no published rate must render as an em dash, never as $0
-  assert.match(view, /if \(r\.usdPerSolved == null \|\| !r\.priceKnown\) return '—'/)
-  assert.doesNotMatch(view, /\$0\.00/)
-
-  // a notional (plan/quota) figure is marked, and the mark comes from producer-side
-  // billing rather than being guessed from the access label in the frontend
-  assert.match(view, /r\.billing === 'subscription' \|\| r\.billing === 'token_plan'/)
-  assert.match(store, /billing\?: string/)
-  assert.match(loader, /billing: stringOrNull\(entry\.billing\)/)
-  assert.match(loader, /billing: metadata\.billing/)
-})
-
-test('tok/solved is output-token based, so cache-free routes are not penalised', () => {
-  const loader = read('src/lib/publicBundle.ts')
-  const view = read('src/views/v1/V1Rank.vue')
-  // the projection divides OUTPUT tokens by solved count, and refuses on partial coverage
-  assert.match(loader, /function tokensPerSolved[\s\S]{0,400}usage\.output_tokens/)
-  assert.match(loader, /function tokensPerSolved[\s\S]{0,300}coverage\) !== 'full'\) return undefined/)
-  // and the column says so, so nobody reads it as total tokens
-  assert.match(view, /Output tokens burned per solved task/)
-})
-
-test('value frontier: log axes, capped accuracy, frontier-only labels, real hit targets', () => {
-  const view = read('src/components/v1/ValueFrontier.vue')
-  const rank = read('src/views/v1/V1Rank.vue')
-
-  // the chart is placed under the ranked table, fed from the RANKABLE rows only
-  assert.match(rank, /<ValueFrontier :rows="frontierRows" \/>/)
-  assert.match(rank, /rankedRows\.value\.map/)
-
-  // log x: the spread is ~360x on cost; a linear axis buries every cheap cell at the origin
-  assert.match(view, /scale: \{ type: 'log'/)
-  // an accuracy axis must never run past 100% (nice+padding pushed it to 110 before this)
-  assert.match(view, /domainMax: 100/)
-  assert.doesNotMatch(view, /nice: true/)
-
-  // only the frontier is direct-labelled — a label on every point is the named anti-pattern
-  assert.match(view, /transform: \[\{ filter: 'datum\.isFrontier' \}\]/)
-  assert.match(view, /!pts\.some\(\(q\) => q !== p && q\.x <= p\.x && q\.acc >= p\.acc/)
-
-  // hover must not require landing dead-centre on a ~10px dot
-  assert.match(view, /size: 560, opacity: 0, tooltip: true/)
-
-  // $ axis excludes cells with no published rate and cells that solved nothing —
-  // absent, never plotted at zero
-  assert.match(view, /if \(axis\.value === 'usd' && !r\.priceKnown\) continue/)
-  assert.match(view, /r\.passed <= 0\) continue/)
-
-  // colour is the producer-derived billing regime, and the notional caveat is stated
-  assert.match(view, /r\.billing \?\? 'unknown'/)
-  assert.match(view, /notional \(list price × measured usage\), not money actually billed/)
 })

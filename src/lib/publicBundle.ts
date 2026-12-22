@@ -1,12 +1,9 @@
 import type {
   CellGates,
-  CompIndex,
-  DomainCell,
-  DomainIndex,
   ExamVersionInfo,
-  NormIndex,
+  HandJudgedTask,
+  ReleaseKind,
   RowProvenance,
-  SharedSweCell,
   SpeedRecord,
   SweCell,
   SweMeta,
@@ -60,14 +57,13 @@ export interface PublicBundleFeedEntry {
   billing?: string
   /** The `machine` value was filled in afterwards from evidence, not recorded during the run. */
   serving_backfilled?: boolean
-  /** The RAW host text bench records were collected under — see SweCell.bench_machine. */
-  bench_machine?: string
-  /** The qualification board cell name for this exam (same vocabulary as the
-   * qualification feed's `board.cell`). Optional: absent when the identity is not
-   * known — see SweCell.exam_cell. Carried through verbatim, never derived. */
-  exam_cell?: string
   /** Release date of the model itself, `YYYY-MM-DD` or `YYYY-MM`. Optional; see SweCell.model_released. */
   model_released?: string
+  /** Where that date comes from, and a link to it. */
+  model_released_kind?: ReleaseKind
+  model_released_source?: string
+  /** See SweCell.answer_copy_check. */
+  answer_copy_check?: SweCell['answer_copy_check']
   /** Producer-supplied deployment provenance (engine / weights / base model / links). */
   provenance?: RowProvenance
   /** Producer's structured experiment-axis tags (engine/quant/draft/lineage/thinking/temp/variant/…). */
@@ -149,7 +145,6 @@ export interface Finding {
   caveat_en: string | null
   conditions: string | null
   date: string | null
-  source: string | null
   repro_en: string | null
   evidence: FindingEvidence[]
 }
@@ -165,7 +160,6 @@ export interface DepthFinding {
   value: number | null
   date: string | null
   note: string | null
-  source: string | null
 }
 
 /** Concurrent-serving throughput receipt (multi-stream total + per-stream tok/s). */
@@ -179,7 +173,6 @@ export interface ConcurrencyRecord {
   per_stream_tok_s: number | null
   ttft_ms: number | null
   date: string | null
-  source_sha16: string | null
 }
 
 /** Speculative-decoding verdict row (real measured speedups, wins AND losses). */
@@ -193,16 +186,11 @@ export interface SpecDecodeFinding {
   accept: string | null
   verdict: string | null
   note: string | null
-  source: string | null
 }
 
 export interface PublicBundleDashboardProjection extends PublicBundleScorecardProjection {
   generatedAt: string | null
   records: SpeedRecord[]
-  sharedCells: SharedSweCell[]
-  norm: NormIndex | null
-  comp: CompIndex | null
-  domainIndex: DomainIndex | null
   machines: FleetMachine[]
   modelRegistry: RegistryModel[]
   runConfigs: RunConfig[]
@@ -219,12 +207,11 @@ interface PublicBundleProjectionMetadata {
   machine?: string
   /** See PublicBundleFeedEntry.serving_backfilled — copied onto the projected cell. */
   serving_backfilled?: boolean
-  /** See PublicBundleFeedEntry.bench_machine — copied onto the projected cell. */
-  bench_machine?: string
-  /** See PublicBundleFeedEntry.exam_cell — copied onto the projected cell. */
-  exam_cell?: string
-  /** See PublicBundleFeedEntry.model_released — copied onto the projected cell. */
+  /** See PublicBundleFeedEntry — copied onto the projected cell. */
   model_released?: string
+  model_released_kind?: ReleaseKind
+  model_released_source?: string
+  answer_copy_check?: SweCell['answer_copy_check']
   publisher?: string
   operator?: string
   access_label?: string
@@ -318,43 +305,6 @@ export function parsePublicBundle(raw: {
   }
 }
 
-function normalizeBaseUrl(baseUrl: string): string {
-  return baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`
-}
-
-async function fetchJson(url: string): Promise<unknown> {
-  const response = await fetch(url, { cache: 'no-cache' })
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} fetching ${url}`)
-  }
-  return response.json()
-}
-
-export async function loadPublicBundle(baseUrl: string): Promise<PublicBundle> {
-  const base = normalizeBaseUrl(baseUrl)
-  const [manifest, benches, subjects, runs, scores] = await Promise.all([
-    fetchJson(`${base}manifest.json`),
-    fetchJson(`${base}benches.json`),
-    fetchJson(`${base}subjects.json`),
-    fetchJson(`${base}runs.json`),
-    fetchJson(`${base}scores.json`),
-  ])
-  return parsePublicBundle({ manifest, benches, subjects, runs, scores })
-}
-
-function wilsonCi(passed: number, total: number): [number, number] {
-  if (total <= 0) return [0, 1]
-  const z = 1.96
-  const phat = passed / total
-  const denom = 1 + (z * z) / total
-  const centre = phat + (z * z) / (2 * total)
-  const margin = z * Math.sqrt((phat * (1 - phat) + (z * z) / (4 * total)) / total)
-  return [
-    Math.max(0, (centre - margin) / denom),
-    Math.min(1, (centre + margin) / denom),
-  ]
-}
-
 function benchDisplayName(bench: JsonObject | undefined, fallback: string): string {
   return stringOrNull(bench?.display_name) ?? fallback
 }
@@ -393,12 +343,6 @@ function statusCounts(aggregate: JsonObject): Record<string, number> {
     infra_error: infra,
     verify_error: error,
   }
-}
-
-function rateDenominator(aggregate: JsonObject): number {
-  const pass = nonNegativeInt(aggregate.n_pass) ?? 0
-  const fail = nonNegativeInt(aggregate.n_fail) ?? 0
-  return pass + fail
 }
 
 function nanoUsdPerSolved(cost: JsonObject, passed: number): number | undefined {
@@ -549,7 +493,6 @@ export function projectScorecardRowsFromPublicBundle(
     const headline = finiteNumberOrNull(aggregate.pass_rate)
     if (nPassed === null || nTasks === null || headline === null) return []
 
-    const denominator = rateDenominator(aggregate) || nTasks
     const benchId = benchVersion(bench, benchDigest)
     const backend = stringOrNull(comparisonKey.backend) ?? stringOrNull(subject?.backend)
     const runPartial = boolOrNull(run?.partial)
@@ -562,15 +505,16 @@ export function projectScorecardRowsFromPublicBundle(
     return [{
       model: stringOrNull(comparisonKey.model) ?? subjectDisplay(subject, comparisonKey, run),
       cell: stringOrNull(subject?.display_slug) ?? undefined,
-      exam_cell: metadata.exam_cell,
       model_released: metadata.model_released,
+      model_released_kind: metadata.model_released_kind,
+      model_released_source: metadata.model_released_source,
+      answer_copy_check: metadata.answer_copy_check,
       display: subjectDisplay(subject, comparisonKey, run),
       source: `public-bundle:${benchId}`,
       owner: metadata.owner,
       profile: subjectProfile(subject, comparisonKey),
       machine: metadata.machine,
       serving_backfilled: metadata.serving_backfilled === true ? true : undefined,
-      bench_machine: metadata.bench_machine,
       publisher: metadata.publisher,
       operator: metadata.operator,
       harness: stringOrNull(comparisonKey.harness) ?? stringOrNull(subject?.harness) ?? undefined,
@@ -585,9 +529,6 @@ export function projectScorecardRowsFromPublicBundle(
       n_exam: nonNegativeInt(bench?.task_count) ?? nTasks,
       owed: Math.max(0, (nonNegativeInt(bench?.task_count) ?? nTasks) - nTasks),
       headline,
-      headline_ci: wilsonCi(nPassed, denominator),
-      capability_est: headline,
-      capability_est_ci: wilsonCi(nPassed, denominator),
       integrity: (nonNegativeInt(aggregate.n_infra_error) ?? 0) > 0 ? 'infra-suspect' : 'ok',
       status_counts: statusCounts(aggregate),
       status_denominator: nTasks,
@@ -629,217 +570,6 @@ export function projectScorecardRowsFromPublicBundle(
   })
 }
 
-export function projectSharedCellsFromScorecardRows(cells: SweCell[]): SharedSweCell[] {
-  return cells.map((cell): SharedSweCell => ({
-    model: cell.model,
-    owner: cell.owner,
-    harness: cell.harness,
-    machine: cell.machine,
-    serving_backfilled: cell.serving_backfilled,
-    bench_machine: cell.bench_machine,
-    profile: cell.profile,
-    n_graded: cell.n_graded,
-    n_passed: cell.n_passed,
-    headline: cell.headline,
-    headline_ci: cell.headline_ci,
-    capability_est: cell.capability_est,
-    capability_est_ci: cell.capability_est_ci,
-    comparable: cell.comparable,
-    suspect_error_count: cell.suspect_error_count,
-    suspect_error_rate: cell.suspect_error_rate,
-    integrity: cell.integrity,
-    status_counts: cell.status_counts,
-    status_denominator: cell.status_denominator,
-  }))
-}
-
-/** plan 053: exam size SSOT from feed meta (never invent from max cell n). */
-function examSizeFromMeta(meta: SweMeta | null, cells: SweCell[] = []): {
-  nExam: number
-  comparableMin: number | undefined
-} {
-  const nExam =
-    nonNegativeInt(meta?.n_exam)
-    ?? nonNegativeInt(meta?.current_exam_n_tasks)
-    ?? nonNegativeInt(meta?.n_canon)
-    ?? nonNegativeInt(cells[0]?.n_exam)
-    ?? nonNegativeInt(cells[0]?.n_canon)
-    ?? 0
-  const comparableMin =
-    nonNegativeInt(meta?.comparable_min)
-    ?? (nExam > 0 ? Math.max(1, Math.round(0.9 * nExam)) : undefined)
-  return { nExam, comparableMin }
-}
-
-export function projectNormIndexFromScorecardRows(cells: SweCell[], meta: SweMeta | null): NormIndex | null {
-  if (!cells.length) return null
-  const current = meta?.current_exam ?? cells[0]?.canonical_version ?? 'public-bundle'
-  const { nExam, comparableMin } = examSizeFromMeta(meta, cells)
-  const currentTaskCount = nExam
-  return {
-    cells: cells.map((cell) => {
-      const passRate = finiteNumberOrNull(cell.headline) ?? 0
-      const ci = cell.headline_ci ?? wilsonCi(cell.n_passed ?? 0, cell.n_graded ?? 0)
-      const nGraded = cell.n_graded ?? 0
-      const nCanon = cell.n_exam ?? cell.n_canon ?? currentTaskCount
-      return {
-        model: cell.model,
-        source: cell.source ?? 'public-bundle',
-        n_passed: cell.n_passed ?? 0,
-        n_graded: nGraded,
-        n_on_set: nGraded,
-        comparable: cell.comparable,
-        coverage: nCanon ? nGraded / nCanon : undefined,
-        pass_rate: passRate,
-        ci,
-        publisher: cell.publisher,
-        operator: cell.operator,
-        harness: cell.harness,
-        access_label: cell.access_label,
-        identity: cell.identity,
-        tags: cell.tags,
-        display: cell.display,
-        cell: cell.cell,
-        owed: cell.owed,
-        n_exam: nCanon || null,
-        n_canon: nCanon || null,
-      }
-    }),
-    n_tasks: currentTaskCount,
-    task_set: current,
-    version_aware: true,
-    current_exam: current,
-    n_exam: currentTaskCount || undefined,
-    n_canon: currentTaskCount || undefined,
-    comparable_min: comparableMin,
-  }
-}
-
-export function projectCompIndexFromScorecardRows(cells: SweCell[], meta: SweMeta | null): CompIndex | null {
-  if (!cells.length) return null
-  const { nExam, comparableMin } = examSizeFromMeta(meta, cells)
-  return {
-    exam: meta?.current_exam_label ?? meta?.current_exam ?? cells[0]?.canonical_version ?? undefined,
-    n_exam: nExam || undefined,
-    n_canon: nExam || undefined,
-    comparable_min: comparableMin,
-    cells: cells.map((cell) => {
-      const acc = finiteNumberOrNull(cell.headline) ?? 0
-      const ci = cell.headline_ci ?? wilsonCi(cell.n_passed ?? 0, cell.n_graded ?? 0)
-      return {
-        model: cell.model,
-        publisher: cell.publisher,
-        operator: cell.operator,
-        harness: cell.harness,
-        access_label: cell.access_label,
-        machine: cell.machine,
-        serving_backfilled: cell.serving_backfilled,
-        bench_machine: cell.bench_machine,
-        provenance: cell.provenance,
-        cell: cell.cell ?? cell.profile ?? cell.model,
-        source: cell.source ?? 'public-bundle',
-        comparable: cell.comparable,
-        acc,
-        ci_lo: ci[0],
-        ci_hi: ci[1],
-        passed: cell.n_passed ?? 0,
-        n: cell.n_graded ?? 0,
-        n_exam: cell.n_exam ?? cell.n_canon ?? (nExam || null),
-        n_canon: cell.n_canon ?? cell.n_exam ?? (nExam || null),
-        owed: cell.owed,
-        sec_per_solved: cell.sec_per_solved,
-        sec_per_solved_all: cell.sec_per_solved_all ?? cell.sec_per_solved,
-        solved_per_hour: cell.solved_per_hour,
-        tok_per_solved: cell.tok_per_solved,
-        agentic_tok_s: cell.agentic_tok_s,
-        med_wall: cell.med_wall,
-        med_wall_pass: cell.med_wall_pass,
-        mean_wall_pass: cell.mean_wall_pass,
-        solved_per_hour_pass: cell.solved_per_hour_pass,
-        fail_wall_share: cell.fail_wall_share,
-        maxstep_fail_n: cell.maxstep_fail_n,
-        maxstep_fail_wall_share: cell.maxstep_fail_wall_share,
-        speed_credibility: cell.speed_credibility,
-        cost_per_solved: cell.usd_per_solved,
-        price_known: cell.price_known,
-        identity: cell.identity,
-        tags: cell.tags,
-        display: cell.display,
-        integrity: cell.integrity,
-        status_counts: cell.status_counts,
-        status_denominator: cell.status_denominator,
-        suspect_error_count: cell.suspect_error_count,
-        suspect_error_rate: cell.suspect_error_rate,
-        agency: cell.agency,
-      }
-    }),
-  }
-}
-
-export function projectDomainIndexFromPublicBundles(
-  bundles: PublicBundle[],
-  meta: SweMeta | null,
-  taskDomains: Record<string, string> = {},
-): DomainIndex | null {
-  const domains = new Set<string>()
-  const cells = bundles.flatMap((bundle) => {
-    const runsById = new Map<string, JsonObject>()
-    for (const run of bundle.runs) {
-      const runId = stringOrNull(run.run_id)
-      if (runId) runsById.set(runId, run)
-    }
-
-    const subjectsByDigest = new Map<string, JsonObject>()
-    for (const subject of bundle.subjects) {
-      const digest = stringOrNull(subject.subject_digest)
-      if (digest) subjectsByDigest.set(digest, subject)
-    }
-
-    return bundle.scores.flatMap((score) => {
-      const runId = stringOrNull(score.run_id)
-      const run = runId ? runsById.get(runId) : undefined
-      const subjectDigest = stringOrNull(run?.subject_digest)
-      const subject = subjectDigest
-        ? subjectsByDigest.get(subjectDigest)
-        : undefined
-      const comparisonKey = asObject(score.comparison_key)
-      const entries = Array.isArray(score.entries) ? score.entries.filter(isObject) : []
-      if (!entries.length) return []
-
-      const by_domain: DomainCell['by_domain'] = {}
-      for (const entry of entries) {
-        const taskId = stringOrNull(entry.task_id)
-        const domain = taskId && typeof taskDomains[taskId] === 'string' && taskDomains[taskId].trim()
-          ? taskDomains[taskId].trim()
-          : '_unknown'
-        domains.add(domain)
-        const stat = by_domain[domain] ?? { passed: 0, n: 0, acc: null }
-        stat.n += 1
-        if (stringOrNull(entry.verdict)?.toUpperCase() === 'PASS') stat.passed += 1
-        stat.acc = stat.n ? stat.passed / stat.n : null
-        by_domain[domain] = stat
-      }
-
-      const n = entries.length
-      const label = subjectDisplay(subject, comparisonKey, run)
-      return [{
-        cell: stringOrNull(subject?.display_slug) ?? label,
-        model: stringOrNull(comparisonKey.model) ?? label,
-        backend: stringOrNull(comparisonKey.backend) ?? stringOrNull(subject?.backend),
-        n,
-        by_domain,
-      }]
-    })
-  })
-  if (!cells.length) return null
-  return {
-    exam: meta?.current_exam ?? undefined,
-    comparable_min: meta?.comparable_min,
-    domains: Array.from(domains).sort(),
-    cells,
-  }
-}
-
 function buildScorecardMeta(
   cells: SweCell[],
   bundles: PublicBundle[],
@@ -872,6 +602,8 @@ function buildScorecardMeta(
       comparable_min: comparableMin,
       version_aware: feedMeta.version_aware ?? true,
       exam_versions: versions,
+      edited_tests_rule: feedMeta.edited_tests_rule,
+      hand_judged_tasks: feedMeta.hand_judged_tasks,
     }
   }
 
@@ -937,6 +669,30 @@ function normalizeExamVersions(raw: unknown): ExamVersionInfo[] {
     .filter((v): v is ExamVersionInfo => v !== null)
 }
 
+/** What happens to a run that edited its tests: `{ en, zh }`. Optional; absent = nothing is shown. */
+function normalizeEditedTestsRule(raw: unknown): SweMeta['edited_tests_rule'] {
+  const rule = asObject(raw)
+  const en = stringOrNull(rule.en)
+  return en ? { en, zh: stringOrNull(rule.zh) ?? en } : undefined
+}
+
+/** Task verdicts given by a person. Optional. A task that is not in the hashed form is not named. */
+function normalizeHandJudged(raw: unknown): HandJudgedTask[] {
+  if (!Array.isArray(raw)) return []
+  return raw.filter(isObject).map((t): HandJudgedTask => {
+    const task = stringOrNull(t.task)
+    const reason = stringOrNull(t.reason_en)
+    return {
+      task: task && /^t-[0-9a-f]+$/.test(task) ? task : null,
+      model: stringOrNull(t.model),
+      verdict: t.verdict === 'PASS' || t.verdict === 'FAIL' ? t.verdict : null,
+      reason_en: reason,
+      reason_zh: stringOrNull(t.reason_zh) ?? reason,
+      date: stringOrNull(t.date),
+    }
+  })
+}
+
 function normalizeFeedEntries(raw: unknown): NormalizedPublicBundleFeed {
   const feed = asObject(raw)
   const bundles = Array.isArray(feed.bundles) ? feed.bundles : []
@@ -963,6 +719,8 @@ function normalizeFeedEntries(raw: unknown): NormalizedPublicBundleFeed {
       comparable_min: nonNegativeInt(feed.comparable_min) ?? undefined,
       version_aware: boolOrNull(feed.version_aware) ?? true,
       exam_versions: examVersions,
+      edited_tests_rule: normalizeEditedTestsRule(feed.edited_tests_rule),
+      hand_judged_tasks: normalizeHandJudged(feed.hand_judged_tasks),
     },
   }
 }
@@ -998,12 +756,13 @@ function normalizeHeadlineRange(raw: unknown): [number, number] | undefined {
 
 const PROVENANCE_KEYS = [
   'engine', 'engine_url', 'runtime_context',
-  'weight_format', 'weight_path', 'weight_source', 'weight_source_url',
+  'weight_format', 'weight_source', 'weight_source_url',
   'base_model', 'base_model_url',
   'publisher_url', 'operator_url', 'harness_url',
 ] as const satisfies readonly (keyof RowProvenance)[]
 
-/** The producer writes provenance as flat entry keys; gather the non-empty string ones. */
+/** The producer writes provenance as flat entry keys; gather the non-empty string ones.
+ * `weight_path` stays behind: a path on our machines means nothing to a reader. */
 function normalizeEntryProvenance(entry: JsonObject): RowProvenance | undefined {
   const out: RowProvenance = {}
   for (const key of PROVENANCE_KEYS) {
@@ -1019,6 +778,14 @@ function normalizeReleaseDate(raw: unknown): string | undefined {
   return text && /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(text) ? text : undefined
 }
 
+const RELEASE_KINDS = ['vendor', 'news', 'hf_created_at', 'repo_note'] as const satisfies readonly ReleaseKind[]
+const COPY_CHECKS = ['checked', 'not_checked'] as const
+
+const httpsUrl = (raw: unknown): string | undefined => {
+  const text = stringOrNull(raw)
+  return text && /^https:\/\/\S+$/.test(text) ? text : undefined
+}
+
 function normalizeFeedEntry(raw: unknown): PublicBundleFeedEntry | null {
   const entry = asObject(raw)
   const base = stringOrNull(entry.base_url)
@@ -1032,9 +799,10 @@ function normalizeFeedEntry(raw: unknown): PublicBundleFeedEntry | null {
     machine: stringOrNull(entry.machine) ?? undefined,
     // Only a real `true` counts: "true" / 1 / … are not the mark.
     serving_backfilled: boolOrNull(entry.serving_backfilled) === true ? true : undefined,
-    bench_machine: stringOrNull(entry.bench_machine) ?? undefined,
-    exam_cell: stringOrNull(entry.exam_cell) ?? undefined,
     model_released: normalizeReleaseDate(entry.model_released),
+    model_released_kind: RELEASE_KINDS.find((k) => k === entry.model_released_kind),
+    model_released_source: httpsUrl(entry.model_released_source),
+    answer_copy_check: COPY_CHECKS.find((k) => k === entry.answer_copy_check),
     publisher: stringOrNull(entry.publisher) ?? undefined,
     operator: stringOrNull(entry.operator) ?? undefined,
     access_label: stringOrNull(entry.access_label) ?? undefined,
@@ -1142,8 +910,7 @@ function normalizeFindings(raw: unknown): Finding[] {
       caveat_en: stringOrNull(f.caveat_en),
       conditions: stringOrNull(f.conditions),
       date: stringOrNull(f.date),
-      source: stringOrNull(f.source),
-      repro_en: stringOrNull(f.repro_en),
+        repro_en: stringOrNull(f.repro_en),
       evidence,
     }]
   })
@@ -1161,7 +928,6 @@ function normalizeDepthFindings(raw: unknown): DepthFinding[] {
     value: finiteNumberOrNull(d.value),
     date: stringOrNull(d.date),
     note: stringOrNull(d.note),
-    source: stringOrNull(d.source),
   }))
 }
 
@@ -1177,7 +943,6 @@ function normalizeSpecDecodeFindings(raw: unknown): SpecDecodeFinding[] {
     accept: stringOrNull(s.accept),
     verdict: stringOrNull(s.verdict),
     note: stringOrNull(s.note),
-    source: stringOrNull(s.source),
   }))
 }
 
@@ -1193,7 +958,6 @@ function normalizeConcurrencyRecords(raw: unknown): ConcurrencyRecord[] {
     per_stream_tok_s: finiteNumberOrNull(r.per_stream_tok_s),
     ttft_ms: finiteNumberOrNull(r.ttft_ms),
     date: stringOrNull(r.date),
-    source_sha16: stringOrNull(r.source_sha16),
   }))
 }
 
@@ -1292,10 +1056,6 @@ export async function loadPublicBundleDashboardFeed(
       loaded: false,
       generatedAt: null,
       records: [],
-      sharedCells: [],
-      norm: null,
-      comp: null,
-      domainIndex: null,
       taskDomains: {},
       ...emptySections,
     }
@@ -1323,10 +1083,6 @@ export async function loadPublicBundleDashboardFeed(
       loaded: true,
       generatedAt: feed.generatedAt,
       records: snapshotSpeedRecords,
-      sharedCells: [],
-      norm: null,
-      comp: null,
-      domainIndex: null,
       taskDomains: normalizeTaskDomains(snapshot.task_domains),
       ...sections,
     }
@@ -1362,22 +1118,7 @@ export async function loadPublicBundleDashboardFeed(
     loaded: true,
     generatedAt: feed.generatedAt,
     records: snapshotSpeedRecords,
-    sharedCells: projectSharedCellsFromScorecardRows(cells),
-    norm: projectNormIndexFromScorecardRows(cells, meta),
-    comp: projectCompIndexFromScorecardRows(cells, meta),
-    domainIndex: projectDomainIndexFromPublicBundles(bundles, meta, taskDomains),
     taskDomains,
     ...sections,
-  }
-}
-
-export async function loadPublicBundleScorecardFeed(
-  feedUrl = './public-bundles/index.json',
-): Promise<PublicBundleScorecardProjection> {
-  const projection = await loadPublicBundleDashboardFeed(feedUrl)
-  return {
-    cells: projection.cells,
-    meta: projection.meta,
-    loaded: projection.loaded,
   }
 }

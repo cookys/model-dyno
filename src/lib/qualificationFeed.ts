@@ -1,15 +1,7 @@
-// Plan 065 — autopilot qualification feed (public side payload, fixed URL).
-//
-// The feed is autopilot's own `official-qualification-defaults` artifact re-published from the
-// maintainer's ledger, with additive `seat.effort` / `feed` / `board` blocks. This module is
-// dependency-free on purpose: the node:test suite transpiles and runs it against a fixture.
-//
-// Semantics the page must not contradict (they are autopilot's rules, carried in the feed):
-//   * a licence is not a score — it says whether one exact seat (engine × runner × effort)
-//     may take a role, decided on a synthetic trap corpus with zero-tolerance thresholds;
-//   * no calendar expiry — withdrawal comes from strikes, a model_version change, or a new
-//     corpus / prompt contract;
-//   * harness_version / runner_version are ENVIRONMENT: recorded and displayed, never gating.
+/**
+ * The role-exam feed: which model, run in which client at which effort, may take which role.
+ * Published by the autopilot project from its own records; read here and shown, never judged.
+ */
 
 /** Accepted feed schemas. v2 is the v1 document with only the `schema` string changed
  * (producer contract) — both are accepted; anything else is refused. */
@@ -65,9 +57,10 @@ export interface QualificationEntry {
   administration: QualificationAdministration
   quality: Record<string, unknown> | null
   capability_score: number | null
+  /** The same exam given more than once: checks passed per run. */
+  repeats: Array<{ passed: number; total: number }>
   feed: {
     owner: string
-    origin_host: string | null
     record_id: string | null
     legacy: boolean
     evidence_url: string | null
@@ -85,7 +78,6 @@ export interface QualificationStrike {
   class: string | null
   cause_class: string | null
   detector_id: string | null
-  receipt_ref: string | null
 }
 
 export interface QualificationFeed {
@@ -149,6 +141,15 @@ function sanitizeBoard(raw: unknown): QualificationBoard | null {
   }
 }
 
+function repeatsOf(raw: unknown): QualificationEntry['repeats'] {
+  if (!Array.isArray(raw)) return []
+  return raw.map((run) => {
+    const trials = obj(run).per_trial
+    const sum = (key: string) => (Array.isArray(trials) ? trials : []).reduce((n: number, t) => n + (int(obj(t)[key]) ?? 0), 0)
+    return { passed: sum('cases_passed'), total: sum('cases_total') }
+  }).filter((r) => r.total > 0)
+}
+
 export function sanitizeQualificationEntry(raw: unknown): QualificationEntry | null {
   const e = obj(raw)
   const role = str(e.role)
@@ -175,9 +176,9 @@ export function sanitizeQualificationEntry(raw: unknown): QualificationEntry | n
     },
     quality: Object.keys(obj(e.quality)).length ? obj(e.quality) : null,
     capability_score: num(e.capability_score),
+    repeats: repeatsOf(obj(e.row).administrations),
     feed: {
       owner: str(f.owner) ?? '',
-      origin_host: str(f.origin_host),
       record_id: str(f.record_id),
       legacy: f.legacy === true,
       evidence_url: str(f.evidence_url),
@@ -202,7 +203,6 @@ function sanitizeStrike(raw: unknown): QualificationStrike | null {
     class: str(s.class),
     cause_class: str(s.cause_class),
     detector_id: str(s.detector_id),
-    receipt_ref: str(s.receipt_ref),
   }
 }
 
@@ -243,7 +243,7 @@ export function sanitizeQualificationFeed(raw: unknown): QualificationFeed | nul
   }
 }
 
-/** The exact command an autopilot user runs to adopt one entry (autopilot ≥ the `--from` release). */
+/** The command an autopilot user runs, in autopilot, to take over one result. */
 export function adoptCommand(feed: Pick<QualificationFeed, 'feed_url'>, entry: QualificationEntry): string {
   const from = feed.feed_url ?? QUALIFICATION_FEED_URL
   const parts = [
@@ -256,18 +256,12 @@ export function adoptCommand(feed: Pick<QualificationFeed, 'feed_url'>, entry: Q
   return parts.join(' ')
 }
 
-/** Strikes that name an entry's EXACT seat (engine × runner × role × effort) — a strike recorded
- * against effort=high must never attach to the low-tier row, and a legacy (effort=null) strike
- * attaches only to a legacy (effort=null) entry, never to "every effort tier of this engine". */
+/** A strike belongs to exactly one engine, client, role and effort; it never spreads to a sibling. */
 export function strikesForEntry(feed: Pick<QualificationFeed, 'strikes'>, entry: QualificationEntry): QualificationStrike[] {
   return feed.strikes.filter(
     (s) => s.engine === entry.seat.engine && s.runner === entry.seat.runner && s.role === entry.role
       && s.effort === entry.seat.effort,
   )
-}
-
-export function formatPermille(p: number | null): string {
-  return p === null ? '—' : `${(p / 10).toFixed(0)}%`
 }
 
 /** 404 → null (feed not published); any other failure throws so the caller can show it. */

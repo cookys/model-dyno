@@ -145,8 +145,9 @@ export function placeLabels(
       // A name on a line must also keep clear of other marks, or it reads as theirs.
       const near = p.lead ? 15 : 6
       const covered = marks.filter((k) => k.id !== m.id && hits(rect, { l: k.x - 6, r: k.x + 6, t: k.y - near, b: k.y + near })).length
-      const crossed = steps.filter((step) => hits(rect, step)).length
-      const cost = covered * 10 + crossed * 9 + i
+      // A line along a name strikes it out; one across it can be read past.
+      const crossed = steps.filter((step) => hits(rect, step)).reduce((n, step) => n + (step.r - step.l > step.b - step.t ? 30 : 9), 0)
+      const cost = covered * 10 + crossed + i
       if (!best || cost < best.cost) best = { cost, label: { id: m.id, text: m.text, ...p }, rect }
     }
     if (best && (m.must || best.cost < (box.r - box.l < 340 ? 9 : 20))) {

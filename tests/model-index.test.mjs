@@ -5,12 +5,13 @@ import test from 'node:test'
 
 import { compareRows, sharedTaskIds } from '../src/lib/modelCompare.ts'
 import {
-  NO_FILTER, bestOf, buildModelIndex, buildPlot, leadersByPass, representativeRow, selectRows, sortRows, weightsSource,
+  NO_FILTER, bestOf, buildModelIndex, buildPlot, findModel, leadersByPass, representativeRow, selectRows, sortRows, weightsSource,
 } from '../src/lib/modelIndex.ts'
 import {
   DEFAULT_STATE, listLines, parseState, pickedFor, rowOfPicked, stateToQuery, togglePicked, visibleColumns,
-} from '../src/lib/nextState.ts'
+} from '../src/lib/pageState.ts'
 import { loadPublicBundleDashboardFeed } from '../src/lib/publicBundle.ts'
+import { loadTests, shortTests } from '../src/lib/speed.ts'
 
 const root = new URL('..', import.meta.url).pathname
 
@@ -131,13 +132,23 @@ test('results are compared on the tasks they share; without any, nobody wins', (
     run('alpha-1', 30), run('beta-2', 29, { graded: 31 }), run('gamma-3', 34, { exam: 'exam-1', tasks: OTHER_TASKS }),
   )
   const [alpha, beta, gamma] = ['alpha-1', 'beta-2', 'gamma-3'].map((id) => rowFor(index, id))
-  assert.equal(sharedTaskIds([alpha, beta]).length, 31)
+  assert.equal(sharedTaskIds([alpha.result, beta.result]).length, 31)
   assert.deepEqual(compareRows([alpha, beta], {}).sharedSolved, [30, 29])
 
   const apart = compareRows([alpha, gamma], {})
   assert.equal(apart.sharedTasks, 0)
   assert.deepEqual(apart.rows.find((r) => r.id === 'pass').cells.map((c) => c.mark), [null, null])
   assert.deepEqual(apart.warnings[0], { type: 'noSharedTasks', columns: [1] })
+})
+
+test('a result whose log could not be checked says so in a comparison; without the field nothing is said', () => {
+  const warned = (...cells) => {
+    const index = indexOf(...cells)
+    return compareRows([...index.byId.keys()].map((id) => rowFor(index, id)), {}).warnings.filter((w) => w.type === 'unchecked')
+  }
+  assert.deepEqual(warned(run('alpha-1', 30), run('beta-2', 29)), [])
+  assert.deepEqual(warned(run('alpha-1', 30, { answer_copy_check: 'checked' }), run('beta-2', 29, { answer_copy_check: 'not_checked' })),
+    [{ type: 'unchecked', columns: [1] }])
 })
 
 test('a release date is read when the feed has one, and its column then appears', () => {
@@ -198,6 +209,16 @@ globalThis.fetch = async (url) => {
   return { ok: true, status: 200, headers: new Headers({ 'content-type': 'application/json' }), text: async () => body, json: async () => JSON.parse(body) }
 }
 
+test('the model an old address means is found by its checkpoint name, never a relative of it', () => {
+  const index = indexOf(run('alpha-1', 30), run('alpha-1-mini', 20), run('beta-2', 25))
+  const found = (raw) => findModel(index, raw)?.id ?? null
+  assert.equal(found('alpha-1'), 'alpha-1')
+  assert.equal(found('Alpha-1-NVFP4'), 'alpha-1')
+  assert.equal(found('alpha-1-mini-Q4_K_M'), 'alpha-1-mini')
+  assert.equal(found('alpha-10'), null)
+  assert.equal(found('alpha-1-abliterated'), null, 'changed weights are another model')
+})
+
 test('the published feed: every result is kept, every number is the feed number', async () => {
   const feed = await loadPublicBundleDashboardFeed()
   const index = buildModelIndex({
@@ -237,4 +258,14 @@ test('the published feed: every result is kept, every number is the feed number'
   const lines = listLines(sortRows(selectRows(index, NO_FILTER), DEFAULT_STATE.sort), null)
   assert.equal(lines.filter((l) => l.kind === 'model').length, index.models.length)
   assert.ok(lines.filter((l) => l.kind === 'split').length <= 1)
+
+  // Once a loader fault emptied the ranking while the page still looked complete.
+  assert.ok(lines.filter((l) => l.kind === 'model' && l.row.standing === 'ranked').length >= 50, 'the ranking lost its models')
+
+  // The speed page is empty when these blocks are not read.
+  const load = loadTests(feed.concurrencyRecords, index, feed.machines)
+  const short = shortTests(feed.records, index, feed.machines)
+  assert.ok(load.length >= 2 && load.every((m) => m.rows.length))
+  assert.ok(short.length >= 2 && short.every((m) => m.rows.length))
+  assert.equal(new Set(load.map((m) => `${m.name} ${m.os}`)).size, load.length, 'one machine under two headings')
 })

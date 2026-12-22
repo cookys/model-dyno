@@ -1,4 +1,4 @@
-/** Number formats of the /next pages. `null` stays null: the page prints its "not recorded" words, never 0. */
+/** Number formats. `null` stays null: the page prints its "not recorded" words, never 0. */
 
 import type { MeasureId } from './modelIndex'
 

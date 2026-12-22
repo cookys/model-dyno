@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
 import ts from 'typescript'
@@ -65,16 +65,8 @@ test('checked-in PublicBundle fixtures have exact files and pinned manifest hash
   }
 })
 
-test('PublicBundle projection builds scorecard rows without legacy INDEX fields', async () => {
-  const {
-    parsePublicBundle,
-    projectScorecardRowsFromPublicBundle,
-    projectSharedCellsFromScorecardRows,
-    projectNormIndexFromScorecardRows,
-    projectCompIndexFromScorecardRows,
-    projectDomainIndexFromPublicBundles,
-    PUBLIC_BUNDLE_SCHEMA_VERSIONS,
-  } =
+test('a bundle becomes one result, with what the bundle does not say left out', async () => {
+  const { parsePublicBundle, projectScorecardRowsFromPublicBundle, PUBLIC_BUNDLE_SCHEMA_VERSIONS } =
     await importTsModule('src/lib/publicBundle.ts')
 
   const bundleDir = join(fixtures, 'toy-v3')
@@ -102,181 +94,93 @@ test('PublicBundle projection builds scorecard rows without legacy INDEX fields'
   assert.equal(rows[0].price_known, true)
   assert.equal(rows[0].usd_per_solved, 0)
   assert.equal(rows[0].tok_per_solved, undefined) // plan 051: zero output → — not 0
-  assert.ok(Array.isArray(rows[0].headline_ci))
-  assert.equal(rows[0].headline_ci.length, 2)
   assert.equal(rows[0].machine, undefined)
   assert.equal(rows[0].owner, undefined)
-
-  const meta = {
-    current_exam: 'toy-bench',
-    current_exam_label: 'Toy Bench',
-    current_exam_name: 'Toy Bench',
-    current_exam_n_tasks: 1,
-    n_canon: 1,
-    comparable_min: 1,
-    version_aware: true,
-    exam_versions: [{ version: 'toy-bench', label: 'Toy Bench', name: 'Toy Bench', date: null, note: null, n_tasks: 1, current: true }],
-  }
-  const shared = projectSharedCellsFromScorecardRows(rows)
-  const norm = projectNormIndexFromScorecardRows(rows, meta)
-  const comp = projectCompIndexFromScorecardRows(rows, meta)
-  const domain = projectDomainIndexFromPublicBundles([bundle], meta, { hello: 'toy-domain' })
-
-  assert.equal(shared.length, 1)
-  assert.equal(shared[0].model, 'dummy')
-  assert.equal(norm.task_set, 'toy-bench')
-  assert.equal(norm.cells[0].pass_rate, 1)
-  assert.equal(comp.exam, 'Toy Bench')
-  assert.equal(comp.cells[0].acc, 1)
-  assert.equal(comp.cells[0].cost_per_solved, 0)
-  assert.deepEqual(domain.domains, ['toy-domain'])
-  assert.equal(domain.cells[0].by_domain['toy-domain'].passed, 1)
-  assert.equal(domain.cells[0].by_domain['toy-domain'].n, 1)
 })
 
-test('browser dashboard hydrates PublicBundle data from one materialized request', async () => {
+/** The loader with a made-up snapshot in place of the published one. */
+async function load(entries, { feed = {}, body } = {}) {
   const { loadPublicBundleDashboardFeed } = await importTsModule('src/lib/publicBundle.ts')
-  const bundleDir = join(fixtures, 'toy-v3')
-  const bundle = Object.fromEntries(exactBundleFiles.map((file) => [
-    file.replace('.json', ''),
-    JSON.parse(readFileSync(join(bundleDir, file), 'utf8')),
-  ]))
-  const entry = {
-    id: 'toy-bench',
-    base_url: './public-bundles/toy-v3/',
-    current: true,
-    label: 'dummy',
-  }
   const snapshot = {
     schema_version: 'dashboard_public_bundle_snapshot.v1',
     feed: {
-      current_exam: 'toy-bench',
-      current_exam_label: 'Toy Bench',
-      current_exam_n_tasks: 1,
-      n_canon: 1,
-      comparable_min: 1,
-      version_aware: true,
-      bundles: [entry],
+      current_exam: 'toy-bench', current_exam_label: 'Toy Bench', current_exam_n_tasks: 1,
+      n_canon: 1, comparable_min: 1, version_aware: true, bundles: entries,
+      exam_versions: [{ version: 'toy-bench', label: 'Toy Bench v1', n_tasks: 1, current: true }], ...feed,
     },
     task_domains: { hello: 'toy-domain' },
-    bundles: [{ entry, bundle }],
+    bundles: entries.map((entry) => ({ entry, bundle: toyBundle() })),
   }
-
-  const originalFetch = globalThis.fetch
+  const original = globalThis.fetch
   let requests = 0
   globalThis.fetch = async () => {
     requests += 1
-    const body = JSON.stringify(snapshot)
     return {
-      ok: true,
-      status: 200,
-      headers: { get: (k) => (k === 'content-type' ? 'application/json' : null) },
-      text: async () => body,
-      json: async () => snapshot,
+      ok: true, status: 200, headers: { get: () => (body ? 'text/html' : 'application/json') },
+      text: async () => body ?? JSON.stringify(snapshot),
     }
   }
   try {
-    const projection = await loadPublicBundleDashboardFeed('./snapshot.json')
-    assert.equal(requests, 1)
-    assert.equal(projection.loaded, true)
-    assert.equal(projection.cells.length, 1)
-    assert.equal(projection.domainIndex.cells[0].by_domain['toy-domain'].passed, 1)
+    return { ...await loadPublicBundleDashboardFeed('./snapshot.json'), requests }
   } finally {
-    globalThis.fetch = originalFetch
+    globalThis.fetch = original
   }
+}
+const toyBundle = () => Object.fromEntries(exactBundleFiles.map((file) => [
+  file.replace('.json', ''), JSON.parse(readFileSync(join(fixtures, 'toy-v3', file), 'utf8')),
+]))
+const ENTRY = { id: 'toy-bench', base_url: './public-bundles/toy-v3/', current: true, label: 'dummy' }
+
+test('the page reads one file', async () => {
+  const feed = await load([ENTRY])
+  assert.equal(feed.requests, 1)
+  assert.equal(feed.loaded, true)
+  assert.equal(feed.cells.length, 1)
+  assert.deepEqual(feed.taskDomains, { hello: 'toy-domain' })
 })
 
-test('dashboard store loads PublicBundle directly and does not request retired *-INDEX.json on public Pages', () => {
-  const store = readFileSync(join(root, 'src/lib/store.ts'), 'utf8')
-  const scorecard = readFileSync(join(root, 'src/views/SweScorecard.vue'), 'utf8')
-  const examBar = readFileSync(join(root, 'src/components/ExamVersionBar.vue'), 'utf8')
-  const loader = readFileSync(join(root, 'src/lib/publicBundle.ts'), 'utf8')
-  const ignore = readFileSync(join(root, '.gitignore'), 'utf8')
-
-  assert.match(store, /import \{\s*\n?\s*loadPublicBundleDashboardFeed,?[\s\S]{0,400}?\} from '\.\/publicBundle'/)
-  assert.match(store, /const publicDashboard = await loadPublicBundleDashboardFeed\(\)/)
-  // Public Pages is PublicBundle-only: fleet-private *-INDEX.json files are
-  // retired from public deploys and must not be fetched (avoids two 404s on load).
-  assert.match(store, /speedComp\.value = publicDashboard\.comp \?\? null/)
-  assert.match(store, /speedRecords\.value = publicDashboard\.records/)
-  assert.match(store, /PublicBundle dashboard snapshot missing/)
-  assert.match(store, /export const dashboardRecords = computed/)
-  assert.match(store, /export const dashboardComp = computed/)
-  assert.match(store, /export const dashboardSpeedComp = computed/)
-  assert.match(store, /export const speedLoading = ref<boolean>\(true\)/)
-  assert.match(store, /export const dashboardDomainIndex = computed/)
-  assert.doesNotMatch(store, /fetchDashboardJson|'\.\/INDEX\.json'|'\.\/COMP-INDEX\.json'/)
-  assert.doesNotMatch(store, /SWE-INDEX|SWE-SHARED-INDEX|NORM-INDEX|DOMAIN-INDEX/)
-  assert.doesNotMatch(store, /publicBundleFeedLoaded\.value \?/)
-  assert.match(loader, /snapshotUrl = '\.\/public-bundles\/dashboard-snapshot\.json'/)
-  assert.match(loader, /dashboard_public_bundle_snapshot\.v1/)
-  assert.match(loader, /task_domains_url/)
-  const publicPath = readFileSync(join(root, 'src/lib/publicBundle.ts'), 'utf8')
-  assert.match(publicPath, /server returned HTML/)
-  assert.match(publicPath, /build-dashboard\.py --no-build/)
-  // Private monorepo dev script checks local snapshot freshness; public mirror
-  // commits the feed and uses plain `vite` (see SOURCE_PROVENANCE.json).
-  if (!existsSync(join(root, 'SOURCE_PROVENANCE.json'))) {
-    assert.match(readFileSync(join(root, 'package.json'), 'utf8'), /check-dashboard-data/)
-  }
-  // Private monorepo regenerates public-bundles/ and gitignores it. Public
-  // model-dyno commits the cleared feed (SOURCE_PROVENANCE marks that layout).
-  if (existsSync(join(root, 'SOURCE_PROVENANCE.json'))) {
-    assert.ok(existsSync(join(root, 'public', 'public-bundles', 'index.json')))
-  } else {
-    assert.match(ignore, /public\/public-bundles\//)
-  }
-  assert.match(scorecard, /scorecardSweMeta/)
-  assert.match(examBar, /scorecardSweMeta/)
-  assert.doesNotMatch(loader, /SWE-INDEX|COMP-INDEX|NORM-INDEX|DOMAIN-INDEX|benchmarks\/|results\//)
-
-  for (const file of ['SpeedHeatmap.vue', 'SpeedLeaderboard.vue', 'SpeedContributors.vue', 'SpeedEfficiency.vue', 'SpeedCloud.vue']) {
-    assert.match(
-      readFileSync(join(root, 'src/views', file), 'utf8'),
-      /speedLoading as loading/,
-      `${file} must not wait for the SWE PublicBundle fan-out`,
-    )
-  }
+test('a server that answers with a page instead of data is an error, not an empty site', async () => {
+  await assert.rejects(load([ENTRY], { body: '<!doctype html><title>404</title>' }), /server returned HTML/)
 })
 
-test('production data routes read active dashboard projections, not legacy store refs directly', () => {
-  const expected = new Map([
-    ['src/views/SpeedHeatmap.vue', 'dashboardRecords'],
-    ['src/views/SpeedLeaderboard.vue', 'dashboardRecords'],
-    ['src/views/SpeedContributors.vue', 'dashboardRecords'],
-    ['src/views/SpeedEfficiency.vue', 'dashboardSpeedComp'],
-    ['src/views/SpeedCloud.vue', 'dashboardSpeedComp'],
-    ['src/views/SweShared.vue', 'dashboardSharedCells'],
-    ['src/views/SweNorm.vue', 'dashboardNorm'],
-    ['src/views/SweComp.vue', 'dashboardComp'],
-    ['src/views/SweScorecard.vue', 'sweCellsByExam'],
-    ['src/views/SweByDomain.vue', 'dashboardDomainIndex'],
-    ['src/views/ExamHistory.vue', 'scorecardSweMeta'],
-    ['src/views/ModelDetail.vue', 'sweCellsByExam'],
-    ['src/views/OwnerDetail.vue', 'sweCellsByExam'],
+test('a machine filled in afterwards stays marked as such', async () => {
+  const { cells } = await load([
+    { ...ENTRY, machine: 'RTX Pro 6000 Blackwell', serving_backfilled: true },
+    { ...ENTRY, id: 'toy-bench-2', machine: 'RTX Pro 6000 Blackwell', serving_backfilled: 'true' },
+    { ...ENTRY, id: 'toy-bench-3' },
   ])
-  const forbiddenLegacyImport = /import \{[^}]*\b(records|comp|norm|sharedCells|domainIndex|sweCells|sweMeta)\b[^}]*\} from '@\/lib\/store'/
-
-  for (const [file, symbol] of expected) {
-    const source = readFileSync(join(root, file), 'utf8')
-    assert.match(source, new RegExp(`\\b${symbol}\\b`), `${file} active projection`)
-    assert.doesNotMatch(source, forbiddenLegacyImport, `${file} legacy direct import`)
-  }
+  assert.deepEqual(cells.map((c) => c.serving_backfilled), [true, undefined, undefined], 'only a real true counts')
 })
 
-test('compatibility fallback banner is removed after PublicBundle cutover', () => {
-  const app = readFileSync(join(root, 'src/App.vue'), 'utf8')
-  const store = readFileSync(join(root, 'src/lib/store.ts'), 'utf8')
-  const i18n = readFileSync(join(root, 'src/lib/i18n.ts'), 'utf8')
-
-  assert.match(store, /export const compatibilityFallbackActive = computed<boolean>\(\(\) => false\)/)
-  assert.doesNotMatch(app, /compatibilityFallbackActive/)
-  assert.doesNotMatch(app, /compat\.banner\./)
-  assert.doesNotMatch(i18n, /compat\.banner\./)
-  assert.doesNotMatch(app, /error\.loadIndex/)
-  assert.doesNotMatch(i18n, /SWE-INDEX|SWE-SHARED-INDEX|NORM-INDEX|Could not load INDEX|無法載入 INDEX/)
+test('where the weights came from is read; where they lie on our disks is not', async () => {
+  const { cells } = await load([{
+    ...ENTRY, weight_source: 'someone/Some-Model', weight_source_url: 'https://example.org/m', weight_path: '/data/models/Some-Model',
+  }])
+  assert.deepEqual(cells[0].provenance, { weight_source: 'someone/Some-Model', weight_source_url: 'https://example.org/m' })
 })
 
+test('fields the feed may carry later are read when present and absent otherwise', async () => {
+  const plain = await load([ENTRY])
+  assert.equal(plain.cells[0].answer_copy_check, undefined)
+  assert.equal(plain.meta.edited_tests_rule, undefined)
+  assert.deepEqual(plain.meta.hand_judged_tasks, [])
+
+  const full = await load([{ ...ENTRY, answer_copy_check: 'not_checked' }, { ...ENTRY, id: 'b', answer_copy_check: 'who knows' }], {
+    feed: {
+      edited_tests_rule: { en: 'Edited tests are put back.', zh: '改過的測試會還原。' },
+      hand_judged_tasks: [
+        { task: 't-0123456789ab', model: 'dummy', verdict: 'PASS', reason_en: 'why', date: '2026-12-20' },
+        { task: 'repo-name__some-task', model: 'dummy', verdict: 'maybe' },
+      ],
+    },
+  })
+  assert.deepEqual(full.cells.map((c) => c.answer_copy_check), ['not_checked', undefined])
+  assert.deepEqual(full.meta.edited_tests_rule, { en: 'Edited tests are put back.', zh: '改過的測試會還原。' })
+  assert.deepEqual(full.meta.hand_judged_tasks, [
+    { task: 't-0123456789ab', model: 'dummy', verdict: 'PASS', reason_en: 'why', reason_zh: 'why', date: '2026-12-20' },
+    { task: null, model: 'dummy', verdict: null, reason_en: null, reason_zh: null, date: null },
+  ], 'a task id in any other form is not passed on')
+})
 
 test('plan 051 golden vector: §2.3 formula contract on V4 score shape', async () => {
   // Inline a minimal V4 score → project via TypeScript transpile of publicBundle helpers.

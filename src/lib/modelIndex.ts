@@ -1,5 +1,5 @@
 /**
- * Model index: one typed record per model, for the /next pages.
+ * Model index: one typed record per model. Every page reads from it.
  *
  * Everything the pages show (best result, measures, ties, frontier, role standing) is
  * decided here, from the existing projection. A view formats; it never computes.
@@ -14,17 +14,15 @@
  *      the same run graded under another exam version may lend its speed (see `Reading.from`).
  */
 
-import type { ExamVersionInfo, SweCell, SweMeta } from './store'
+import type { ExamVersionInfo, HandJudgedTask, ReleaseKind, SweCell, SweMeta } from './store'
 import type { FleetMachine, RegistryModel, RunConfig } from './publicBundle'
-import type { QualificationEntry, QualificationFeed } from './qualificationFeed'
-import { examFreeCellKey } from './examSelect.ts'
-import { examSemver } from './examDisplay.ts'
+import type { QualificationFeed } from './qualificationFeed'
 import { cellAxesOf, isRankableCell, publisherOfRepo, registryModelForCell, wilsonLowOf } from './receipts.ts'
-import { machineForCell, weightsFitBudget } from './advisor.ts'
-import { machineVramGb } from './hardwareTiers.ts'
-import { ROLES, buildQualificationMatrix, scoreText, type MatrixRole } from './qualificationMatrix.ts'
+import { machineForCell, machineVramGb, weightsFitBudget } from './machines.ts'
+import { baseOf, modelIdentity, modelName } from './names.ts'
+import { ROLES, buildRoleExams, hasPass, standingsOf, type Role, type RoleExam, type RoleStanding, type RoleState } from './roles.ts'
 
-export { ROLES, type MatrixRole }
+export { ROLES, modelIdentity, modelName, type Role, type RoleExam, type RoleStanding, type RoleState }
 
 // ---------------------------------------------------------------------------
 // Types
@@ -67,8 +65,8 @@ export interface ExamInfo {
   date: string | null
   tasks: number | null
   relation: ExamRelation
-  /** How many of the current exam's tasks this version also has (from the graded tasks). */
-  sharedTasks: number
+  /** How many results were graded under this version. */
+  results: number
   /** Position in the feed's version list; higher is newer. */
   order: number
   /**
@@ -101,6 +99,8 @@ export interface ExamResult {
   runs: number | null
   range: [number, number] | null
   gate: string | null
+  /** Whether the log was searched for copied answers; null = the feed does not say. */
+  logCheck: 'checked' | 'not_checked' | null
   verdicts: Record<string, string>
   cell: SweCell
 }
@@ -132,6 +132,8 @@ export interface Setup {
   machine: string | null
   machineNote: MachineNote
   machineGb: number | null
+  /** The machine was worked out afterwards from other records, not written down during the run. */
+  machineBackfilled: boolean
   /** Cloud: the machine that ran the test client. Evidence only, it did not run the model. */
   clientMachine: string | null
   /** Cloud: who served the model. */
@@ -151,33 +153,8 @@ export interface Setup {
   apart: string[]
   /** Set when nothing on record differs from a sibling: it is the same setup run again. */
   repeat: { n: number; of: number } | null
-  recipe: Recipe | null
-}
-
-export interface Recipe {
-  config: string
-  command: string
-}
-
-export type RoleState = 'passed' | 'failed' | 'untested'
-
-export interface RoleSeat {
-  runner: string
-  effort: string | null
-  state: Exclude<RoleState, 'untested'>
-  date: string | null
-  score: string
-  evidenceUrl: string | null
-  recordId: string | null
-  legacy: boolean
-  struck: boolean
-  attempts: number
-}
-
-export interface RoleStanding {
-  role: MatrixRole
-  state: RoleState
-  seats: RoleSeat[]
+  /** The settings the model was launched with, when they are on record. */
+  launch: RunConfig | null
 }
 
 /** Why a model is, or is not, in the ranking. */
@@ -192,10 +169,17 @@ export interface ModelRecord {
   openWeights: true | null
   licence: string | null
   released: string | null
+  /** Where the date comes from, and a link to it. */
+  releasedKind: ReleaseKind | null
+  releasedSource: string | null
+  /** Newest coding test. */
   lastTested: string | null
   setups: Setup[]
   roles: RoleStanding[]
   rolesPassed: number
+  /** Models with the same origin: versions of one family, and weights made from another model's. */
+  family: string | null
+  base: string | null
   search: string
 }
 
@@ -216,8 +200,37 @@ export interface ModelIndex {
   current: ExamInfo | null
   taskDomains: Record<string, string>
   generatedAt: string | null
-  /** Role-exam seats whose model has no coding result on this site. */
-  seatsWithoutModel: string[]
+  /** Every model that took a role exam, most passes first. */
+  roleRows: RoleRow[]
+  /** What happens to a run that edited its tests, in both languages; null = not in the feed. */
+  editedTestsRule: { en: string; zh: string } | null
+  handJudged: HandJudgedTask[]
+}
+
+export interface RoleRow {
+  id: string
+  name: string
+  /** null: this model has role exams but no coding result. */
+  model: ModelRecord | null
+  roles: RoleStanding[]
+  passed: number
+  failed: number
+}
+
+/**
+ * The model an old address or a record means. They named the checkpoint, so the model is the
+ * longest name it starts with, and never a base model for weights that were changed.
+ */
+export function findModel(index: ModelIndex, raw: string): ModelRecord | null {
+  const { id } = modelIdentity(raw)
+  const exact = index.byId.get(raw) ?? index.byId.get(id)
+  if (exact) return exact
+  const file = plain(raw.replace(/\.gguf$/i, ''))
+  const byFile = index.models.find((m) => m.setups.some((s) => s.weights.alias && plain(s.weights.alias) === file))
+  if (byFile) return byFile
+  return index.models
+    .filter((m) => id.startsWith(m.id) && /^[^a-z0-9]/.test(id.slice(m.id.length)) && marksOf(id) === marksOf(m.id))
+    .reduce<ModelRecord | null>((best, m) => (m.id.length > (best?.id.length ?? 0) ? m : best), null)
 }
 
 export interface ModelIndexInput {
@@ -227,61 +240,17 @@ export interface ModelIndexInput {
   machines?: FleetMachine[]
   runConfigs?: RunConfig[]
   taskDomains?: Record<string, string>
-  qualification?: Pick<QualificationFeed, 'defaults' | 'strikes'> | null
+  qualification?: Pick<QualificationFeed, 'defaults' | 'strikes' | 'feed_url'> | null
   generatedAt?: string | null
 }
 
-// ---------------------------------------------------------------------------
-// Names: one model, one id, one spelling
-// ---------------------------------------------------------------------------
-
-const SAME_MODEL: Record<string, string> = {
-  'qwen36-27b-nvfp4-unsloth': 'qwen3.6-27b',
-  'beam-free': 'beam-1.0',
-  'glimmer-1.5': 'muse-glimmer-1.5',
-  'k3.1-pro': 'kimi-k3.1-pro',
-  'code-k3': 'kimi-k3',
-  'muse-spark-1.3-contributor': 'muse-spark-1.3',
-}
-
-/** Splits a feed name into the model and the reasoning effort some feeds bake into it. */
-export function modelIdentity(raw: string): { id: string; effort: string | null } {
-  let id = raw.trim().toLowerCase().replace(/^(opencode-go|kimi-code|openrouter)\//, '')
-  id = id.replace(/^claude-/, '').replace(/^kimi-(code-k\d)/, '$1')
-  let effort: string | null = null
-  const tail = id.match(/^(.*\d.*)-(low|medium|high|xhigh)$/)
-  if (tail) {
-    id = tail[1]
-    effort = tail[2]
-  }
-  id = id.replace(/^(opus|sonnet|haiku|fable)-(\d+)-(\d+)$/, '$1-$2.$3')
-  return { id: SAME_MODEL[id] ?? id, effort }
-}
-
-const WORDS: Record<string, string> = {
-  gpt: 'GPT', glm: 'GLM', oss: 'OSS', xs: 'XS', jc: 'JC', deepseek: 'DeepSeek', minimax: 'MiniMax',
-  mimo: 'MiMo', longcat: 'LongCat', vibethinker: 'VibeThinker', thinkingcap: 'ThinkingCap', daisyrose: 'DaisyRose',
-}
-const CLAUDE = new Set(['opus', 'sonnet', 'haiku', 'fable'])
-const FINETUNE_BASE: Record<string, string> = {
-  'huihui-3.6-27b': 'Huihui Qwen3.6 27B',
-  'huihui-3.8-27b': 'Huihui Qwen3.8 27B',
-  'jc-3.8-27b': 'JC Qwen3.8 27B',
-  'qwopus-3.6-27b': 'Qwopus3.6 27B',
-  'gemma4-coder': 'Gemma 4 12B Coder',
-}
-
-/** Spells a model id the way its maker does. Formatting only: no word is added or lost. */
-export function modelName(id: string): string {
-  if (FINETUNE_BASE[id]) return FINETUNE_BASE[id]
-  const parts = id.split('-').map((w) => {
-    if (WORDS[w]) return WORDS[w]
-    if (/^[vkmnah]\d/.test(w) || /^\d+(\.\d+)?b$/.test(w) || /^a\d+b$/.test(w)) return w.toUpperCase()
-    return w.charAt(0).toUpperCase() + w.slice(1)
-  })
-  if (CLAUDE.has(id.split('-')[0])) parts.unshift('Claude')
-  const text = parts.join(' ')
-  return text.replace(/^(GPT|GLM) (?=[\dO])/, '$1-')
+/**
+ * One setup, whatever exam graded it. The end of a profile is a digest that changes with the
+ * exam, so it is left out; the readable part tells setups apart.
+ */
+function setupKey(c: SweCell): string {
+  const tags = Object.entries(c.tags ?? {}).sort(([a], [b]) => (a < b ? -1 : 1))
+  return JSON.stringify([c.model, (c.profile ?? '').replace(/-[0-9a-f]{12}\/?$/, ''), c.machine ?? '', c.harness ?? '', tags])
 }
 
 function shortCode(text: string): string {
@@ -315,11 +284,11 @@ function buildExams(cells: SweCell[], meta: SweMeta | null): ExamInfo[] {
       : currentTasks.size > 0 && shared >= currentTasks.size / 2 ? 'sameTasks' : 'other'
     return {
       version,
-      label: examSemver(row?.v.label) ?? row?.v.label ?? version,
+      label: row?.v.label.match(/v\d+(?:\.\d+)*/)?.[0] ?? row?.v.label ?? version,
       date: row?.v.date ?? null,
       tasks: row?.v.n_tasks ?? null,
       relation,
-      sharedTasks: shared,
+      results: cells.filter((c) => c.canonical_version === version).length,
       order: row?.i ?? -1,
       changedSince: new Set(),
     }
@@ -368,11 +337,7 @@ const text = (v: string | null | undefined): string | null => {
   return !s || s === 'n/a' || s === '?' ? null : s
 }
 
-/**
- * 95% interval of a pass rate, from the counts shown next to it. The feed's own
- * `headline_ci` leaves out tasks that ended in an error while its pass rate counts them,
- * so on 80 results it does not fit the rate it stands beside.
- */
+/** 95% interval of a pass rate, from the counts shown next to it: a task that ended in an error counts as not solved in both. */
 export function passInterval(passed: number, graded: number): { lo: number; hi: number } {
   return {
     lo: wilsonLowOf({ n_passed: passed, n_graded: graded }),
@@ -403,6 +368,7 @@ function resultOf(cell: SweCell, exam: ExamInfo): ExamResult | null {
     runs: num(cell.n_runs),
     range: cell.headline_range ?? null,
     gate: cell.gates?.verdict ?? null,
+    logCheck: cell.answer_copy_check ?? null,
     verdicts: cell.task_verdicts ?? {},
     cell,
   }
@@ -436,11 +402,18 @@ const ENGINES: Array<[RegExp, string]> = [
   [/^sglang/i, 'SGLang'],
   [/^exl/i, 'ExLlamaV3'],
   [/^mlx/i, 'MLX'],
+  [/^dflash-mlx/i, 'MLX'],
+  [/^llama-vulkan/i, 'llama.cpp (Vulkan)'],
+  [/^llama-cuda/i, 'llama.cpp (CUDA)'],
+  [/^ik_llama/i, 'ik_llama.cpp'],
+  [/^llama-/i, 'llama.cpp'],
 ]
-function engineName(raw: string | null): string | null {
-  if (!raw) return null
-  const known = ENGINES.find(([re]) => re.test(raw))
+/** The engine's name. Builds, versions and notes after it stay in the data files. */
+export function engineName(full: string | null): string | null {
+  if (!full) return null
+  const known = ENGINES.find(([re]) => re.test(full))
   if (known) return known[1]
+  const raw = full.split(/[\s(]/)[0]
   return (raw.charAt(0).toUpperCase() + raw.slice(1)).replace(/-(?=\d)/, ' ')
 }
 
@@ -455,11 +428,14 @@ function parseMachine(raw: string | null): { name: string | null; note: MachineN
 }
 
 /** "RTX Pro 6000 Blackwell #1 + RTX Pro 6000 Blackwell #2" → "2×RTX PRO 6000 Blackwell". */
-function tidyMachine(raw: string): string {
-  const parts = raw.split(' + ').map((p) => p.replace(/ #\d+$/, ''))
-  const joined = parts.length > 1 && parts.every((p) => p === parts[0]) ? `${parts.length}×${parts[0]}` : raw
+export function tidyMachine(raw: string): string {
+  const label = raw.replace(/ -\w+$/, '')
+  const parts = label.split(' + ').map((p) => p.replace(/ #\d+$/, ''))
+  const joined = parts.length > 1 && parts.every((p) => p === parts[0]) ? `${parts.length}×${parts[0]}` : label
   return joined
     .replace(/RTX Pro/g, 'RTX PRO')
+    .replace(/(Apple M\d \w+) GPU/, '$1')
+    .replace(/, Metal \d/, '')
     .replace(/\s*\((?:Ada|Volta|gfx\w+|sm_\d+|32-core)[^)]*\)/g, '')
     .replace(/Tesla |-SXM2/g, '')
     .replace(/(\d)×\s*/, '$1× ')
@@ -477,15 +453,13 @@ function parseClient(raw: string | null): Pick<Setup, 'client' | 'clientVersion'
  * slug is `results-<config>[-local]-<served model>-<digest>`. A config that is merely for the
  * same model (another quantization, another drafter) is not offered.
  */
-function recipeFor(cell: SweCell, runConfigs: RunConfig[]): Recipe | null {
+function launchOf(cell: SweCell, runConfigs: RunConfig[]): RunConfig | null {
   const slug = (cell.cell ?? '').replace(/^results-/, '').replace(/-[0-9a-f]{12}$/, '')
   for (const c of runConfigs) {
     if (!slug.startsWith(`${c.config}-`)) continue
     const rest = slug.slice(c.config.length + 1).replace(/^local-/, '')
     const model = plain(c.model?.replace(/\.gguf$/, ''))
-    if (model && plain(rest).startsWith(model)) {
-      return { config: c.config, command: `python scripts/launch.py ${c.config}` }
-    }
+    if (model && plain(rest).startsWith(model)) return c
   }
   return null
 }
@@ -535,6 +509,7 @@ function buildSetup(
     machine: place === 'local' ? machine.name : null,
     machineNote: place === 'local' ? machine.note : null,
     machineGb: host ? machineVramGb(host) ?? host.vram_practical_gb : null,
+    machineBackfilled: place === 'local' && cell.serving_backfilled === true,
     clientMachine: place === 'cloud' ? machine.name : null,
     servedBy: place === 'cloud' ? text(cell.operator) : null,
     ...parseClient(text(cell.harness)),
@@ -551,7 +526,7 @@ function buildSetup(
     shown,
     apart: [],
     repeat: null,
-    recipe: place === 'local' ? recipeFor(cell, input.runConfigs ?? []) : null,
+    launch: place === 'local' ? launchOf(cell, input.runConfigs ?? []) : null,
   }
 }
 
@@ -595,49 +570,6 @@ function tellApart(setups: Setup[]) {
 }
 
 // ---------------------------------------------------------------------------
-// Role exams
-// ---------------------------------------------------------------------------
-
-function seatModelId(engine: string, entry: QualificationEntry | null): string {
-  const id = modelIdentity(engine).id
-  if (/^(opus|sonnet|haiku)$/.test(id)) {
-    const version = entry?.administration.model_version
-    return version && version !== engine ? modelIdentity(version.replace(/-\d{8}$/, '')).id : id
-  }
-  return id
-}
-
-function buildRoles(input: ModelIndexInput): Map<string, Map<MatrixRole, RoleSeat[]>> {
-  const out = new Map<string, Map<MatrixRole, RoleSeat[]>>()
-  const feed = input.qualification
-  if (!feed) return out
-  for (const row of buildQualificationMatrix(feed.defaults, feed.strikes)) {
-    for (const role of ROLES) {
-      const cell = row.cells[role]
-      if (!cell.entry || cell.state === 'untested') continue
-      const id = seatModelId(row.engine, cell.entry)
-      const roles = out.get(id) ?? new Map<MatrixRole, RoleSeat[]>()
-      const seats = roles.get(role) ?? []
-      seats.push({
-        runner: row.runner,
-        effort: row.effort ?? modelIdentity(row.engine).effort,
-        state: cell.state === 'qualified' ? 'passed' : 'failed',
-        date: cell.entry.administration.date?.slice(0, 10) ?? null,
-        score: scoreText(cell.entry),
-        evidenceUrl: cell.entry.feed.evidence_url,
-        recordId: cell.entry.feed.record_id,
-        legacy: cell.entry.feed.legacy,
-        struck: row.struckRoles.includes(role),
-        attempts: cell.attempts,
-      })
-      roles.set(role, seats)
-      out.set(id, roles)
-    }
-  }
-  return out
-}
-
-// ---------------------------------------------------------------------------
 // The index
 // ---------------------------------------------------------------------------
 
@@ -652,14 +584,14 @@ export function buildModelIndex(input: ModelIndexInput): ModelIndex {
     if (!result) continue
     const { id, effort } = modelIdentity(cell.identity?.canonical_model ?? cell.model)
     const setups = models.get(id) ?? new Map()
-    const key = examFreeCellKey(cell)
+    const key = setupKey(cell)
     const setup = setups.get(key) ?? { effort, results: [] }
     setup.results.push(result)
     setups.set(key, setup)
     models.set(id, setups)
   }
 
-  const roleSeats = buildRoles(input)
+  const roleExams = buildRoleExams(input.qualification)
   const records = [...models].map(([id, raw]): ModelRecord => {
     const setups = [...raw].map(([key, s]) => buildSetup(key, id, s.effort, s.results, input))
     setups.sort((a, b) => Number(!!b.best) - Number(!!a.best) || strongerResult(b.shown, a.shown))
@@ -668,12 +600,8 @@ export function buildModelIndex(input: ModelIndexInput): ModelIndex {
       for (const s of setups) { const v = pick(s); if (v != null) return v }
       return null
     }
-    const seats = roleSeats.get(id)
-    const roles = ROLES.map((role): RoleStanding => {
-      const list = [...(seats?.get(role) ?? [])]
-        .sort((a, b) => Number(b.state === 'passed') - Number(a.state === 'passed') || (b.date ?? '').localeCompare(a.date ?? ''))
-      return { role, seats: list, state: list[0]?.state ?? 'untested' }
-    })
+    const roles = standingsOf(roleExams.get(id) ?? [])
+    const dated = setups.flatMap((s) => s.results).map((r) => r.cell).find((c) => c.model_released)
     const maker = first((s) => text(s.shown.cell.publisher))
     const name = modelName(id)
     const places = (['local', 'cloud'] as const).filter((p) => setups.some((s) => s.place === p))
@@ -685,11 +613,15 @@ export function buildModelIndex(input: ModelIndexInput): ModelIndex {
       places,
       openWeights: places.includes('local') || first((s) => s.weights.repo) ? true : null,
       licence: first((s) => s.weights.licence),
-      released: setups.flatMap((s) => s.results).map((r) => r.cell.model_released).find(Boolean) ?? null,
+      released: dated?.model_released ?? null,
+      releasedKind: dated?.model_released_kind ?? null,
+      releasedSource: dated?.model_released_source ?? null,
       lastTested: setups.map((s) => s.shown.date).reduce((a, b) => ((b ?? '') > (a ?? '') ? b : a), null),
       setups,
       roles,
-      rolesPassed: roles.filter((r) => r.state === 'passed').length,
+      rolesPassed: roles.filter((r) => hasPass(r.state)).length,
+      family: first((s) => familyOf(s.shown.cell, input.registry ?? [])),
+      base: baseOf(id),
       search: [...new Set([id, name, maker, ...words].filter(Boolean))].join(' ').toLowerCase(),
     }
   })
@@ -703,8 +635,38 @@ export function buildModelIndex(input: ModelIndexInput): ModelIndex {
     current: exams.find((e) => e.relation === 'current') ?? null,
     taskDomains: input.taskDomains ?? {},
     generatedAt: input.generatedAt ?? null,
-    seatsWithoutModel: [...roleSeats.keys()].filter((id) => !models.has(id)).sort(),
+    roleRows: buildRoleRows(roleExams, records),
+    editedTestsRule: input.meta?.edited_tests_rule ?? null,
+    handJudged: input.meta?.hand_judged_tasks ?? [],
   }
+}
+
+function familyOf(cell: SweCell, registry: RegistryModel[]): string | null {
+  return registryModelForCell(cell, registry)?.family ?? null
+}
+
+function buildRoleRows(exams: Map<string, RoleExam[]>, records: ModelRecord[]): RoleRow[] {
+  const byId = new Map(records.map((m) => [m.id, m]))
+  return [...exams].map(([id, list]): RoleRow => {
+    const model = byId.get(id) ?? null
+    const roles = model?.roles ?? standingsOf(list)
+    return {
+      id,
+      name: model?.name ?? modelName(id),
+      model,
+      roles,
+      passed: roles.filter((r) => hasPass(r.state)).length,
+      failed: roles.filter((r) => r.state === 'failed').length,
+    }
+  }).sort((a, b) => b.passed - a.passed || a.failed - b.failed || a.name.localeCompare(b.name, 'en', { numeric: true }))
+}
+
+/** Models that share an origin with this one, newest first. */
+export function relatedModels(index: ModelIndex, model: ModelRecord): ModelRecord[] {
+  const root = model.base ?? model.id
+  return index.models
+    .filter((m) => m !== model && (m.id === root || m.base === root || (m.family !== null && m.family === model.family)))
+    .sort((a, b) => (b.released ?? '').localeCompare(a.released ?? ''))
 }
 
 // ---------------------------------------------------------------------------
@@ -718,7 +680,7 @@ export interface ModelFilter {
   open: boolean
   /** Percent. */
   minPass: number | null
-  roles: MatrixRole[]
+  roles: Role[]
   releasedSince: string | null
   testedSince: string | null
   q: string
@@ -771,6 +733,41 @@ export function readingsOf(model: ModelRecord, setup: Setup, result: ExamResult)
   }
 }
 
+export interface TaskLine { task: string; kind: string; solved: number; of: number }
+
+/** How many of the ranked models solved each task of the current exam, by kind, easiest first. */
+export function taskLines(index: ModelIndex): TaskLine[] {
+  const lines = new Map<string, TaskLine>()
+  for (const m of index.models) {
+    const row = representativeRow(m)
+    if (row?.standing !== 'ranked' || row.result.exam.relation !== 'current') continue
+    for (const [task, verdict] of Object.entries(row.result.verdicts)) {
+      const line = lines.get(task) ?? { task, kind: index.taskDomains[task] ?? '', solved: 0, of: 0 }
+      line.of += 1
+      if (verdict === 'PASS') line.solved += 1
+      lines.set(task, line)
+    }
+  }
+  return [...lines.values()].sort((a, b) => a.kind.localeCompare(b.kind) || b.solved / b.of - a.solved / a.of)
+}
+
+export interface KindTasks { kind: string; solved: number; tasks: Array<{ id: string; solved: boolean }> }
+
+/** The tasks of one result by kind, solved ones first. Empty when the kinds are not on record. */
+export function tasksByKind(result: ExamResult, taskDomains: Record<string, string>): KindTasks[] {
+  const kinds = new Map<string, KindTasks>()
+  for (const [id, verdict] of Object.entries(result.verdicts)) {
+    const kind = taskDomains[id]
+    if (!kind) continue
+    const k = kinds.get(kind) ?? { kind, solved: 0, tasks: [] }
+    k.tasks.push({ id, solved: verdict === 'PASS' })
+    if (verdict === 'PASS') k.solved += 1
+    kinds.set(kind, k)
+  }
+  for (const k of kinds.values()) k.tasks.sort((a, b) => Number(b.solved) - Number(a.solved) || a.id.localeCompare(b.id))
+  return [...kinds.values()].sort((a, b) => b.tasks.length - a.tasks.length || a.kind.localeCompare(b.kind))
+}
+
 function standingOf(setup: Setup): Standing {
   if (setup.best) return setup.best.exam.relation === 'other' ? 'otherExam' : 'ranked'
   return setup.shown.full ? 'experiment' : 'partial'
@@ -821,7 +818,7 @@ export function selectRows(index: ModelIndex, f: ModelFilter): ModelRow[] {
   const rows: ModelRow[] = []
   for (const m of index.models) {
     if (f.open && !m.openWeights) continue
-    if (f.roles.some((role) => m.roles.find((r) => r.role === role)?.state !== 'passed')) continue
+    if (!f.roles.every((role) => m.roles.some((r) => r.role === role && hasPass(r.state)))) continue
     if (f.releasedSince && !((m.released ?? '') >= f.releasedSince)) continue
     if (!words.every((w) => m.search.includes(w))) continue
     const row = representativeRow(m, m.setups.filter((s) => setupPasses(s, f)))

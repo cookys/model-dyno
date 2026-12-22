@@ -1,9 +1,4 @@
-// Plan 060: the credibility-gates + findings data path, end to end.
-//
-// Same regression class speed-feed-projection guards: a projector that silently
-// returns [] looks healthy on a dev checkout and renders an empty page in
-// production. These tests drive the COMMITTED snapshot and the source wiring, so
-// either going missing fails loudly here.
+// The findings in the published snapshot: present, complete, and free of private names.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -52,20 +47,4 @@ test('findings content passes the publish leak guard patterns', () => {
   // Mirror of the publish workflow's forbidden list (private markers + project names).
   const forbidden = /diff --git|pre_fix_log|post_fix_log|agent_diff|\/home\/[a-z]|personal-knowledge-base|(^|[^a-z])pkb([^a-z]|$)|mnemos|nikki|codeforge|hangar|twgame|codepower|claude-statusline|autopilot/i
   assert.doesNotMatch(text, forbidden)
-})
-
-test('the projector and store are wired, not hard-coded empty', () => {
-  const bundleSrc = readFileSync(join(root, 'src/lib/publicBundle.ts'), 'utf8')
-  const dashboardReturn = bundleSrc.slice(bundleSrc.indexOf('loadPublicBundleDashboardFeed'))
-  assert.match(dashboardReturn, /findings: normalizeFindings\(snapshot\.findings\)/)
-  assert.match(dashboardReturn, /depthFindings: normalizeDepthFindings\(snapshot\.depth_findings\)/)
-  assert.match(bundleSrc, /gates: normalizeEntryGates\(entry\.gates\)/, 'feed entry passes gates through')
-  assert.match(bundleSrc, /gates: metadata\.gates/, 'gates project into scorecard cells')
-
-  const storeSrc = readFileSync(join(root, 'src/lib/store.ts'), 'utf8')
-  assert.match(storeSrc, /findings\.value = publicDashboard\.findings/)
-  assert.match(storeSrc, /depthFindings\.value = publicDashboard\.depthFindings/)
-
-  const routerSrc = readFileSync(join(root, 'src/router.ts'), 'utf8')
-  assert.ok(routerSrc.includes("path: '/findings'"), 'findings redirect exists')
 })

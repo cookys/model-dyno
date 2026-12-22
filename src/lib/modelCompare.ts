@@ -8,7 +8,7 @@
 
 import {
   MEASURE_SPECS, ROLES, bestOf, overlaps, passInterval as interval,
-  type ExamInfo, type ModelRow, type MeasureId, type Reading, type RoleState,
+  type ExamInfo, type ExamResult, type ModelRow, type MeasureId, type Reading, type RoleState,
 } from './modelIndex.ts'
 
 export const GROUPS = ['quality', 'speed', 'cost', 'roles', 'kinds', 'setup', 'dates'] as const
@@ -44,6 +44,7 @@ export type Warning =
   | { type: 'clients'; clients: string[] }
   | { type: 'places' }
   | { type: 'luck'; column: number; of: number }
+  | { type: 'unchecked'; columns: number[] }
 
 export type Fact =
   | { type: 'solved'; order: number[]; solved: number[]; total: number; /** Columns the top one really beats. */ behind: number[] }
@@ -78,13 +79,13 @@ export interface Comparison {
 }
 
 /** Tasks all results can be compared on: graded in each, minus checks that changed between versions. */
-export function sharedTaskIds(rows: ModelRow[]): string[] {
-  if (!rows.length) return []
-  const exams = new Set<ExamInfo>(rows.map((r) => r.result.exam))
+export function sharedTaskIds(results: ExamResult[]): string[] {
+  if (!results.length) return []
+  const exams = new Set<ExamInfo>(results.map((r) => r.exam))
   const changed = new Set<string>()
   if (exams.size > 1) for (const e of exams) for (const t of e.changedSince) changed.add(t)
-  return Object.keys(rows[0].result.verdicts)
-    .filter((t) => !changed.has(t) && rows.every((r) => t in r.result.verdicts))
+  return Object.keys(results[0].verdicts)
+    .filter((t) => !changed.has(t) && results.every((r) => t in r.verdicts))
 }
 
 const blank = (): CompareCell => ({ value: null, text: null, mark: null })
@@ -123,7 +124,7 @@ export function compareRows(columns: ModelRow[], taskDomains: Record<string, str
     numeric(id, group, MEASURE_SPECS[id].better, (c) => ({ value: c.readings[id].value, reading: c.readings[id] }))
 
   // --- tasks every column was graded on
-  const tasks = sharedTaskIds(columns)
+  const tasks = sharedTaskIds(columns.map((c) => c.result))
   const solves = columns.map((c) => new Set(tasks.filter((t) => c.result.verdicts[t] === 'PASS')))
   const sharedSolved = solves.map((s) => s.size)
   const domains = new Map<string, KindRow>()
@@ -222,6 +223,8 @@ function warningsOf(columns: ModelRow[], shared: number): Warning[] {
   if (columns[most].pickedFrom >= 10 && columns[most].pickedFrom >= 3 * least) {
     out.push({ type: 'luck', column: most, of: columns[most].pickedFrom })
   }
+  const unchecked = at((c) => c.result.logCheck === 'not_checked')
+  if (unchecked.length) out.push({ type: 'unchecked', columns: unchecked })
   return out
 }
 

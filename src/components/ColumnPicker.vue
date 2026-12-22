@@ -32,8 +32,9 @@ function flip(c: ColumnId) {
 
 <style scoped>
 .picker { position: relative; }
-.panel { position: absolute; right: 0; top: 36px; z-index: 10; display: grid; gap: 2px; width: max-content; padding: 10px 16px 12px 12px; background: var(--page); border: 1px solid var(--ink); border-radius: 3px; }
-.panel label { display: flex; align-items: center; gap: 9px; height: 28px; cursor: pointer; }
+.panel { position: absolute; right: 0; top: calc(var(--tap) + 4px); z-index: 10; display: grid; gap: 2px; width: max-content; padding: 10px 16px 12px 12px; background: var(--page); border: 1px solid var(--ink); border-radius: 3px; }
+.panel label { display: flex; align-items: center; gap: 9px; min-height: calc(var(--tap) - 4px); cursor: pointer; }
 .panel input { width: 16px; height: 16px; accent-color: var(--ink); }
 .panel .link { justify-self: start; margin-top: 4px; font-size: 13px; }
+@media (pointer: coarse) { .panel { gap: 0; } .panel label, .panel .link { min-height: 44px; font-size: 15px; } }
 </style>

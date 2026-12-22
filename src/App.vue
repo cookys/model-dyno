@@ -1,18 +1,21 @@
 <script setup lang="ts">
 /** The frame: header, page, selection tray, footer. */
-import { computed, nextTick, onMounted, watch } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import { Monitor, Moon, Sun } from 'lucide-vue-next'
 import { mode } from '@/lib/theme'
 import { error, loadAllData, loading } from '@/lib/store'
 import { locale, modelIndex, usePage } from '@/lib/ui'
+import { returnTo } from '@/router'
 import SelectionTray from '@/components/SelectionTray.vue'
 
 const { route, router, state, lang, s, patch, linkTo, chosen } = usePage()
 
-const PAGES = [['/', 'explore'], ['/compare', 'compare'], ['/roles', 'roles'], ['/findings', 'findings'], ['/method', 'method']] as const
+const PAGES = [['/', 'explore'], ['/compare', 'compare'], ['/speed', 'speed'], ['/roles', 'roles'], ['/findings', 'findings'], ['/method', 'method']] as const
 /** Picking models only makes sense where models are listed. */
 const picking = computed(() => ['/', '/roles'].includes(route.path) || route.path.startsWith('/model/'))
+/** Pages with filters of their own hand them on; from the others the list is found as it was left. */
+const filtersHere = computed(() => ['/', '/roles'].includes(route.path))
 const generatedAt = computed(() => modelIndex.value.generatedAt)
 
 const THEMES = ['auto', 'light', 'dark'] as const
@@ -30,12 +33,6 @@ watch(lang, (l) => {
   document.documentElement.lang = l === 'zh' ? 'zh-Hant-TW' : 'en'
   if (locale.value !== l) locale.value = l
 }, { immediate: true })
-// `at` names a section of the page: an old address can point into the page that took it over.
-watch([() => route.path, () => route.query.at, loading], async ([path, at], [was]) => {
-  if (path !== was) window.scrollTo(0, 0)
-  await nextTick()
-  if (typeof at === 'string' && !loading.value) setTimeout(() => document.getElementById(at)?.scrollIntoView(), 60)
-}, { immediate: true })
 </script>
 
 <template>
@@ -44,7 +41,7 @@ watch([() => route.path, () => route.query.at, loading], async ([path, at], [was
     <header class="bezel top">
       <RouterLink :to="linkTo('/')" class="mark">{{ s.site }}</RouterLink>
       <nav>
-        <RouterLink v-for="[path, id] in PAGES" :key="path" :to="linkTo(path)" class="tab" :class="{ here: route.path === path }" :aria-current="route.path === path ? 'page' : undefined" :aria-label="s.nav[id]">
+        <RouterLink v-for="[path, id] in PAGES" :key="path" :to="linkTo(path)" class="tab" :class="[id, { here: route.path === path, within: path === '/' && route.path.startsWith('/model/') }]" :aria-current="route.path === path ? 'page' : undefined" :aria-label="s.nav[id]" @click.capture="path === '/' && !filtersHere && returnTo('/', $event)">
           <span class="long">{{ s.nav[id] }}</span><span class="short">{{ s.navShort[id] }}</span><span v-if="id === 'compare' && chosen.length" class="count num">{{ chosen.length }}</span>
         </RouterLink>
       </nav>
@@ -65,7 +62,7 @@ watch([() => route.path, () => route.query.at, loading], async ([path, at], [was
 
     <SelectionTray v-if="!loading && !error && picking" />
 
-    <footer class="foot">
+    <footer v-if="!loading && route.matched.length" class="foot">
       <RouterLink :to="linkTo('/speed')" class="link">{{ s.footer.speed }}</RouterLink>
       <a class="link" href="./public-bundles/index.json">{{ s.footer.data }}</a>
       <a class="link" href="https://github.com/cookys/model-dyno">{{ s.footer.code }}</a>
@@ -75,8 +72,9 @@ watch([() => route.path, () => route.query.at, loading], async ([path, at], [was
 </template>
 
 <style scoped>
+@reference './style.css';
 .top {
-  display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 24px;
+  display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 var(--gutter);
   background: var(--bezel); color: var(--bezel-ink);
 }
 .mark { font-weight: 700; font-size: 16px; margin-right: 20px; letter-spacing: -.01em; }
@@ -93,20 +91,30 @@ nav { display: flex; height: 100%; }
 .icon { padding: 0 8px; }
 .skip { position: absolute; left: 8px; top: -60px; z-index: 50; padding: 8px 12px; background: var(--accent); color: var(--accent-ink); border-radius: 3px; font-weight: 600; }
 .skip:focus { top: 8px; }
-.state { padding: 96px 24px; text-align: center; color: var(--ink-3); }
+.state { padding: 96px var(--gutter); text-align: center; color: var(--ink-3); }
 .state p { margin-bottom: 12px; }
-.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 24px 22px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px var(--gutter) 22px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
 .foot > span { margin-left: auto; }
-@media (max-width: 1019px) { .date { display: none; } }
-@media (max-width: 719px) {
-  .top { padding: 0 2px 0 6px; height: 46px; gap: 0; }
-  .mark, .long { display: none; }
+/* On a desk the speed tests are reached from the footer. */
+@media (width >= theme(--breakpoint-desk)) { .tab.speed { display: none; } }
+@media (width < theme(--breakpoint-desk)) { .tab.within { color: var(--bezel-ink); border-bottom-color: var(--bezel-ink-2); } }
+@media (width < theme(--breakpoint-narrow)) {
+  .date, .long { display: none; }
   .short { display: inline; }
-  nav { overflow-x: auto; scrollbar-width: none; }
-  .tab { position: relative; padding: 0 7px; font-size: 14px; }
-  .count { position: absolute; top: 2px; right: -3px; min-width: 15px; padding: 0 3px; font-size: 11px; line-height: 15px; }
-  .tool { padding: 0 6px; height: 44px; }
-  .foot { padding: 18px 16px 22px; gap: 12px 22px; font-size: 14px; }
+}
+@media (width < theme(--breakpoint-phone)) {
+  /* Two lines: whose site this is, then all its pages. */
+  .top { flex-wrap: wrap; gap: 0; height: auto; padding: 0 4px 0 var(--gutter); }
+  nav { order: 1; flex: 0 0 calc(100% + 20px); height: 44px; margin: 0 -4px 0 calc(-1 * var(--gutter)); padding: 0 6px; overflow-x: auto; scrollbar-width: none; }
+  .tab { position: relative; flex: 1 0 auto; justify-content: center; padding: 0 5px; font-size: 14.5px; }
+  .count { position: absolute; top: 1px; right: -5px; min-width: 16px; padding: 0 3px; font-size: 11px; line-height: 16px; }
+  .foot { gap: 0 22px; padding-block: 10px 18px; font-size: 14px; }
   .foot > span { margin-left: 0; }
+}
+@media (width < theme(--breakpoint-phone)), (pointer: coarse) {
+  .tool { min-width: 44px; height: 44px; font-size: 14.5px; }
+  .icon { display: inline-flex; align-items: center; justify-content: center; }
+  .foot > * { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  .mark { line-height: 44px; }
 }
 </style>

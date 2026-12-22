@@ -17,5 +17,5 @@ const words = computed(() => props.roles.map((r) => `${s.value.roles[r.role]}${s
 </template>
 
 <style scoped>
-.marks { display: inline-flex; gap: 3px; vertical-align: middle; }
+.marks { display: inline-flex; gap: var(--mark-gap, 3px); vertical-align: middle; }
 </style>

@@ -31,7 +31,7 @@ export interface PageState extends ModelFilter {
   sel: Array<Picked | null>
   /** Model whose other setups are listed open in the table. */
   openRow: string | null
-  /** Phone only: list or chart. */
+  /** Phone and upright tablet: list or chart. */
   view: 'list' | 'chart'
   /** Compare: only rows that differ. */
   diff: boolean

@@ -2,6 +2,17 @@
 @import 'tailwindcss';
 
 /*
+ * The one set of widths. phone: one column. narrow: a tablet held upright. desk: from here on the
+ * layout is the desk's own. split: the chart fits beside the table. Scripts read them from here (lib/ui.ts).
+ */
+@theme static {
+  --breakpoint-phone: 720px;
+  --breakpoint-narrow: 1020px;
+  --breakpoint-desk: 1280px;
+  --breakpoint-split: 1360px;
+}
+
+/*
  * Black instrument bezel, white working surface, one yellow accent that
  * always means "look here". Any other colour is a selected model, a pass or a fail.
  * Selected-model colours pass the all-pairs colour-blind check on both surfaces.
@@ -27,6 +38,10 @@
   --bezel-ink: #f4f5f6;
   --bezel-ink-2: #a9b0b7;
   --bezel-line: #343a40;
+  /* Page margin, height of a control, and what a sticky line covers at the top of the page. */
+  --gutter: 24px;
+  --tap: 32px;
+  --stick: 0px;
   --slot-0: #0046b0; --slot-ink-0: #ffffff;
   --slot-1: #ef6505; --slot-ink-1: #15181b;
   --slot-2: #079e92; --slot-ink-2: #101214;
@@ -83,7 +98,7 @@
 
 /* Controls: one height, one border, square corners with a hint of softness. */
 .nx .ctl {
-  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px;
+  display: inline-flex; align-items: center; gap: 6px; height: var(--tap); padding: 0 10px;
   border: 1px solid var(--line); border-radius: 3px; background: var(--page); color: var(--ink);
   font-size: 13.5px; white-space: nowrap;
 }
@@ -101,7 +116,7 @@
 .nx input.ctl { min-width: 0; }
 .nx input.ctl::placeholder { color: var(--ink-3); opacity: 1; }
 
-.nx .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; height: 32px; }
+.nx .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; height: var(--tap); }
 .nx .seg button { padding: 0 11px; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
 .nx .seg button + button { border-left: 1px solid var(--line); }
 .nx .seg button:hover { background: var(--hover); }
@@ -111,10 +126,38 @@
 
 .nx .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-@media (max-width: 719px) {
-  .nx .ctl, .nx .seg { height: 40px; font-size: 15px; }
-  .nx .seg button { font-size: 15px; flex: 1; }
+/* A page under an open sheet stays where it is. */
+:root:has(dialog[open]) { overflow: hidden; }
+
+@media (width < theme(--breakpoint-narrow)) {
+  .nx { --stick: 48px; }
+  :root { scroll-padding-bottom: 64px; }
+}
+@media (width < theme(--breakpoint-phone)) {
+  .nx { --gutter: 16px; font-size: 15px; min-height: 100dvh; }
   .nx h1 { font-size: 23px; }
+  .nx .seg button { flex: 1; }
+  /* No line of one character at the end of a paragraph. */
+  .nx :is(p, li, dd, td) { text-wrap: pretty; }
+}
+
+/* Fingers, on any screen: 44 px to hit, and a sign that the touch was felt. */
+@media (width < theme(--breakpoint-phone)), (pointer: coarse) {
+  .nx { --tap: 44px; -webkit-tap-highlight-color: transparent; }
+  .nx .ctl { min-width: 44px; justify-content: center; }
+  .nx .ctl, .nx .seg button { font-size: 15px; }
+  .nx .seg { height: 46px; }
+  .nx .seg button { min-width: 44px; }
+  /* Below 16 px a phone zooms in as soon as the field is touched. */
+  .nx input.ctl, .nx select.ctl { font-size: 16px; }
+  .nx :is(a, button, summary, .ctl):active { opacity: .55; }
+  /* A small mark or word answers to the area around it; it looks the same. */
+  .nx .reach { position: relative; }
+  .nx a.reach { display: inline-block; }
+  .nx .reach::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+  /* Model names in a row, each a link. */
+  .nx .names a { display: inline-block; padding: 12px 0; }
+  .nx summary { padding-block: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .nx .fade { transition: background-color .12s, border-color .12s, opacity .12s; }

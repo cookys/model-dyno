@@ -39,6 +39,7 @@ function pick(id: QuestionId) {
 </template>
 
 <style scoped>
+@reference '../style.css';
 .strip { display: grid; grid-template-columns: repeat(5, 1fr); border-block: 1px solid var(--line); }
 .cell { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 11px 14px 10px; text-align: left; }
 .cell + .cell { border-left: 1px solid var(--line); }
@@ -51,8 +52,22 @@ function pick(id: QuestionId) {
 .why { color: var(--ink-3); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .why b { color: var(--ink); font-weight: 600; }
 .cell:focus-visible { outline-offset: -2px; z-index: 1; }
-@media (max-width: 1019px) {
-  .strip { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-  .cell { flex: 0 0 256px; padding-left: 16px; scroll-snap-align: start; }
+@media (width < theme(--breakpoint-narrow)) {
+  /* The same three lines in every cell, also when a question needs two. */
+  .strip { grid-template-rows: auto auto auto; }
+  .cell { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: start; gap: 0; padding: 11px 6px 10px 10px; }
+  .q { line-height: 1.3; }
+  .who { font-size: 15px; }
+  .why { white-space: normal; }
+}
+@media (width < theme(--breakpoint-phone)) {
+  /* All five answers in one look: the question left, its model right. */
+  .strip { display: block; }
+  .cell { grid-template: "q who" "q why" / minmax(0, 9fr) minmax(0, 11fr); align-items: center; column-gap: 12px; width: 100%; min-height: 50px; padding: 5px var(--gutter); }
+  .cell + .cell { border-top: 1px solid var(--line-2); border-left: 0; }
+  .cell::before { inset: 0 auto 0 0; width: 4px; height: auto; }
+  .q { grid-area: q; font-size: 14px; }
+  .who { grid-area: who; align-self: end; font-size: 16px; line-height: 1.25; }
+  .why { grid-area: why; align-self: start; font-size: 12.5px; line-height: 1.3; }
 }
 </style>

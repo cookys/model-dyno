@@ -1,5 +1,6 @@
 /** Shared page state, and the words for a setup or a role exam. */
-import { computed, effectScope, ref, watch } from 'vue'
+import { computed, effectScope, reactive, ref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { useRoute, useRouter } from 'vue-router'
 import { feed, qualificationFeed } from './store'
 import { buildModelIndex, type ModelRow, type RoleStanding, type Setup } from './modelIndex'
@@ -42,8 +43,17 @@ export const modelIndex = computed(() => buildModelIndex({
 /** The model under the pointer, shared by the chart and the table. */
 export const hoveredId = ref<string | null>(null)
 
-/** Phone: the filter sheet, opened from the bottom bar. */
-export const filtersOpen = ref(false)
+/** Phone: the filter sheet, opened from the bottom bar, or for searching from the list. */
+export const filtersOpen = ref<boolean | 'search'>(false)
+
+/** What the reader opened or closed on a long page. Kept, so that going back finds the page as it was. */
+export const folds = reactive(new Map<string, boolean>())
+
+/** The widths of style.css, for the places where another component is shown, not only another style. */
+const under = (name: string) =>
+  useMediaQuery(`(width < ${getComputedStyle(document.documentElement).getPropertyValue(`--breakpoint-${name}`)})`)
+export const phone = under('phone')
+export const narrow = under('narrow')
 
 /** The pass-rate scale in the lists starts here: few full runs fall below it. */
 export const TABLE_SCALE_FROM = 0.4
@@ -60,7 +70,7 @@ function createPage() {
   const lang = computed<Lang>(() => state.value.lang ?? locale.value)
   const s = computed(() => STRINGS[lang.value])
 
-  /** `quiet` replaces the history entry: for typing, where every letter is not a step back. */
+  /** `quiet` replaces the history entry: for typing and picking, where not every touch is a step back. */
   function patch(change: Partial<PageState>, quiet = false) {
     const query = stateToQuery({ ...state.value, lang: lang.value, ...change })
     return quiet ? router.replace({ query }) : router.push({ query })
@@ -83,7 +93,7 @@ function createPage() {
     slotOfPick.value.get(pickedText(pickOf(row))) ?? null
   const isFull = computed(() => chosen.value.length >= 5)
   function toggle(row: Pick<ModelRow, 'model' | 'setup'>) {
-    void patch({ sel: togglePicked(state.value.sel, pickOf(row)) })
+    void patch({ sel: togglePicked(state.value.sel, pickOf(row)) }, true)
   }
   function dropSlot(slot: number) {
     const p = state.value.sel[slot]

@@ -5,7 +5,7 @@
  * because a local speed and a cloud speed are not the same kind of number.
  */
 import { computed, ref } from 'vue'
-import { useElementSize, useWindowSize } from '@vueuse/core'
+import { useElementSize, useMediaQuery, useWindowSize } from '@vueuse/core'
 import { RouterLink } from 'vue-router'
 import { MEASURES, MEASURE_SPECS, buildPlot, type MeasureId, type ModelRow, type PlotPoint } from '@/lib/modelIndex'
 import { makeScale, placeLabels } from '@/lib/plotLayout'
@@ -15,6 +15,8 @@ const props = defineProps<{ rows: ModelRow[] }>()
 const { state, s, patch, modelLink, slotOf, slotOfModel, isFull, toggle } = usePage()
 
 const frame = ref<HTMLElement | null>(null)
+/** A finger gets a note with a button in it: it needs more height. */
+const coarse = useMediaQuery('(pointer: coarse)')
 const { width } = useElementSize(frame, { width: 500, height: 400 })
 const { height: screen } = useWindowSize()
 const W = computed(() => Math.max(280, Math.round(width.value)))
@@ -152,7 +154,7 @@ const tip = computed(() => {
     })),
     style: {
       left: `${Math.max(0, Math.min(W.value - 236, d.x < W.value / 2 ? d.x + 16 : d.x - 252))}px`,
-      top: `${Math.max(0, Math.min(H.value - 128, d.y - 40))}px`,
+      top: `${Math.max(0, Math.min(H.value - (coarse.value ? 184 : 128), d.y - 40))}px`,
     },
   }
 })
@@ -219,7 +221,7 @@ const setAxis = (axis: 'x' | 'y', e: Event) => patch({ [axis]: (e.target as HTML
       <p v-else class="nothing">{{ s.chart.nothing }}</p>
 
       <div v-if="tip" class="tip" :style="tip.style">
-        <b>{{ tip.row.model.name }}</b>
+        <RouterLink :to="modelLink(tip.row.model.id)" class="title" tabindex="-1">{{ tip.row.model.name }}</RouterLink>
         <p v-for="l in tip.lines" :key="l.name" class="num"><span>{{ l.name }}</span> <b>{{ l.value }}</b> <span v-if="l.extra">({{ l.extra }})</span></p>
         <p class="dim">{{ tip.how }}</p>
         <p class="dim">{{ tip.where }}{{ s.facts.listComma }}{{ formatMonth(tip.row.result.date) ?? s.notRecorded }}</p>
@@ -243,17 +245,18 @@ const setAxis = (axis: 'x' | 'y', e: Event) => patch({ [axis]: (e.target as HTML
       <span v-if="whiskers.length">{{ s.chart.interval }}</span>
     </p>
 
-    <p v-if="unnamed.length" class="also">{{ s.chart.alsoOnLine }}{{ s.facts.colon }}<template v-for="(d, i) in unnamed" :key="d.id">{{ i ? s.facts.listComma : '' }}<RouterLink :to="modelLink(d.id)" class="link nowrap" @pointerenter="hoveredId = d.id" @pointerleave="hoveredId = null" @focus="hoveredId = d.id" @blur="hoveredId = null">{{ d.p.row.model.name }}</RouterLink></template></p>
+    <p v-if="unnamed.length" class="also names">{{ s.chart.alsoOnLine }}{{ s.facts.colon }}<template v-for="(d, i) in unnamed" :key="d.id">{{ i ? s.facts.listComma : '' }}<RouterLink :to="modelLink(d.id)" class="link nowrap" @pointerenter="hoveredId = d.id" @pointerleave="hoveredId = null" @focus="hoveredId = d.id" @blur="hoveredId = null">{{ d.p.row.model.name }}</RouterLink></template></p>
 
     <details v-if="plot.notPlotted.length" class="left">
       <summary>{{ s.chart.notPlotted(plot.notPlotted.length) }}</summary>
-      <p v-for="g in left" :key="g.why"><b>{{ g.why }}:</b> <template v-for="(n, i) in g.rows" :key="n.row.model.id"><RouterLink :to="modelLink(n.row.model.id)" class="link nowrap">{{ n.row.model.name }}</RouterLink>{{ i < g.rows.length - 1 ? ', ' : '' }}</template></p>
+      <p v-for="g in left" class="names" :key="g.why"><b>{{ g.why }}:</b> <template v-for="(n, i) in g.rows" :key="n.row.model.id"><RouterLink :to="modelLink(n.row.model.id)" class="link nowrap">{{ n.row.model.name }}</RouterLink>{{ i < g.rows.length - 1 ? ', ' : '' }}</template></p>
     </details>
   </section>
 </template>
 
 <style scoped>
-.axis { display: flex; align-items: center; gap: 4px; height: 32px; }
+@reference '../style.css';
+.axis { display: flex; align-items: center; gap: 4px; height: var(--tap); }
 .below { justify-content: flex-end; margin-top: 2px; }
 .pick { font-weight: 600; font-size: 14px; }
 .axis .pick:first-child { margin-left: -6px; }
@@ -274,12 +277,14 @@ svg { display: block; touch-action: pan-y; }
 .nothing { padding: 120px 0; text-align: center; color: var(--ink-3); }
 .tip { position: absolute; z-index: 5; width: 236px; padding: 9px 11px; background: var(--bezel); color: var(--bezel-ink); border-radius: 3px; font-size: 13px; line-height: 1.4; pointer-events: none; }
 .dark .tip { border: 1px solid var(--bezel-line); }
-.tip > b { font-size: 14.5px; }
+.tip > .title { font-size: 14.5px; font-weight: 600; }
 .tip span, .tip .dim { color: var(--bezel-ink-2); }
 .touch { display: none; }
 @media (pointer: coarse) {
   .tip { pointer-events: auto; }
-  .touch { display: block; width: 100%; margin-top: 8px; height: 40px; border-radius: 3px; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .tip > .title { display: flex; align-items: center; min-height: 44px; margin: -9px 0 -6px; font-size: 16px; text-decoration: underline; text-decoration-color: var(--bezel-ink-2); text-underline-offset: 3px; }
+  .left p { max-height: none; }
+  .touch { display: block; width: 100%; margin-top: 8px; height: 44px; border-radius: 3px; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 }
 .legend { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }

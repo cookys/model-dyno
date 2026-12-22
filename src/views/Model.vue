@@ -2,24 +2,23 @@
 /** One model: its numbers, where they stand, everything that was tried, and how to repeat it. */
 import { computed, ref, watch, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
-import { useMediaQuery } from '@vueuse/core'
 import { ArrowLeft } from 'lucide-vue-next'
 import ModelTableRow from '@/components/ModelTableRow.vue'
 import ModelList from '@/components/ModelList.vue'
 import FieldStrip from '@/components/FieldStrip.vue'
 import RoleExams from '@/components/RoleExams.vue'
 import SlotBadge from '@/components/SlotBadge.vue'
+import { returnTo } from '@/router'
 import { domainLabel } from '@/lib/domains'
 import {
   fieldPosition, findModel, leadersByPass, relatedModels, representativeRow, rowOf, tasksByKind, weightsSource,
   type FieldPosition, type MeasureId, type ModelRow,
 } from '@/lib/modelIndex'
 import type { ColumnId } from '@/lib/pageState'
-import { TABLE_SCALE_FROM, clientWords, formatMeasure, formatMonth, modelIndex, placeNoted, placeWords, setupWords, usePage } from '@/lib/ui'
+import { TABLE_SCALE_FROM, clientWords, formatMeasure, formatMonth, modelIndex, narrow, placeNoted, placeWords, setupWords, usePage } from '@/lib/ui'
 
 const props = defineProps<{ id: string }>()
 const { s, lang, router, linkTo, modelLink, slotOf, isFull, toggle } = usePage()
-const phone = useMediaQuery('(max-width: 719px)')
 
 const model = computed(() => findModel(modelIndex.value, props.id))
 // An old address named the checkpoint: show the one address the model has now.
@@ -94,7 +93,7 @@ watchEffect(() => { document.title = `${model.value?.name ?? s.value.page.missin
 
 <template>
   <div class="model">
-    <RouterLink :to="linkTo('/')" class="back"><ArrowLeft :size="15" />{{ s.page.back }}</RouterLink>
+    <RouterLink :to="linkTo('/')" class="back" @click.capture="returnTo('/', $event)"><ArrowLeft :size="15" />{{ s.page.back }}</RouterLink>
     <template v-if="!model || !row">
       <h1>{{ s.page.missing }}</h1>
       <p class="help"><RouterLink :to="linkTo('/', { q: '' })" class="link">{{ s.page.back }}</RouterLink></p>
@@ -115,7 +114,7 @@ watchEffect(() => { document.title = `${model.value?.name ?? s.value.page.missin
       </p>
       <p v-if="madeFrom || related.length" class="quiet facts">
         <span v-if="madeFrom">{{ s.page.madeFrom(madeFrom.name) }}</span>
-        <span v-if="related.length">{{ s.page.related }}{{ s.facts.colon }}<template v-for="(m, i) in related" :key="m.id">{{ i ? s.facts.listComma : '' }}<RouterLink :to="modelLink(m.id)" class="link nowrap">{{ m.name }}</RouterLink></template></span>
+        <span v-if="related.length" class="names">{{ s.page.related }}{{ s.facts.colon }}<template v-for="(m, i) in related" :key="m.id">{{ i ? s.facts.listComma : '' }}<RouterLink :to="modelLink(m.id)" class="link nowrap">{{ m.name }}</RouterLink></template></span>
       </p>
 
       <section>
@@ -147,7 +146,7 @@ watchEffect(() => { document.title = `${model.value?.name ?? s.value.page.missin
       <section>
         <h2>{{ s.page.setups }} <span class="quiet num">{{ setups.length }}</span></h2>
         <p class="quiet help">{{ s.page.setupsHelp }}</p>
-        <ModelList v-if="phone" setups :rows="listed" :best="edge" />
+        <ModelList v-if="narrow" setups :rows="listed" :best="edge" :cols="COLS" />
         <table v-else class="setups">
           <colgroup><col style="width: 38px" /><col /><col style="width: 200px" /><col style="width: 170px" /><col style="width: 130px" /><col style="width: 120px" /><col style="width: 76px" /></colgroup>
           <thead><tr>
@@ -179,7 +178,7 @@ watchEffect(() => { document.title = `${model.value?.name ?? s.value.page.missin
         <h2>{{ s.page.sources }}</h2>
         <dl class="pairs">
           <div><dt>{{ s.page.maker }}</dt><dd>{{ model.maker ?? s.notRecorded }}</dd></div>
-          <div><dt>{{ s.page.weightsFrom }}</dt><dd><a v-if="repoUrl" class="link" :href="repoUrl" target="_blank" rel="noreferrer">{{ source?.repo }}</a><template v-else>{{ source?.repo ?? s.notRecorded }}</template><p v-if="source && !source.own" class="note">{{ s.page.otherWeights(source.quant) }}</p></dd></div>
+          <div><dt>{{ s.page.weightsFrom }}</dt><dd><a v-if="repoUrl" class="link" :href="repoUrl" target="_blank" rel="noreferrer">{{ source?.repo.split('/')[0] }}/<wbr /><span class="nowrap">{{ source?.repo.split('/')[1] }}</span></a><template v-else>{{ source?.repo ?? s.notRecorded }}</template><p v-if="source && !source.own" class="note">{{ s.page.otherWeights(source.quant) }}</p></dd></div>
           <div><dt>{{ s.page.licence }}</dt><dd>{{ model.licence ?? s.notRecorded }}</dd></div>
           <div><dt>{{ s.page.released }}</dt><dd class="num">{{ model.released ?? s.notRecorded }}<template v-if="model.releasedKind">{{ s.facts.listComma }}<a v-if="model.releasedSource" class="link" :href="model.releasedSource" target="_blank" rel="noreferrer">{{ s.releasedKind[model.releasedKind] }}</a><template v-else>{{ s.releasedKind[model.releasedKind] }}</template></template></dd></div>
           <div><dt>{{ s.page.tested }}</dt><dd class="num">{{ model.lastTested ?? s.notRecorded }}</dd></div>
@@ -204,8 +203,9 @@ watchEffect(() => { document.title = `${model.value?.name ?? s.value.page.missin
 </template>
 
 <style scoped>
-.model { max-width: 1120px; margin: 0 auto; padding: 14px 24px 64px; }
-.back { display: inline-flex; align-items: center; gap: 5px; height: 32px; color: var(--ink-2); font-size: 13.5px; }
+@reference '../style.css';
+.model { max-width: 1120px; margin: 0 auto; padding: 14px var(--gutter) 64px; }
+.back { display: inline-flex; align-items: center; gap: 5px; height: var(--tap); color: var(--ink-2); font-size: 13.5px; }
 .back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .title { display: flex; align-items: center; gap: 18px; }
 .title h1 { font-size: 32px; }
@@ -246,15 +246,27 @@ h3 { margin-top: 22px; font-size: 15px; }
 code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
 .evidence { margin-top: 34px; }
 .evidence summary { cursor: pointer; font-weight: 600; }
-@media (max-width: 719px) {
-  .model { padding: 8px 16px 48px; }
-  .title { flex-wrap: wrap; gap: 10px; }
+@media (width < theme(--breakpoint-phone)), (pointer: coarse) {
+  .facts:has(.names) { margin-block: -7px -15px; }
+  .pairs .link { display: inline-block; padding: 12px 0; margin: -12px 0 0; }
+}
+@media (width < theme(--breakpoint-narrow)) {
+  .numbers > div { grid-template-columns: 170px 96px minmax(0, 1fr) 210px; }
+}
+@media (width < theme(--breakpoint-phone)) {
+  .model { padding-top: 4px; }
+  .back { font-size: 14.5px; }
+  .title { flex-wrap: wrap; gap: 8px; }
   .title h1 { font-size: 27px; flex-basis: 100%; }
+  .facts { font-size: 14px; }
   .numbers > div { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; }
   .numbers .strip { grid-column: 1 / -1; }
   .numbers .rank { grid-column: 1 / -1; }
   .numbers dd:empty { display: none; }
-  .pairs > div { grid-template-columns: 128px minmax(0, 1fr); }
+  /* The pass rate is what this page is opened for. */
+  .numbers > :first-child dt { align-self: end; padding-bottom: 6px; color: var(--ink); font-size: 16px; font-weight: 600; }
+  .numbers > :first-child b { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; }
+  .pairs > div { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
   .kinds { grid-template-columns: 1fr; }
 }
 </style>

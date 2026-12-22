@@ -51,9 +51,9 @@ const bar = (c: ColumnId, v: number) => `${Math.max(2, Math.min(1, v / (props.to
     <td class="c-pick"><PickButton :row="row" /></td>
     <th scope="row" class="c-model">
       <span v-if="!sub" class="line">
-        <RouterLink :to="modelLink(row.model.id)" class="name">{{ row.model.name }}</RouterLink>
+        <RouterLink :to="modelLink(row.model.id)" class="name reach">{{ row.model.name }}</RouterLink>
         <SlotBadge v-if="kinSlot !== null" small hollow :slot-index="kinSlot" :title="s.table.otherSetup" />
-        <button v-if="row.model.setups.length > 1" type="button" class="open num" :aria-expanded="open" :aria-label="s.table.openSetups(row.model.name)" :title="row.pickedFrom > 1 ? s.table.bestOf(row.pickedFrom) : undefined" @click="emit('toggle')">
+        <button v-if="row.model.setups.length > 1" type="button" class="open num reach" :aria-expanded="open" :aria-label="s.table.openSetups(row.model.name)" :title="row.pickedFrom > 1 ? s.table.bestOf(row.pickedFrom) : undefined" @click="emit('toggle')">
           {{ s.table.setups(row.model.setups.length) }}<ChevronDown :size="13" />
         </button>
       </span>
@@ -126,4 +126,5 @@ tr:hover > *, tr.hot > * { background: var(--hover); }
 .sub td, .sub th { background: var(--sunk); }
 .c-model .second { white-space: normal; }
 .words { padding: 4px 0; color: var(--ink-2); }
+@media (pointer: coarse) { td, th { height: 58px; } .name.reach::after { top: calc(50% + 6px); height: 56px; } .name { min-width: 44px; } .open { min-height: 44px; margin-block: -13px; } .c-pick { padding: 0; } .c-pick :deep(.pick) { margin-inline: -5px; } }
 </style>

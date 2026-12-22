@@ -102,9 +102,9 @@ watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
         <tbody>
           <tr v-for="(p, i) in pairs.pairs" :key="i">
             <th scope="row" class="wide">{{ t.axis[p.axis] }}</th>
-            <td><RouterLink :to="modelLink(p.id)" class="link">{{ p.name }}</RouterLink></td>
-            <td :data-label="t.pairFirst"><b>{{ p.a.passed }}/{{ p.a.graded }}</b> {{ side(p, p.a.value) }}</td>
-            <td :data-label="t.pairSecond"><b>{{ p.b.passed }}/{{ p.b.graded }}</b> {{ side(p, p.b.value) }}</td>
+            <td><RouterLink :to="modelLink(p.id)" class="link reach">{{ p.name }}</RouterLink></td>
+            <td :data-label="t.pairFirst"><b>{{ p.a.passed }}/{{ p.a.graded }}</b> <span class="nowrap">{{ side(p, p.a.value) }}</span></td>
+            <td :data-label="t.pairSecond"><b>{{ p.b.passed }}/{{ p.b.graded }}</b> <span class="nowrap">{{ side(p, p.b.value) }}</span></td>
             <td class="gap" :class="p.tied ? 'quiet tied' : 'big'">{{ p.tied ? t.inNoise : t.beyond }}</td>
             <td :data-label="t.pairSpeed"><template v-if="speedWords(p.speed)">{{ speedWords(p.speed) }}</template><span v-else class="none">{{ s.notRecorded }}</span></td>
             <td :data-label="t.pairExam">{{ p.exam.label }}</td>
@@ -148,8 +148,9 @@ watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
 </template>
 
 <style scoped>
-.findings { max-width: 1120px; margin: 0 auto; padding: 18px 24px 64px; }
-section { margin-top: 34px; scroll-margin-top: 12px; }
+@reference '../style.css';
+.findings { max-width: 1120px; margin: 0 auto; padding: 18px var(--gutter) 64px; }
+section { margin-top: 34px; scroll-margin-top: calc(var(--stick) + 12px); }
 section:focus { outline: none; }
 .help { margin-top: 2px; font-size: 13.5px; }
 .take { margin-top: 4px; font-weight: 600; }
@@ -191,28 +192,31 @@ section:focus { outline: none; }
 .val { font-size: 15px; font-weight: 600; text-align: right; }
 .val.slow { color: var(--fail); }
 .note { font-size: 12.5px; line-height: 16px; }
-@media (max-width: 859px) {
-  .findings { padding: 16px 16px 48px; }
+@media (width >= theme(--breakpoint-narrow)) and (pointer: coarse) { .pairs tbody :is(th, td) { height: 46px; padding-top: 13px; } }
+@media (width < theme(--breakpoint-narrow)) {
+  .axis, .ratio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 62px; gap: 4px 16px; }
+  .ratio .note { grid-column: 1 / -1; }
+  .list, .list tbody { display: block; }
+  .list thead { display: none; }
+  .list tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+  .list th, .list td { padding: 0; border: 0; }
+  .list tbody th { font-weight: 600; }
+  .list .wide { grid-column: 1 / -1; }
+  .pairs .wide, .pairs .wide + td { grid-column: span 2; }
+  .pairs .gap { order: 1; grid-column: 1 / -1; }
+  .list td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 12px; }
+}
+@media (width < theme(--breakpoint-phone)) {
   .said .tag, .body p .tag { display: block; }
   .body th, .body td, .body td:nth-child(2) { display: block; width: auto; padding: 0; border: 0; }
   .body tr { display: block; padding: 7px 0; border-top: 1px solid var(--line-2); }
   .body dl > div { grid-template-columns: 1fr; gap: 0; margin-top: 9px; }
-  .axis { grid-template-columns: minmax(0, 1fr) 62px; }
-  .axis h3 { grid-column: 1 / -1; }
-  .ratio { grid-template-columns: minmax(0, 1fr) 62px; gap: 4px 12px; padding: 9px 0; }
-  .what, .note { grid-column: 1 / -1; }
+  .axis, .ratio { grid-template-columns: minmax(0, 1fr) 62px; gap: 4px 12px; }
+  .axis h3, .what { grid-column: 1 / -1; }
+  .ratio { padding: 9px 0; }
   .track { min-height: 20px; }
   .one { top: 0; bottom: 0; }
-  .list, .list tbody { display: block; }
-  .list thead { display: none; }
-  .list tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
-  .list th, .list td { padding: 0; border: 0; }
-  .list tbody th { font-weight: 600; }
-  .list .wide { grid-column: 1 / -1; }
+  .list tr { grid-template-columns: 1fr 1fr; }
   .pairs tr { grid-template-columns: 1fr 1fr 68px 46px; gap: 4px 10px; }
-  .pairs .wide, .pairs .wide + td { grid-column: span 2; }
-  .pairs .gap { order: 1; grid-column: 1 / -1; }
-  .pairs .tied { display: none; }
-  .list td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 12px; }
 }
 </style>

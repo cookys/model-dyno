@@ -28,16 +28,21 @@ const chips = computed<Chip[]>(() => {
 <template>
   <ul v-if="chips.length" class="chips" :aria-label="s.filters.title">
     <li v-for="c in chips" :key="c.key">
-      <button type="button" class="chip" :aria-label="`${s.filters.remove}: ${c.text}`" @click="patch(c.off)">{{ c.text }}<X :size="13" /></button>
+      <button type="button" class="chip reach" :aria-label="`${s.filters.remove}: ${c.text}`" @click="patch(c.off)">{{ c.text }}<X :size="13" /></button>
     </li>
-    <li v-if="chips.length > 1"><button type="button" class="link all" @click="patch({ ...NO_FILTER })">{{ s.filters.clear }}</button></li>
+    <li v-if="chips.length > 1"><button type="button" class="link all reach" @click="patch({ ...NO_FILTER })">{{ s.filters.clear }}</button></li>
   </ul>
 </template>
 
 <style scoped>
+@reference '../style.css';
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 7px 0 9px; border-radius: 3px; background: var(--accent-soft); font-size: 13px; white-space: nowrap; }
 .chip:hover { background: var(--accent); color: var(--accent-ink); }
 .all { font-size: 13px; margin-left: 4px; }
-@media (max-width: 719px) { .chips { flex-basis: 100%; } .chip { height: 34px; font-size: 14px; } .all { height: 34px; font-size: 14px; } }
+@media (width < theme(--breakpoint-phone)), (pointer: coarse) {
+  .chips { gap: 10px 8px; margin: 5px 0; }
+  .chip, .all { height: 34px; font-size: 14px; }
+}
+@media (width < theme(--breakpoint-phone)) { .chips { flex-basis: 100%; } }
 </style>

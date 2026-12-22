@@ -27,8 +27,17 @@ const words = computed(() => {
 </template>
 
 <style scoped>
+@reference '../style.css';
 .pick { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+.pick > * { flex: none; }
 .plus { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 1px solid var(--mark); border-radius: 3px; color: var(--ink-2); }
 .pick:hover .plus { border-color: var(--ink); background: var(--accent); color: var(--accent-ink); }
-@media (max-width: 719px) { .pick { width: 48px; height: 48px; } .plus { width: 26px; height: 26px; } }
+@media (width < theme(--breakpoint-phone)), (pointer: coarse) {
+  .pick { width: 48px; height: 48px; }
+  .plus { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pick .badge { transition: scale .16s ease-out; }
+  @starting-style { .pick .badge { scale: .4; } }
+}
 </style>

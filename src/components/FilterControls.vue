@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /** The filters themselves. One line on a desk, a stack inside the phone's sheet. */
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useDebounceFn } from '@vueuse/core'
 import { ROLES, type Role } from '@/lib/modelIndex'
-import { usePage } from '@/lib/ui'
+import { filtersOpen, usePage } from '@/lib/ui'
 
 defineProps<{ stacked?: boolean }>()
 const { state, s, patch } = usePage()
@@ -15,6 +15,9 @@ const PLACES = [null, 'local', 'cloud'] as const
 const typed = ref(state.value.q)
 const send = useDebounceFn(() => { if (typed.value !== state.value.q) void patch({ q: typed.value }, true) }, 120)
 watch(() => state.value.q, (q) => { if (q !== typed.value.trim()) typed.value = q })
+
+const field = ref<HTMLInputElement | null>(null)
+onMounted(() => { if (filtersOpen.value === 'search') field.value?.focus() })
 
 const more = ref(state.value.open || !!state.value.releasedSince || !!state.value.testedSince)
 const roleValue = computed(() => (state.value.roles.length === ROLES.length ? 'all' : state.value.roles[0] ?? ''))
@@ -28,7 +31,7 @@ const withCurrent = (list: number[], now: number | null) => (now && !list.includ
   <div class="filters" :class="{ stacked }">
     <label class="f search">
       <span class="lab">{{ s.filters.search }}</span>
-      <input v-model="typed" type="search" class="ctl" :placeholder="s.filters.search" :aria-label="s.filters.search" @input="send" />
+      <input ref="field" v-model="typed" type="search" class="ctl" :placeholder="s.filters.search" :aria-label="s.filters.search" @input="send" />
     </label>
     <div class="f">
       <span class="lab" aria-hidden="true">{{ s.filters.place }}</span>
@@ -76,6 +79,7 @@ const withCurrent = (list: number[], now: number | null) => (now && !list.includ
 </template>
 
 <style scoped>
+@reference '../style.css';
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .lab { display: none; }
 .lab.always { display: inline; color: var(--ink-2); font-size: 13.5px; }
@@ -92,6 +96,9 @@ const withCurrent = (list: number[], now: number | null) => (now && !list.includ
 .stacked .search .lab { display: none; }
 .stacked .ctl, .stacked .seg { width: 100%; }
 .stacked .inline { display: block; margin: 0; }
-.stacked .check { margin: 0; min-height: 44px; font-size: 15px; }
-.stacked .check input { width: 20px; height: 20px; }
+.stacked .check { margin: 0; }
+@media (width < theme(--breakpoint-phone)), (pointer: coarse) {
+  .check { min-height: 44px; font-size: 15px; }
+  .check input { width: 20px; height: 20px; }
+}
 </style>

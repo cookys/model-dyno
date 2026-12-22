@@ -53,6 +53,7 @@ async function copy(e: RoleExam) {
 </template>
 
 <style scoped>
+@reference '../style.css';
 .exams { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
 th, td { padding: 6px 10px 6px 0; text-align: left; vertical-align: top; font-weight: 400; }
 thead th { padding-bottom: 5px; border-bottom: 1px solid var(--ink); color: var(--ink-2); font-size: 13px; font-weight: 500; }
@@ -67,12 +68,12 @@ tbody td, tbody th { border-bottom: 1px solid var(--line-2); }
 .copy { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-2); white-space: nowrap; }
 .copy:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .slim { display: none; }
-@media (max-width: 859px) {
+@media (width < theme(--breakpoint-narrow)) {
   .exams, tbody, th, td { display: block; }
   thead, .wide { display: none; }
   .slim { display: inline; }
   .exams { font-size: 14px; }
-  /* Two lines: the outcome and its setting, then what it rests on. */
+  /* The outcome and its setting, what it rests on, then what can be done with it. */
   tr { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
   tbody td, tbody th { padding: 0; border: 0; }
   tr.first { border-top: 1px solid var(--line); padding-top: 12px; }
@@ -82,11 +83,13 @@ tbody td, tbody th { border-bottom: 1px solid var(--line-2); }
   .date { text-align: right; }
   .checks { display: contents; }
   .checks > span:first-child, .client, .proof { color: var(--ink-2); font-size: 13.5px; }
-  .client, .proof { order: 1; }
-  .proof { text-align: right; }
+  .client { grid-column: 2 / -1; order: 1; }
   .note { grid-column: 1 / -1; order: 2; max-width: none; font-size: 13px; }
-  .adopt { grid-column: 2 / -1; order: 3; }
+  .proof, .adopt { order: 3; }
+  .proof { grid-column: 1; }
+  .proof .none { line-height: 44px; }
+  .adopt { grid-column: 2 / -1; }
   .adopt:empty { display: none; }
-  .copy { min-height: 32px; }
+  .proof a, .copy { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 }
 </style>

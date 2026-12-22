@@ -142,9 +142,10 @@ watchEffect(() => { document.title = `${m.value.title} | ${s.value.site}` })
 </template>
 
 <style scoped>
-.method { max-width: 760px; margin: 0 auto; padding: 24px 24px 80px; font-size: 15.5px; line-height: 1.6; }
+@reference '../style.css';
+.method { max-width: 760px; margin: 0 auto; padding: 24px var(--gutter) 80px; font-size: 15.5px; line-height: 1.6; }
 h1 { margin-bottom: 4px; }
-section { scroll-margin-top: 0; }
+section { scroll-margin-top: calc(var(--stick) - 16px); }
 section:focus { outline: none; }
 h2 { margin: 30px 0 6px; }
 p + p { margin-top: 8px; }
@@ -165,8 +166,8 @@ code { font-size: 12.5px; white-space: nowrap; }
 .bar { flex: 0 0 14px; height: 100%; display: flex; align-items: flex-end; background: var(--sunk); }
 .bar span { width: 100%; background: var(--ink-2); }
 .bar:hover span { background: var(--ink); }
-@media (max-width: 719px) {
-  .method { padding: 18px 16px 64px; }
+@media (width < theme(--breakpoint-phone)) {
+  .method { padding-top: 18px; }
   .kinds { grid-template-columns: 1fr 1fr; gap: 16px; }
   .bar { flex-basis: 12px; }
 }

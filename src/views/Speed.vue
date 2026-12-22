@@ -2,11 +2,12 @@
 /** Speeds by machine: while solving the exam tasks, then in tests without a task. */
 import { computed, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
+import Fold from '@/components/Fold.vue'
 import JumpList from '@/components/JumpList.vue'
 import WordList from '@/components/WordList.vue'
 import { examSpeeds, loadTests, shortTests, withoutExamSpeed, type ExamMachine, type MachineTests } from '@/lib/speed'
 import { feed } from '@/lib/store'
-import { basisWords, formatMeasure, modelIndex, placeNoted, setupWords, usePage } from '@/lib/ui'
+import { basisWords, folds, formatMeasure, modelIndex, narrow, placeNoted, setupWords, usePage } from '@/lib/ui'
 
 const { s, modelLink } = usePage()
 const t = computed(() => s.value.speed)
@@ -22,7 +23,11 @@ const sections = computed(() => [
   { id: 'short', label: t.value.shortTitle, on: short.value.length },
 ].filter((x) => x.on))
 
-const names = (list: string[]) => list.join(s.value.facts.listComma)
+/** The cloud services are one long list: in little room it starts with its head. */
+const FIRST = 10
+const cut = (place: string, rows: ExamMachine['rows']) => place === 'cloud' && narrow.value && !folds.get('cloud-all') && rows.length > FIRST
+/** Between commas a name stays on one line, hyphens included. */
+const names = (list: string[]) => list.map((n) => n.replace(/-/g, '-\u2060')).join(s.value.facts.listComma)
 const setupOf = ({ setup }: ExamMachine['rows'][number]) => {
   const words = [...setupWords(setup, s.value), ...(setup.place === 'cloud' ? [placeNoted(setup, s.value)] : [])]
   return words.length ? words : [s.value.notRecorded]
@@ -42,13 +47,13 @@ watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
     <section v-for="x in exams" :id="x.id" :key="x.id" tabindex="-1">
       <h2>{{ x.title }}</h2>
       <p class="quiet help">{{ x.help }}</p>
-      <template v-for="m in x.machines" :key="m.key">
-        <h3 v-if="x.place === 'local'">{{ placeNoted(m.setup, s) }}</h3>
+      <Fold v-for="(m, i) in x.machines" :id="`${x.id}-${i}`" :key="m.key" :open="i === 0" :bare="x.place === 'cloud'" :size="t.rows(m.rows.length)">
+        <template #title>{{ placeNoted(m.setup, s) }}</template>
         <table class="num">
           <colgroup><col style="width: 27%" /><col style="width: 34%" /><col style="width: 12%" /><col style="width: 11%" /><col style="width: 16%" /></colgroup>
           <thead><tr><th scope="col">{{ t.model }}</th><th scope="col">{{ t.setup }}</th><th scope="col" class="r">{{ s.columns.solved }}</th><th scope="col" class="r">{{ s.columns.toks }}</th><th scope="col" class="r">{{ t.solvedTasks }}</th></tr></thead>
           <tbody>
-            <tr v-for="r in m.rows" :key="r.model.id" :class="{ off: r.standing !== 'ranked' }">
+            <tr v-for="r in cut(x.place, m.rows) ? m.rows.slice(0, FIRST) : m.rows" :key="r.model.id" :class="{ off: r.standing !== 'ranked' }">
               <th scope="row"><RouterLink :to="modelLink(r.model.id)" class="name">{{ r.model.name }}</RouterLink></th>
               <td class="engine"><WordList :words="setupOf(r)" :comma="s.facts.listComma" /></td>
               <td v-for="c in (['solved', 'toks'] as const)" :key="c" class="r" :data-label="s.columns[c]" :title="r.readings[c].from ? s.compare.from(r.readings[c].from!) : undefined">
@@ -59,16 +64,17 @@ watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
             </tr>
           </tbody>
         </table>
+        <button v-if="cut(x.place, m.rows)" type="button" class="ctl more" @click="folds.set('cloud-all', true)">{{ t.showAll(m.rows.length) }}</button>
         <p v-if="m.workedOut.length" class="quiet note">{{ m.workedOut.length === m.rows.length ? s.page.machineLater : t.machineLater(names(m.workedOut)) }}</p>
-      </template>
+      </Fold>
       <p v-if="x.without.length" class="quiet note">{{ t.noSpeed(names(x.without)) }}</p>
     </section>
 
     <section v-if="load.length" id="long" tabindex="-1">
       <h2>{{ t.loadTitle }}</h2>
       <p class="quiet help">{{ t.loadHelp }}</p>
-      <template v-for="m in load" :key="m.key">
-        <h3>{{ m.name }} <span class="quiet">{{ about(m) }}</span></h3>
+      <Fold v-for="(m, i) in load" :id="`long-${i}`" :key="m.key" :open="i === 0" :size="t.rows(m.rows.length)">
+        <template #title>{{ m.name }} <span class="quiet">{{ about(m) }}</span></template>
         <table class="num">
           <colgroup><col style="width: 26%" /><col style="width: 19%" /><col style="width: 10%" /><col style="width: 10%" /><col style="width: 12%" /><col style="width: 12%" /><col style="width: 11%" /></colgroup>
           <thead><tr><th scope="col">{{ t.model }}</th><th scope="col">{{ t.engine }}</th><th scope="col" class="r">{{ t.context }}</th><th scope="col" class="r">{{ t.streams }}</th><th scope="col" class="r">{{ t.total }}</th><th scope="col" class="r">{{ t.each }}</th><th scope="col" class="r">{{ t.first }}</th></tr></thead>
@@ -84,15 +90,15 @@ watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
             </tr>
           </tbody>
         </table>
-      </template>
+      </Fold>
     </section>
 
     <section v-if="short.length" id="short" tabindex="-1">
       <h2>{{ t.shortTitle }}</h2>
       <p class="quiet help">{{ t.shortHelp }}</p>
-      <template v-for="m in short" :key="m.key">
-        <h3>{{ m.name }} <span class="quiet">{{ about(m) }}</span></h3>
-        <table class="num">
+      <Fold v-for="(m, i) in short" :id="`short-${i}`" :key="m.key" :open="i === 0" :size="t.rows(m.rows.length)">
+        <template #title>{{ m.name }} <span class="quiet">{{ about(m) }}</span></template>
+        <table class="num two">
           <colgroup><col style="width: 30%" /><col style="width: 20%" /><col style="width: 24%" /><col style="width: 13%" /><col style="width: 13%" /></colgroup>
           <thead><tr><th scope="col">{{ t.model }}</th><th scope="col">{{ t.quant }}</th><th scope="col">{{ t.engine }}</th><th scope="col" class="r">{{ t.reads }}</th><th scope="col" class="r">{{ t.writes }}</th></tr></thead>
           <tbody>
@@ -105,37 +111,43 @@ watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
             </tr>
           </tbody>
         </table>
-      </template>
+      </Fold>
     </section>
   </div>
 </template>
 
 <style scoped>
-.speed { max-width: 1120px; margin: 0 auto; padding: 18px 24px 64px; }
-section { margin-top: 32px; scroll-margin-top: 12px; }
+@reference '../style.css';
+.speed { max-width: 1120px; margin: 0 auto; padding: 18px var(--gutter) 64px; }
+section { margin-top: 32px; scroll-margin-top: calc(var(--stick) + 12px); }
 section:focus { outline: none; }
 .help { margin-top: 2px; font-size: 13.5px; }
-h3 { margin: 20px 0 2px; font-size: 15px; }
-h3 .quiet { margin-left: 6px; font-size: 13px; font-weight: 400; }
 table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
 th, td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
 thead th { border-bottom-color: var(--ink); color: var(--ink-2); font-size: 13px; font-weight: 500; }
 tbody th { font-weight: 600; font-size: 14px; }
+@media (pointer: coarse) { tbody th, tbody td { height: 45px; padding-top: 12px; } }
+tbody th { position: relative; }
+.name::after { content: ''; position: absolute; inset: 0; }
 .name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .r { padding-right: 0; text-align: right; }
 .off b { font-weight: 400; }
 .off th { font-weight: 500; }
 .off td { color: var(--ink-2); }
 .note { margin-top: 6px; font-size: 13px; }
+.more { margin-top: 14px; }
 .unit { color: var(--ink-3); font-size: 12px; }
-@media (max-width: 859px) {
-  .speed { padding: 16px 16px 48px; }
+@media (width < theme(--breakpoint-narrow)) { .help { margin-bottom: 4px; } }
+@media (width < theme(--breakpoint-phone)) {
+  .more { width: 100%; justify-content: center; }
   table, tbody { display: block; }
   thead, colgroup { display: none; }
-  tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 14px; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
-  tbody th { grid-column: 1 / -1; padding: 0; border: 0; font-size: 15px; }
+  tr { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 14px; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+  tr:has(.name:active) { background: var(--hover); }
+  .two tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  tbody th { position: static; grid-column: 1 / -1; font-size: 16px; }
   .engine { grid-column: 1 / -1; }
-  td, .r { padding: 0; border: 0; text-align: left; }
+  tbody th, tbody td, .r { height: auto; padding: 0; border: 0; text-align: left; }
   td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 12px; }
 }
 </style>

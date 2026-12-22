@@ -55,12 +55,12 @@ const enter = (e: PointerEvent, row: ModelRow) => { if (e.pointerType === 'mouse
         <tr>
           <th scope="col"><span class="sr">{{ s.tray.title }}</span></th>
           <th scope="col" :aria-sort="ariaSort('name')">
-            <button type="button" class="sort" :class="{ on: state.sort.key === 'name' }" :title="s.table.sortBy(s.model)" @click="sortBy('name')">
+            <button type="button" class="sort reach" :class="{ on: state.sort.key === 'name' }" :title="s.table.sortBy(s.model)" @click="sortBy('name')">
               {{ s.model }}<component :is="state.sort.dir === 'asc' ? ArrowUp : ArrowDown" v-if="state.sort.key === 'name'" :size="13" />
             </button>
           </th>
           <th v-for="c in cols" :key="c" scope="col" :aria-sort="ariaSort(c)">
-            <button type="button" class="sort" :class="{ on: state.sort.key === c }" :title="help(c)" @click="sortBy(c)">
+            <button type="button" class="sort reach" :class="{ on: state.sort.key === c }" :title="help(c)" @click="sortBy(c)">
               {{ s.columns[c] }}<component :is="state.sort.dir === 'asc' ? ArrowUp : ArrowDown" v-if="state.sort.key === c" :size="13" />
             </button>
             <span v-if="c === 'pass'" class="scale num" aria-hidden="true"><span>{{ TABLE_SCALE_FROM * 100 }}%</span><span>100%</span></span>
@@ -88,6 +88,7 @@ const enter = (e: PointerEvent, row: ModelRow) => { if (e.pointerType === 'mouse
 </template>
 
 <style scoped>
+@reference '../style.css';
 .wrap.wide { position: relative; overflow-x: auto; }
 table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 table:focus { outline: none; }
@@ -108,4 +109,5 @@ th:has(.letters) .sort { margin-bottom: 14px; }
 .split td { padding: 22px 8px 8px; border-bottom: 1px solid var(--ink); color: var(--ink-3); font-size: 13px; }
 .split b { color: var(--ink); font-size: 14px; margin-right: 6px; }
 .all td { padding: 9px 8px; background: var(--sunk); border-bottom: 1px solid var(--line-2); font-size: 13px; }
+@media (pointer: coarse) { .letters { pointer-events: none; } }
 </style>

@@ -9,7 +9,7 @@ const TEXT: Record<string, { en?: string; zh: string }> = {
   // What was run, for a speed-up
   'realistic, tg512': { en: 'realistic text, 512 tokens out', zh: '真實文字，輸出 512 個 token' },
   'filler, tg128': { en: 'filler text, 128 tokens out', zh: '填充文字，輸出 128 個 token' },
-  'agentic SWE, 20-60K prompt': { en: 'coding tasks, prompts of 20-60K', zh: '程式任務，提示 20-60K' },
+  'agentic SWE, 20-60K prompt': { en: 'coding tasks, prompts of 20-\u206060K', zh: '程式任務，提示 20-\u206060K' },
   'bench.py short prompt, 305-2008 tok': { en: 'short prompts, 305-2008 tokens', zh: '短提示，305-2008 個 token' },
   'canonical SWE-34, thinking off': { en: 'the whole exam, thinking off', zh: '整份考試，關閉思考' },
   'canonical SWE-34, thinking on': { en: 'the whole exam, thinking on', zh: '整份考試，開啟思考' },

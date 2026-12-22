@@ -102,7 +102,8 @@ watchEffect(() => { document.title = `${[s.value.compare.title, columns.value.ma
 </template>
 
 <style scoped>
-.compare { max-width: 1440px; margin: 0 auto; padding: 16px 24px 64px; }
+@reference '../style.css';
+.compare { max-width: 1440px; margin: 0 auto; padding: 16px var(--gutter) 64px; }
 .top { display: flex; align-items: center; gap: 10px; }
 .top h1 { margin-right: auto; }
 .add { width: 180px; }
@@ -128,16 +129,18 @@ h2 { margin-bottom: 8px; }
 .scale span:first-child { transform: none; }
 .help { margin-top: 8px; font-size: 13px; }
 .help + .help { margin-top: 2px; }
-@media (max-width: 1019px) {
+@media (width < theme(--breakpoint-narrow)) {
   .compare { padding: 14px 0 64px; }
-  .top, .need, .first { padding: 0 16px; }
+  .top, .need, .first { padding: 0 var(--gutter); }
   .first { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-bottom: 16px; }
   .forest { order: -1; }
+  .nobody { padding: 72px var(--gutter); }
+}
+@media (width < theme(--breakpoint-phone)) {
   .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 22px 22px; height: auto; padding: 5px 0; }
   .line { grid-column: 1 / -1; }
   .n { padding: 0; }
   .scale { margin-left: 0; }
   .add { width: 148px; }
-  .nobody { padding: 72px 24px; }
 }
 </style>

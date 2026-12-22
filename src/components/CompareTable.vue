@@ -73,7 +73,7 @@ function show(slot: number, row: ModelRow, e: Event) {
 </script>
 
 <template>
-  <div class="scroll" tabindex="0" role="region" :aria-label="s.compare.title">
+  <div class="scroll" :class="{ many: chosen.length > 3, most: chosen.length > 4 }" tabindex="0" role="region" :aria-label="s.compare.title">
     <table :style="{ '--n': chosen.length }">
       <thead>
         <tr>
@@ -85,8 +85,8 @@ function show(slot: number, row: ModelRow, e: Event) {
             <span class="bar" :style="{ background: `var(--slot-${p.slot})` }" />
             <span class="head">
               <SlotBadge :slot-index="p.slot" />
-              <RouterLink :to="modelLink(p.row.model.id)" class="name">{{ p.row.model.name }}</RouterLink>
-              <button type="button" class="x" :aria-label="s.tray.remove(p.row.model.name)" @click="dropSlot(p.slot)"><X :size="15" /></button>
+              <RouterLink :to="modelLink(p.row.model.id)" class="name reach">{{ p.row.model.name }}</RouterLink>
+              <button type="button" class="x reach" :aria-label="s.tray.remove(p.row.model.name)" @click="dropSlot(p.slot)"><X :size="15" /></button>
             </span>
             <select v-if="p.row.model.setups.length > 1" class="ctl setup" :aria-label="`${p.row.model.name}: ${s.compare.setup}`" :value="p.row.setup.code" @change="show(p.slot, p.row, $event)">
               <option v-for="o in options(p.row.model, p.slot)" :key="o.code" :value="o.code" :disabled="o.off">{{ o.text }}</option>
@@ -98,7 +98,7 @@ function show(slot: number, row: ModelRow, e: Event) {
       <tbody v-for="g in groups" :key="g.id">
         <tr class="group">
           <th scope="rowgroup"><h2>{{ s.groups[g.id] }}</h2></th>
-          <td v-for="p in chosen" :key="p.slot"><SlotBadge small :slot-index="p.slot" /></td>
+          <td v-for="p in chosen" :key="p.slot"><SlotBadge small :slot-index="p.slot" /><span class="nick" aria-hidden="true">{{ p.row.model.name }}</span></td>
         </tr>
         <tr v-for="r in g.rows" :key="r.id" :class="`r-${r.group}`">
           <th scope="row">{{ label(r) }}</th>
@@ -132,6 +132,7 @@ function show(slot: number, row: ModelRow, e: Event) {
 </template>
 
 <style scoped>
+@reference '../style.css';
 .scroll { overflow-x: visible; }
 table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 thead td, thead th { position: sticky; top: 0; z-index: 4; background: var(--page); border-bottom: 1px solid var(--ink); vertical-align: bottom; padding: 14px 16px 10px 0; text-align: left; font-weight: 400; }
@@ -145,6 +146,7 @@ thead th { vertical-align: top; }
 .x:hover { color: var(--ink); }
 .setup { width: 100%; margin-top: 7px; height: 28px; font-size: 13px; padding-left: 7px; }
 .only { display: block; margin-top: 7px; height: 28px; line-height: 28px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nick { display: none; }
 .diff { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
 .diff input { width: 16px; height: 16px; accent-color: var(--ink); }
 .hid { display: block; margin-top: 4px; font-size: 12.5px; }
@@ -167,22 +169,63 @@ tbody tr:not(.group):not(.note):hover > * { background: var(--hover); }
 .of { color: var(--ink-2); white-space: nowrap; }
 .note td { border: 0; font-size: 12.5px; }
 .empty { margin-top: 18px; font-size: 13px; }
-@media (max-width: 1019px) {
-  .scroll { position: relative; overflow-x: auto; }
-  table { width: max(100%, calc(116px + var(--n) * 156px)); }
-  thead td, thead th { position: relative; }
-  .corner { width: 116px; }
-  .corner, tbody th { position: sticky; left: 0; z-index: 5; background: var(--page); padding-left: 16px; padding-right: 10px; box-shadow: 1px 0 0 var(--line); }
+@media (width < theme(--breakpoint-phone)), (pointer: coarse) {
+  .diff { min-height: 44px; font-size: 15px; }
+  .diff input { width: 20px; height: 20px; }
+  .setup { position: relative; height: 44px; margin-top: 11px; }
+}
+@media (width < theme(--breakpoint-narrow)) {
+  .corner { width: 132px; }
+  .corner, tbody th { padding-left: var(--gutter); padding-right: 10px; }
   thead th, tbody td { padding-left: 10px; padding-right: 10px; }
   .bar { left: 10px; right: 10px; }
-  .diff { align-items: flex-start; font-size: 13px; line-height: 1.3; }
-  .name { font-size: 15.5px; overflow-wrap: anywhere; }
-  .head { align-items: flex-start; }
-  .setup { height: 36px; }
-  .note td { padding-left: 16px; }
-  .note td span { display: block; position: sticky; left: 16px; width: calc(100vw - 32px); }
+  :is(thead th, tbody td):last-child { padding-right: var(--gutter); }
+  thead th:last-child .bar { right: var(--gutter); }
+  .name { font-size: 16px; overflow-wrap: anywhere; }
+  .note td { padding-left: var(--gutter); }
+  .empty { padding: 0 var(--gutter); }
+  /* Five models do not fit: the table moves sideways and the labels stay. */
+  .most { position: relative; overflow-x: auto; }
+  .most table { width: max(100%, calc(132px + var(--n) * 156px)); }
+  .most :is(thead td, thead th) { position: relative; }
+  .most :is(.corner, tbody th) { position: sticky; left: 0; z-index: 5; background: var(--page); box-shadow: 1px 0 0 var(--line); }
+  .note td span { display: block; position: sticky; left: var(--gutter); max-width: calc(100vw - 2 * var(--gutter)); }
+}
+@media (width < theme(--breakpoint-phone)) {
+  /* Each measure on a line of its own, the models side by side under it. */
+  table, thead, tbody { display: block; width: auto; }
+  .most table { width: auto; }
+  tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1px 14px; padding: 8px var(--gutter); border-bottom: 1px solid var(--line-2); }
+  tbody tr:not(.group):not(.note):hover > * { background: none; }
+  thead tr { padding-block: 0 12px; border-bottom-color: var(--ink); }
+  .corner, thead td, thead th, :is(thead th, tbody td):last-child, .most :is(thead td, thead th, .corner), tbody th, tbody td, .note td { position: static; width: auto; padding: 0; border: 0; box-shadow: none; }
+  thead th, thead th:last-child, .most thead th { position: relative; padding-top: 4px; }
+  .corner, tbody th, .note td { grid-column: 1 / -1; }
+  .diff { white-space: nowrap; }
+  .corner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .hid { margin: 0; text-align: right; }
+  .bar, thead th:last-child .bar { left: 0; right: 0; }
+  .head { flex-wrap: wrap; gap: 0; min-height: 0; }
+  .name { order: 1; flex: 0 0 100%; }
+  .head .name { display: flex; align-items: center; min-height: 44px; }
+  .x { height: 44px; margin: 0 0 0 auto; }
+  .head > :first-child { margin-top: 6px; }
+  .setup { margin-top: 0; }
+  .only { height: auto; line-height: 1.35; white-space: normal; }
   tbody th { font-size: 13.5px; }
-  .group h2 { font-size: 16px; }
-  .empty { padding: 0 16px; }
+  /* Which column is whose stays readable all the way down. */
+  .group { position: sticky; top: 0; z-index: 4; margin-top: 14px; padding-block: 10px 6px; background: var(--page); border-bottom-color: var(--line); }
+  .group th, .group td { padding: 0; }
+  .group th h2 { margin-bottom: 2px; font-size: 17px; }
+  .group td { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .nick { display: block; overflow: hidden; font-size: 13.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .note { border: 0; }
+  .pips { margin-right: 6px; }
+  .many { position: relative; overflow-x: auto; }
+  .many tr { width: calc(var(--n) * 140px + 2 * var(--gutter)); }
+  .many :is(.corner, tbody th) > * { position: sticky; left: var(--gutter); }
+  .many .corner { justify-content: flex-start; }
+  .many tbody th, .most :is(.corner, tbody th) { left: var(--gutter); box-shadow: none; }
+  .many tbody th { position: sticky; width: max-content; }
 }
 </style>

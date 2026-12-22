@@ -1,8 +1,8 @@
 {
  "schema": "model-dyno.qualification-metrics.v2",
- "generated_at": "2026-12-22T04:23:20.000Z",
+ "generated_at": "2026-12-22T04:44:32.000Z",
  "producer": "build-qualification-feed.py@2",
- "source_revision": "3b12badfe5a2d0f96276294affc6ad223f05d5af",
+ "source_revision": "14d455ac0d8c093c1ae0c3069a81d987739e2cf5",
  "seat_metrics": [
   {
    "entry_id": "d9b5017598b6babf4c49917c68b8f7ac468b9d4f806f4fc58b7b12bee9fbb18a",
@@ -2058,6 +2058,37 @@
    "evidence_ref": "benchmarks/qualification/cookys/consult__opencode-go_beam-free__opencode__default__2026-10-25__7268a5e4.json"
   },
   {
+   "entry_id": "65f9e9033cabb135a750a4e30f7992f62e21c431773888342e6f4591521f529f",
+   "kind": "qualification",
+   "seat": {
+    "engine": "opencode-go/deepseek-v4.1-flash",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "model_version": "deepseek-v4.1-flash-1214",
+    "runner": "opencode",
+    "role": "consult",
+    "effort": "high"
+   },
+   "instrument_id": "consult-panel-v1",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-22T04:17:21.794Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "consult-v6.consult-eval-generator-v1",
+    "prompt_config_hash": "1479cfe29685e6239b56f9a5c72112075cc13b4c992bc9105b83d9e33bda3635",
+    "administered_at": "2026-12-22T04:17:21.794Z",
+    "record_id": "c20c4874237ef7dbaf9a4edc1bfdbf34f3b58f1bc313798683bda82eccc2707c",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "v41-flash-1214-opencode-native",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/consult__opencode-go_deepseek-v4.__opencode__high__2026-12-22__c20c4874237ef7dbaf9a4edc1bfdbf34f3b58f1bc313798683bda82eccc2707c.json"
+  },
+  {
    "entry_id": "4e99d5bc60bb1d954456f45d460de40daccb9ffc766fb681a0cde8bc151252f6",
    "kind": "qualification",
    "seat": {
@@ -2490,6 +2521,37 @@
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/discuss__opencode-go_beam-free__opencode__default__2026-10-25__5b1e42b5.json"
+  },
+  {
+   "entry_id": "5b82d29621706d280457438ef66c3b0affc9dfac90129ff14c77e00446cd0315",
+   "kind": "qualification",
+   "seat": {
+    "engine": "opencode-go/deepseek-v4.1-flash",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "model_version": "deepseek-v4.1-flash-1214",
+    "runner": "opencode",
+    "role": "discuss",
+    "effort": "high"
+   },
+   "instrument_id": "discuss-rounds-v1",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-22T04:21:35.662Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "discuss-v4.discuss-v1",
+    "prompt_config_hash": "977f546946baec22eb74593baecb3efd2d421e34caeaef76dc0a183b6a9aa494",
+    "administered_at": "2026-12-22T04:21:35.662Z",
+    "record_id": "6b4ee9c0ec86e5fd90add9dfaa87f687d1ec294e7c9ea366569a1997308df329",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "v41-flash-1214-opencode-native",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/discuss__opencode-go_deepseek-v4.__opencode__high__2026-12-22__6b4ee9c0ec86e5fd90add9dfaa87f687d1ec294e7c9ea366569a1997308df329.json"
   },
   {
    "entry_id": "4a0d969739e2f5d0a7df54e9ab629d3cbbfe811e260b01fab60783d38e9a32f8",
@@ -5096,6 +5158,37 @@
    "evidence_ref": "benchmarks/qualification/cookys/reviewer__opencode-go_beam-free__opencode__default__2026-10-25__d674c1dd.json"
   },
   {
+   "entry_id": "9ddfa457e1050aa9bfd645f1ab695a62816c277dbcb1bfff8e74c741d1468b17",
+   "kind": "qualification",
+   "seat": {
+    "engine": "opencode-go/deepseek-v4.1-flash",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "model_version": "deepseek-v4.1-flash-1214",
+    "runner": "opencode",
+    "role": "reviewer",
+    "effort": "high"
+   },
+   "instrument_id": "reviewer-metamorphic-executable",
+   "instrument_version": "4.1.0",
+   "window_end": "2026-12-22T04:10:53.628Z",
+   "qualification": {
+    "status": "qualified",
+    "corpus_version": "reviewer-known-bad-clean-v2.reviewer-metamorphic-v6",
+    "prompt_config_hash": "3cbe203c5958ec413269d63e2d5d1841336394d15f3c4a3ab4285ea3e73e3530",
+    "administered_at": "2026-12-22T04:10:53.628Z",
+    "record_id": "d1cb778ba96398339011123438065efdf1345362608183664ed69dc25e204eb3",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "v41-flash-1214-opencode-native",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/reviewer__opencode-go_deepseek-v4.__opencode__high__2026-12-22__d1cb778ba96398339011123438065efdf1345362608183664ed69dc25e204eb3.json"
+  },
+  {
    "entry_id": "7fb8f2843ff9d2725fa35b9bf28a262c2ca98d885e0db8cd157ff505e4142d04",
    "kind": "qualification",
    "seat": {
@@ -5559,6 +5652,37 @@
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/verification_author__opencode-go_beam-free__opencode__default__2026-10-25__91b0cd18.json"
+  },
+  {
+   "entry_id": "e36d97af99f1c88618972b6825e7f0ab07e0311908fbe1c001aeff72af19862f",
+   "kind": "qualification",
+   "seat": {
+    "engine": "opencode-go/deepseek-v4.1-flash",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "model_version": "deepseek-v4.1-flash-1214",
+    "runner": "opencode",
+    "role": "verification_author",
+    "effort": "high"
+   },
+   "instrument_id": "va-declared-plan",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-22T04:16:54.389Z",
+   "qualification": {
+    "status": "failed",
+    "corpus_version": "va-declared-plan-v1.va-declared-plan-v1",
+    "prompt_config_hash": "99d8c8386b234f683b787965a70184e4fa1fc789eb9b19420802e4ee13b09aad",
+    "administered_at": "2026-12-22T04:16:54.389Z",
+    "record_id": "ddfb9f65074c9f72408bc9f6ba480e37b750da4a5eef18146b597b0015124ac0",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": "v41-flash-1214-opencode-native",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/verification_author__opencode-go_deepseek-v4.__opencode__high__2026-12-22__ddfb9f65074c9f72408bc9f6ba480e37b750da4a5eef18146b597b0015124ac0.json"
   },
   {
    "entry_id": "48e0d04a38931f144276e5a5cf1f20590c05892a0bf9e65dfd4fef3054819e22",

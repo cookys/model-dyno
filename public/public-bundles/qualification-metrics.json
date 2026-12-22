@@ -1,8 +1,8 @@
 {
  "schema": "model-dyno.qualification-metrics.v2",
- "generated_at": "2026-12-21T23:31:35.000Z",
+ "generated_at": "2026-12-22T01:10:54.000Z",
  "producer": "build-qualification-feed.py@2",
- "source_revision": "21a920d4f0b1375cd3a256a5fd9aa748640bf87b",
+ "source_revision": "087d3d4f3e67e0f5174fcf18388d94096d25e8e2",
  "seat_metrics": [
   {
    "entry_id": "d9b5017598b6babf4c49917c68b8f7ac468b9d4f806f4fc58b7b12bee9fbb18a",
@@ -1543,6 +1543,61 @@
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/results-v41-flash-1017-opencode-deepseek-v4.1-flash-20261020-032420"
+  },
+  {
+   "entry_id": "976a370e927a67f3d16a1b627889f8ce05822f0a9d477dfc3c50b3f7945afbf9",
+   "kind": "benchmark_observation",
+   "seat": {
+    "engine": "opencode-go/deepseek-v4.1-flash",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "model_version": "deepseek-v4.1-flash-1214",
+    "runner": "opencode",
+    "role": "implementer",
+    "effort": "high"
+   },
+   "instrument_id": "swe-canonical",
+   "instrument_version": "34t-875216be",
+   "window_end": "2026-12-21T00:00:00Z",
+   "benchmark": {
+    "population": "latest_per_task",
+    "n_tasks": 34,
+    "n_trials": 1,
+    "n_attempts": null,
+    "n_pass": 25,
+    "n_timeout": null,
+    "pass_rate_permille": 735,
+    "ci_method": "wilson",
+    "ci_level_permille": 950,
+    "ci_low_permille": 569,
+    "ci_high_permille": 854
+   },
+   "speed": {
+    "solved_per_hour_milli": 18840,
+    "wall_s_total": 4777,
+    "tasks_per_hour_milli": null,
+    "median_wall_ms": 86150,
+    "concurrency": 1,
+    "speed_basis": "2026-12-21T00:00:00Z..2026-12-21T00:00:00Z"
+   },
+   "cost": {
+    "usd_per_solved_micro": null,
+    "usd_per_task_micro": null,
+    "cost_total_micro": null,
+    "pricing_version": null,
+    "cost_coverage_permille": 0,
+    "cost_basis": "subscription"
+   },
+   "sampling": {
+    "window_start": "2026-12-21T00:00:00Z",
+    "low_n": true
+   },
+   "join": {
+    "board_cell": "v41-flash-1214-opencode-native",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/swe-personal/cookys/results-v41-flash-1214-opencode-native-deepseek-v4.1-flash-20261222-062232"
   },
   {
    "entry_id": "e8905f9dd43193367b689ce926d47c21c061f767e8e53a3fd6f008c9f782d59c",
@@ -3613,6 +3668,37 @@
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__opencode-go_longcat-2.0__opencode__default__2026-10-24__73c5fbfe.json"
+  },
+  {
+   "entry_id": "3ce877e9ea2e31cc0d82de9ea76d0a6e83be82315003869dc8968bb2ebf80e8b",
+   "kind": "qualification",
+   "seat": {
+    "engine": "qwen4-a3b",
+    "model": "qwen4-a3b",
+    "model_version": "qwen4-a3b",
+    "runner": "local",
+    "role": "implementer",
+    "effort": "default"
+   },
+   "instrument_id": "impl-live-rail",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-21T23:39:58.210Z",
+   "qualification": {
+    "status": "failed",
+    "corpus_version": "impl-live-rail-v1.impl-live-rail-v1",
+    "prompt_config_hash": "16b45e1a0ed185e494a602fd84e249f12fd6f86be0ab2b18ba3d5a6c64db7a5a",
+    "administered_at": "2026-12-21T23:39:58.210Z",
+    "record_id": "a35bdc2af35ec030d8cb3e961554364d48efa13e15d9020f89f7eee7e1a3b9db",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": null,
+    "board_join": "unmapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/implementer__qwen4-a3b__local__default__2026-12-21__a35bdc2af35ec030d8cb3e961554364d48efa13e15d9020f89f7eee7e1a3b9db.json"
   },
   {
    "entry_id": "02106efaac9f9ff16aa20d655648dfc683dc917591f066f5ac2860d89d5c537a",

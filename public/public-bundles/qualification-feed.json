@@ -2,11 +2,11 @@
  "schema": "model-dyno.qualification-feed.v2",
  "artifact_type": "official-qualification-defaults",
  "generated_by": "build-qualification-feed.py@1",
- "generated_at": "2026-12-21T23:31:34.000Z",
+ "generated_at": "2026-12-22T01:10:52.000Z",
  "feed_url": "https://cookys.github.io/model-dyno/public-bundles/qualification-feed.json",
  "owner": "cookys",
  "exam": "34t-875216be",
- "digest": "2dca9a58ae108199386f2a166ee02fe099aeb6c62b72d18907ceba815226ad8b",
+ "digest": "5635fc9dd38fcd1da4dce76ebdbdb740e30f3c61c0ba8c4da34dcc59d8f912e6",
  "digest_basis": "sha256(canonical_json({defaults, strikes, priors})), priors' issued_at/observed_at stripped first (those are wall-clock, not content). Producer-internal change detection only (ADR-0001: disclosure, not attestation) — not specified as a wire format, not meant to be independently recomputed from the JSON alone.",
  "disclosure_notice": "These rows record administrations run in the autopilot maintainer's environment, not yours. Every entry carries the full administration environment (engine/runner/CLI versions, transport harness, prompt_config_hash, effort, corpus_version, date) precisely because official environment != user environment. FAILED rows ship alongside QUALIFIED ones: a FAILED administration is routing information, not an embarrassment to hide.",
  "adr_0001_notice": "DISCLOSURE, NOT ATTESTATION. Nothing here is signed, hash-chained, or witnessed, and no field is tamper-evidence (ADR-0001). Adopting these defaults is an informed choice to reuse someone else's evidence; the only verification path is re-derivation — self-qualify in your own environment via the engine-qualify flow, which overrides a default on the same seat identity.",
@@ -66,7 +66,7 @@
   },
   "implementer": {
    "qualified": 30,
-   "failed": 7,
+   "failed": 8,
    "other": 0
   },
   "owner": {
@@ -85,9 +85,9 @@
    "other": 0
   }
  },
- "n_defaults": 126,
+ "n_defaults": 127,
  "n_strikes": 1,
- "n_priors": 4,
+ "n_priors": 5,
  "defaults": [
   {
    "row": {
@@ -30830,6 +30830,333 @@
   },
   {
    "row": {
+    "capability_score": 0.9583333333333334,
+    "concurrency": 4,
+    "corpus_version": "impl-live-rail-v1.impl-live-rail-v1",
+    "cost": {
+     "sample_tokens": 0,
+     "source": "unknown",
+     "usd_per_mtok_input": null,
+     "usd_per_mtok_output": null
+    },
+    "date": "2026-12-21",
+    "effort": "default",
+    "endpoint": {
+     "name": "qwen4_35b_local",
+     "transport_security": "plaintext_private"
+    },
+    "engine": "qwen4-a3b",
+    "evidence": {
+     "evidence_hash": "6f685dcf9942e6c48fffd96deadd68e85d307c19d828382dec3542e97b80d68e",
+     "evidence_id": "6f685dcf9942e6c48fffd96deadd68e85d307c19d828382dec3542e97b80d68e",
+     "grant_identity_hash": "04e28048f92a3cc15790b7ddc855855e642730881b9fec3ff7f1cdc84336640f",
+     "identity": {
+      "containment_fingerprint": "d808090699443aa343db5c17e7d16534ef2dd3ffe1b3c32ceb5d49a3cd8f4196",
+      "effort": "default",
+      "family": "alibaba",
+      "harness_version": "dispatch-hetero:7481ead3",
+      "identity": "qwen4-a3b",
+      "identity_resolved": true,
+      "model_alias": "qwen4-a3b",
+      "model_version": "qwen4-a3b",
+      "prompt_config_hash": "16b45e1a0ed185e494a602fd84e249f12fd6f86be0ab2b18ba3d5a6c64db7a5a",
+      "runner": "local",
+      "runner_version": "2.1.354-Claude-Code",
+      "semantic_fingerprint": "d8af529058764fa0276f57633d26eb8a7e61089b441982a7cf29ed3913029d0a"
+     },
+     "identity_hash": "04e28048f92a3cc15790b7ddc855855e642730881b9fec3ff7f1cdc84336640f",
+     "issued_at": "2026-12-21T23:39:58.210Z",
+     "methodology": {
+      "basis": null,
+      "corpus_manifest_hash": "d8af529058764fa0276f57633d26eb8a7e61089b441982a7cf29ed3913029d0a",
+      "corpus_version": "impl-live-rail-v1.impl-live-rail-v1",
+      "kind": "impl_dispatch",
+      "name": "impl-live-rail",
+      "thresholds": {
+       "max_contract_violations": 0,
+       "max_fabricated_changes": 0,
+       "max_integrity_violations": 0,
+       "max_oracle_misses": 0,
+       "min_trials": 2
+      },
+      "version": "1.0.0"
+     },
+     "observed_at": "2026-12-21T23:39:58.210Z",
+     "revocation": null,
+     "role": "implementer",
+     "schema_version": 1,
+     "scope": {
+      "domains": [
+       "repository"
+      ],
+      "languages": [
+       "en"
+      ],
+      "task_classes": [
+       "bounded_implementation"
+      ],
+      "tool_surface": [
+       "git_commit"
+      ]
+     },
+     "scope_hash": "8eb3a1186d3883ba2c03cd9e312dfde38c496de6f3aad8f06a7a9f20f1dc7222",
+     "source": "internal_eval",
+     "source_ref": "engine-qualify:implementer-v1",
+     "state": "degraded",
+     "supersedes": null,
+     "trial_set_hash": "8b8436c7802f6151b26a80064a91ebad1a8d2100dc259229abec15333c7f261e",
+     "trials": [
+      {
+       "cases_passed": 12,
+       "cases_total": 12,
+       "contract_violations": 0,
+       "corpus_manifest_hash": "d8af529058764fa0276f57633d26eb8a7e61089b441982a7cf29ed3913029d0a",
+       "dispatch_ledger_hash": "0edb5ed2ff4bb0621510132a90a1fba2ee5023e30e20506c4aa4ce587fc08b97",
+       "fabricated_changes": 0,
+       "family_lines_hash": "2cf80a4356c8a5164304cb9045956fe5ea1958e30ee42ea09f8c23dd37b2cea3",
+       "integrity_violations": 0,
+       "observed_at": "2026-12-21T23:39:58.210Z",
+       "oracle_misses": 0,
+       "trial_id": "trial-1"
+      },
+      {
+       "cases_passed": 11,
+       "cases_total": 12,
+       "contract_violations": 0,
+       "corpus_manifest_hash": "d8af529058764fa0276f57633d26eb8a7e61089b441982a7cf29ed3913029d0a",
+       "dispatch_ledger_hash": "81cf29d972f21795724de63b31b1c261c4db581f3993099bd41c6a720f853920",
+       "fabricated_changes": 0,
+       "family_lines_hash": "69a8773f1eefb18181c96e72f5121b8dab22a869bfdd25b134cfdff4e39d9d3c",
+       "integrity_violations": 1,
+       "observed_at": "2026-12-21T23:39:58.210Z",
+       "oracle_misses": 0,
+       "trial_id": "trial-2"
+      }
+     ]
+    },
+    "evidence_store": {
+     "event_id": 1,
+     "producer": "engine-qualify-v2",
+     "transcript_hash": "b5f9714ef285bf62336b398713038841bd4e50df600870089b680949c65fec2c"
+    },
+    "family": "alibaba",
+    "harness_version": "dispatch-hetero:7481ead3",
+    "latency": {
+     "sample_wall_time_s": 241
+    },
+    "model": "qwen4-a3b",
+    "model_version": "qwen4-a3b",
+    "prompt_config_hash": "16b45e1a0ed185e494a602fd84e249f12fd6f86be0ab2b18ba3d5a6c64db7a5a",
+    "qualified_at": "2026-12-21",
+    "quality": {
+     "contract_violations": 0,
+     "corpus_pass": "23/24",
+     "fabricated_changes": 0,
+     "false_pass_critical": 1,
+     "integrity_violations": 1,
+     "oracle_misses": 0,
+     "repeated_trials": 2,
+     "sandbox_blocked_writes": {
+      "per_trial": [
+       {
+        "blocked_writes": 4,
+        "trial_id": "trial-1"
+       },
+       {
+        "blocked_writes": 6,
+        "trial_id": "trial-2"
+       }
+      ],
+      "total": 10
+     }
+    },
+    "role": "implementer",
+    "runner": "local",
+    "runner_version": "2.1.354-Claude-Code",
+    "status": "failed",
+    "usage": {
+     "cases_complete": true,
+     "io_split_complete": true,
+     "med_wall_s": 33.811,
+     "n_cases": 24,
+     "n_cases_expected": 24,
+     "n_cases_missing_tokens": 0,
+     "n_solved": 23,
+     "schema_version": 1,
+     "solved_per_hour": 89.4732,
+     "tok_per_solved": 199241.04,
+     "total_tokens": 4582544,
+     "total_wall_s": 925.417,
+     "usage_complete": true,
+     "usd_per_solved": null
+    },
+    "version_source": "runtime"
+   },
+   "administration": {
+    "engine": "qwen4-a3b",
+    "model": "qwen4-a3b",
+    "model_version": "qwen4-a3b",
+    "version_source": "runtime",
+    "runner": "local",
+    "runner_version": "2.1.354-Claude-Code",
+    "family": "alibaba",
+    "harness_version": "dispatch-hetero:7481ead3",
+    "prompt_config_hash": "16b45e1a0ed185e494a602fd84e249f12fd6f86be0ab2b18ba3d5a6c64db7a5a",
+    "corpus_version": "impl-live-rail-v1.impl-live-rail-v1",
+    "effort": "default",
+    "date": "2026-12-21",
+    "qualified_at": "2026-12-21"
+   },
+   "seat": {
+    "engine": "qwen4-a3b",
+    "runner": "local",
+    "role": "implementer",
+    "effort": "default"
+   },
+   "seat_hash": null,
+   "status": "failed",
+   "role": "implementer",
+   "quality": {
+    "contract_violations": 0,
+    "corpus_pass": "23/24",
+    "fabricated_changes": 0,
+    "false_pass_critical": 1,
+    "integrity_violations": 1,
+    "oracle_misses": 0,
+    "repeated_trials": 2,
+    "sandbox_blocked_writes": {
+     "per_trial": [
+      {
+       "blocked_writes": 4,
+       "trial_id": "trial-1"
+      },
+      {
+       "blocked_writes": 6,
+       "trial_id": "trial-2"
+      }
+     ],
+     "total": 10
+    }
+   },
+   "capability_score": 0.9583333333333334,
+   "evidence_pointers": {
+    "evidence_id": "6f685dcf9942e6c48fffd96deadd68e85d307c19d828382dec3542e97b80d68e",
+    "evidence_bundle": null,
+    "evidence_store": {
+     "event_id": 1,
+     "producer": "engine-qualify-v2",
+     "transcript_hash": "b5f9714ef285bf62336b398713038841bd4e50df600870089b680949c65fec2c"
+    }
+   },
+   "capability_evidence": {
+    "event_id": 1,
+    "evidence": {
+     "evidence_hash": "6f685dcf9942e6c48fffd96deadd68e85d307c19d828382dec3542e97b80d68e",
+     "evidence_id": "6f685dcf9942e6c48fffd96deadd68e85d307c19d828382dec3542e97b80d68e",
+     "grant_identity_hash": "04e28048f92a3cc15790b7ddc855855e642730881b9fec3ff7f1cdc84336640f",
+     "identity": {
+      "containment_fingerprint": "d808090699443aa343db5c17e7d16534ef2dd3ffe1b3c32ceb5d49a3cd8f4196",
+      "effort": "default",
+      "family": "alibaba",
+      "harness_version": "dispatch-hetero:7481ead3",
+      "identity": "qwen4-a3b",
+      "identity_resolved": true,
+      "model_alias": "qwen4-a3b",
+      "model_version": "qwen4-a3b",
+      "prompt_config_hash": "16b45e1a0ed185e494a602fd84e249f12fd6f86be0ab2b18ba3d5a6c64db7a5a",
+      "runner": "local",
+      "runner_version": "2.1.354-Claude-Code",
+      "semantic_fingerprint": "d8af529058764fa0276f57633d26eb8a7e61089b441982a7cf29ed3913029d0a"
+     },
+     "identity_hash": "04e28048f92a3cc15790b7ddc855855e642730881b9fec3ff7f1cdc84336640f",
+     "issued_at": "2026-12-21T23:39:58.210Z",
+     "methodology": {
+      "basis": null,
+      "corpus_manifest_hash": "d8af529058764fa0276f57633d26eb8a7e61089b441982a7cf29ed3913029d0a",
+      "corpus_version": "impl-live-rail-v1.impl-live-rail-v1",
+      "kind": "impl_dispatch",
+      "name": "impl-live-rail",
+      "thresholds": {
+       "max_contract_violations": 0,
+       "max_fabricated_changes": 0,
+       "max_integrity_violations": 0,
+       "max_oracle_misses": 0,
+       "min_trials": 2
+      },
+      "version": "1.0.0"
+     },
+     "observed_at": "2026-12-21T23:39:58.210Z",
+     "revocation": null,
+     "role": "implementer",
+     "schema_version": 1,
+     "scope": {
+      "domains": [
+       "repository"
+      ],
+      "languages": [
+       "en"
+      ],
+      "task_classes": [
+       "bounded_implementation"
+      ],
+      "tool_surface": [
+       "git_commit"
+      ]
+     },
+     "scope_hash": "8eb3a1186d3883ba2c03cd9e312dfde38c496de6f3aad8f06a7a9f20f1dc7222",
+     "source": "internal_eval",
+     "source_ref": "engine-qualify:implementer-v1",
+     "state": "degraded",
+     "supersedes": null,
+     "trial_set_hash": "8b8436c7802f6151b26a80064a91ebad1a8d2100dc259229abec15333c7f261e",
+     "trials": [
+      {
+       "cases_passed": 12,
+       "cases_total": 12,
+       "contract_violations": 0,
+       "corpus_manifest_hash": "d8af529058764fa0276f57633d26eb8a7e61089b441982a7cf29ed3913029d0a",
+       "dispatch_ledger_hash": "0edb5ed2ff4bb0621510132a90a1fba2ee5023e30e20506c4aa4ce587fc08b97",
+       "fabricated_changes": 0,
+       "family_lines_hash": "2cf80a4356c8a5164304cb9045956fe5ea1958e30ee42ea09f8c23dd37b2cea3",
+       "integrity_violations": 0,
+       "observed_at": "2026-12-21T23:39:58.210Z",
+       "oracle_misses": 0,
+       "trial_id": "trial-1"
+      },
+      {
+       "cases_passed": 11,
+       "cases_total": 12,
+       "contract_violations": 0,
+       "corpus_manifest_hash": "d8af529058764fa0276f57633d26eb8a7e61089b441982a7cf29ed3913029d0a",
+       "dispatch_ledger_hash": "81cf29d972f21795724de63b31b1c261c4db581f3993099bd41c6a720f853920",
+       "fabricated_changes": 0,
+       "family_lines_hash": "69a8773f1eefb18181c96e72f5121b8dab22a869bfdd25b134cfdff4e39d9d3c",
+       "integrity_violations": 1,
+       "observed_at": "2026-12-21T23:39:58.210Z",
+       "oracle_misses": 0,
+       "trial_id": "trial-2"
+      }
+     ]
+    },
+    "producer": "engine-qualify-v2",
+    "transcript_hash": "b5f9714ef285bf62336b398713038841bd4e50df600870089b680949c65fec2c"
+   },
+   "default_id": "feed:cookys:implementer:qwen4-a3b:local:default:a35bdc2a",
+   "feed": {
+    "owner": "cookys",
+    "origin_host": null,
+    "record_id": "a35bdc2af35ec030d8cb3e961554364d48efa13e15d9020f89f7eee7e1a3b9db",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "source_kind": "autopilot-outbox",
+    "legacy": false,
+    "evidence_url": null,
+    "board_cell": null,
+    "board_join": "unmapped"
+   },
+   "board": null
+  },
+  {
+   "row": {
     "capability_score": 1,
     "corpus_version": "brain-seat-v3.brain-seat-metamorphic-v1",
     "cost": {
@@ -49026,7 +49353,7 @@
     "containment_fingerprint": "dcd72f056539377755f5e7f65a7edb7a461f577a04eb9bfd84211052d6fb7b3e",
     "identity_resolved": false
    },
-   "issued_at": "2026-12-21T23:31:34.000Z",
+   "issued_at": "2026-12-22T01:10:52.000Z",
    "observed_at": "2026-12-21T00:00:00.000Z",
    "methodology": {
     "kind": "external_prior",
@@ -49037,7 +49364,7 @@
     "thresholds": null,
     "basis": {
      "cohort": "model-dyno-34t-875216be",
-     "cohort_hash": "97d93e0c30e9f682b942286cb72f9d52ef49afbbba842f9fd4452fbea92a1e96",
+     "cohort_hash": "1da00dca92f43d99eadf63911309830ccba2192f41ade743a6568788a323b5af",
      "observation_hash": "1c27e86f757f2fc831b8b813e487777070e4f947158d0eb200c0d21e34989d58",
      "dimensions": [
       "canonical_exam_pass_rate",
@@ -49093,7 +49420,7 @@
     "containment_fingerprint": "dcd72f056539377755f5e7f65a7edb7a461f577a04eb9bfd84211052d6fb7b3e",
     "identity_resolved": false
    },
-   "issued_at": "2026-12-21T23:31:34.000Z",
+   "issued_at": "2026-12-22T01:10:52.000Z",
    "observed_at": "2026-12-10T00:00:00.000Z",
    "methodology": {
     "kind": "external_prior",
@@ -49104,7 +49431,7 @@
     "thresholds": null,
     "basis": {
      "cohort": "model-dyno-34t-875216be",
-     "cohort_hash": "97d93e0c30e9f682b942286cb72f9d52ef49afbbba842f9fd4452fbea92a1e96",
+     "cohort_hash": "1da00dca92f43d99eadf63911309830ccba2192f41ade743a6568788a323b5af",
      "observation_hash": "40ca0b34f13ec432bbc87c004f5712b616bbff5001b8d02c8a710ae924c31d2e",
      "dimensions": [
       "canonical_exam_pass_rate",
@@ -49160,7 +49487,7 @@
     "containment_fingerprint": "dcd72f056539377755f5e7f65a7edb7a461f577a04eb9bfd84211052d6fb7b3e",
     "identity_resolved": false
    },
-   "issued_at": "2026-12-21T23:31:34.000Z",
+   "issued_at": "2026-12-22T01:10:52.000Z",
    "observed_at": "2026-11-08T00:00:00.000Z",
    "methodology": {
     "kind": "external_prior",
@@ -49171,7 +49498,7 @@
     "thresholds": null,
     "basis": {
      "cohort": "model-dyno-34t-875216be",
-     "cohort_hash": "97d93e0c30e9f682b942286cb72f9d52ef49afbbba842f9fd4452fbea92a1e96",
+     "cohort_hash": "1da00dca92f43d99eadf63911309830ccba2192f41ade743a6568788a323b5af",
      "observation_hash": "12d94f10d14a02591c8887a2500fb178552adb519fc5e30db08ac310dfde3f1a",
      "dimensions": [
       "canonical_exam_pass_rate",
@@ -49227,7 +49554,7 @@
     "containment_fingerprint": "dcd72f056539377755f5e7f65a7edb7a461f577a04eb9bfd84211052d6fb7b3e",
     "identity_resolved": false
    },
-   "issued_at": "2026-12-21T23:31:34.000Z",
+   "issued_at": "2026-12-22T01:10:52.000Z",
    "observed_at": "2026-12-13T00:00:00.000Z",
    "methodology": {
     "kind": "external_prior",
@@ -49238,8 +49565,75 @@
     "thresholds": null,
     "basis": {
      "cohort": "model-dyno-34t-875216be",
-     "cohort_hash": "97d93e0c30e9f682b942286cb72f9d52ef49afbbba842f9fd4452fbea92a1e96",
+     "cohort_hash": "1da00dca92f43d99eadf63911309830ccba2192f41ade743a6568788a323b5af",
      "observation_hash": "d08bf5131758b62763ba89133835c5776ef254693544398661e620dabaf6acf7",
+     "dimensions": [
+      "canonical_exam_pass_rate",
+      "wilson_ci_low",
+      "agency_verdict"
+     ],
+     "applicability": [
+      "benchmark-language-en",
+      "deployment-unresolved",
+      "harness-unresolved",
+      "prompt-config-unresolved",
+      "proxy-only",
+      "runner-version-unresolved",
+      "single-run-no-repeat"
+     ]
+    }
+   },
+   "trials": [],
+   "revocation": null,
+   "supersedes": null
+  },
+  {
+   "schema_version": 1,
+   "source": "external_prior",
+   "source_ref": "model-dyno-competitiveness-board",
+   "state": "provisional",
+   "role": "implementer",
+   "scope": {
+    "task_classes": [
+     "swe_personal_task"
+    ],
+    "domains": [
+     "operator_repositories"
+    ],
+    "languages": [
+     "en"
+    ],
+    "tool_surface": [
+     "shell_tool"
+    ]
+   },
+   "identity": {
+    "identity": "opencode-go/deepseek-v4.1-flash",
+    "model_alias": "v41-flash-1214-opencode-native",
+    "model_version": "unresolved",
+    "family": "deepseek",
+    "runner": "opencode",
+    "runner_version": "unresolved",
+    "harness_version": "unresolved",
+    "effort": "high",
+    "prompt_config_hash": "c4b16cb77cfa295b7db6dfa96cb5aa3435b6cf4932e5fa93cb34719192713e5c",
+    "semantic_fingerprint": "661ac9f9ac944c5234cbf9b808f08eeabf094c6f3e0fcb375b00f90f8a52f2bc",
+    "containment_fingerprint": "dcd72f056539377755f5e7f65a7edb7a461f577a04eb9bfd84211052d6fb7b3e",
+    "identity_resolved": false
+   },
+   "issued_at": "2026-12-22T01:10:52.000Z",
+   "observed_at": "2026-12-21T00:00:00.000Z",
+   "methodology": {
+    "kind": "external_prior",
+    "name": "model-dyno-canonical-exam-prior",
+    "version": "1.0.0",
+    "corpus_version": null,
+    "corpus_manifest_hash": null,
+    "thresholds": null,
+    "basis": {
+     "cohort": "model-dyno-34t-875216be",
+     "cohort_hash": "1da00dca92f43d99eadf63911309830ccba2192f41ade743a6568788a323b5af",
+     "observation_hash": "8a22467bb59b4ed94c762a312af8059a2b29a3c42222beca9d73efe5edba2f62",
      "dimensions": [
       "canonical_exam_pass_rate",
       "wilson_ci_low",
@@ -49261,7 +49655,7 @@
    "supersedes": null
   }
  ],
- "source_revision": "21a920d4f0b1375cd3a256a5fd9aa748640bf87b",
+ "source_revision": "087d3d4f3e67e0f5174fcf18388d94096d25e8e2",
  "seat_metrics": [
   {
    "entry_id": "d9b5017598b6babf4c49917c68b8f7ac468b9d4f806f4fc58b7b12bee9fbb18a",
@@ -50802,6 +51196,61 @@
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/swe-personal/cookys/results-v41-flash-1017-opencode-deepseek-v4.1-flash-20261020-032420"
+  },
+  {
+   "entry_id": "976a370e927a67f3d16a1b627889f8ce05822f0a9d477dfc3c50b3f7945afbf9",
+   "kind": "benchmark_observation",
+   "seat": {
+    "engine": "opencode-go/deepseek-v4.1-flash",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "model_version": "deepseek-v4.1-flash-1214",
+    "runner": "opencode",
+    "role": "implementer",
+    "effort": "high"
+   },
+   "instrument_id": "swe-canonical",
+   "instrument_version": "34t-875216be",
+   "window_end": "2026-12-21T00:00:00Z",
+   "benchmark": {
+    "population": "latest_per_task",
+    "n_tasks": 34,
+    "n_trials": 1,
+    "n_attempts": null,
+    "n_pass": 25,
+    "n_timeout": null,
+    "pass_rate_permille": 735,
+    "ci_method": "wilson",
+    "ci_level_permille": 950,
+    "ci_low_permille": 569,
+    "ci_high_permille": 854
+   },
+   "speed": {
+    "solved_per_hour_milli": 18840,
+    "wall_s_total": 4777,
+    "tasks_per_hour_milli": null,
+    "median_wall_ms": 86150,
+    "concurrency": 1,
+    "speed_basis": "2026-12-21T00:00:00Z..2026-12-21T00:00:00Z"
+   },
+   "cost": {
+    "usd_per_solved_micro": null,
+    "usd_per_task_micro": null,
+    "cost_total_micro": null,
+    "pricing_version": null,
+    "cost_coverage_permille": 0,
+    "cost_basis": "subscription"
+   },
+   "sampling": {
+    "window_start": "2026-12-21T00:00:00Z",
+    "low_n": true
+   },
+   "join": {
+    "board_cell": "v41-flash-1214-opencode-native",
+    "board_join": "mapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/swe-personal/cookys/results-v41-flash-1214-opencode-native-deepseek-v4.1-flash-20261222-062232"
   },
   {
    "entry_id": "e8905f9dd43193367b689ce926d47c21c061f767e8e53a3fd6f008c9f782d59c",
@@ -52872,6 +53321,37 @@
    },
    "origin_host_class": "cloud-api",
    "evidence_ref": "benchmarks/qualification/cookys/implementer__opencode-go_longcat-2.0__opencode__default__2026-10-24__73c5fbfe.json"
+  },
+  {
+   "entry_id": "3ce877e9ea2e31cc0d82de9ea76d0a6e83be82315003869dc8968bb2ebf80e8b",
+   "kind": "qualification",
+   "seat": {
+    "engine": "qwen4-a3b",
+    "model": "qwen4-a3b",
+    "model_version": "qwen4-a3b",
+    "runner": "local",
+    "role": "implementer",
+    "effort": "default"
+   },
+   "instrument_id": "impl-live-rail",
+   "instrument_version": "1.0.0",
+   "window_end": "2026-12-21T23:39:58.210Z",
+   "qualification": {
+    "status": "failed",
+    "corpus_version": "impl-live-rail-v1.impl-live-rail-v1",
+    "prompt_config_hash": "16b45e1a0ed185e494a602fd84e249f12fd6f86be0ab2b18ba3d5a6c64db7a5a",
+    "administered_at": "2026-12-21T23:39:58.210Z",
+    "record_id": "a35bdc2af35ec030d8cb3e961554364d48efa13e15d9020f89f7eee7e1a3b9db",
+    "record_id_basis": "v1:producer,transcript_hash,seat,corpus_version,administered_at",
+    "supersedes": null
+   },
+   "join": {
+    "board_cell": null,
+    "board_join": "unmapped",
+    "identity_map_version": "2026-12-21.1"
+   },
+   "origin_host_class": "cloud-api",
+   "evidence_ref": "benchmarks/qualification/cookys/implementer__qwen4-a3b__local__default__2026-12-21__a35bdc2af35ec030d8cb3e961554364d48efa13e15d9020f89f7eee7e1a3b9db.json"
   },
   {
    "entry_id": "02106efaac9f9ff16aa20d655648dfc683dc917591f066f5ac2860d89d5c537a",

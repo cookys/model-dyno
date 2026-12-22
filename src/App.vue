@@ -41,7 +41,7 @@ watch(lang, (l) => {
     <header class="bezel top">
       <RouterLink :to="linkTo('/')" class="mark">{{ s.site }}</RouterLink>
       <nav>
-        <RouterLink v-for="[path, id] in PAGES" :key="path" :to="linkTo(path)" class="tab" :class="[id, { here: route.path === path, within: path === '/' && route.path.startsWith('/model/') }]" :aria-current="route.path === path ? 'page' : undefined" :aria-label="s.nav[id]" @click.capture="path === '/' && !filtersHere && returnTo('/', $event)">
+        <RouterLink v-for="[path, id] in PAGES" :key="path" :to="linkTo(path)" class="tab" :class="{ here: route.path === path, within: path === '/' && route.path.startsWith('/model/') }" :aria-current="route.path === path ? 'page' : undefined" :aria-label="s.nav[id]" @click.capture="path === '/' && !filtersHere && returnTo('/', $event)">
           <span class="long">{{ s.nav[id] }}</span><span class="short">{{ s.navShort[id] }}</span><span v-if="id === 'compare' && chosen.length" class="count num">{{ chosen.length }}</span>
         </RouterLink>
       </nav>
@@ -95,8 +95,6 @@ nav { display: flex; height: 100%; }
 .state p { margin-bottom: 12px; }
 .foot { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px var(--gutter) 22px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
 .foot > span { margin-left: auto; }
-/* On a desk the speed tests are reached from the footer. */
-@media (width >= theme(--breakpoint-desk)) { .tab.speed { display: none; } }
 @media (width < theme(--breakpoint-desk)) { .tab.within { color: var(--bezel-ink); border-bottom-color: var(--bezel-ink-2); } }
 @media (width < theme(--breakpoint-narrow)) {
   .date, .long { display: none; }

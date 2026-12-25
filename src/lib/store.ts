@@ -2,6 +2,7 @@
 import { ref, shallowRef } from 'vue'
 import { loadPublicBundleDashboardFeed, type PublicBundleDashboardProjection } from './publicBundle'
 import { loadQualificationFeed, type QualificationFeed } from './qualificationFeed'
+import { loadScoreReview, type ScoreReview } from './scoreReview'
 
 export type ReleaseKind = 'vendor' | 'news' | 'hf_created_at' | 'repo_note'
 
@@ -169,6 +170,8 @@ export interface HandJudgedTask {
 export const feed = shallowRef<PublicBundleDashboardProjection | null>(null)
 /** Role exams come in a file of their own; without it the rest of the site still works. */
 export const qualificationFeed = shallowRef<QualificationFeed | null>(null)
+/** Also a file of its own, and also optional. */
+export const scoreReview = shallowRef<ScoreReview | null>(null)
 export const loading = ref(true)
 export const error = ref<string | null>(null)
 
@@ -176,12 +179,14 @@ export async function loadAllData() {
   loading.value = true
   error.value = null
   try {
-    const [snapshot, roles] = await Promise.all([
+    const [snapshot, roles, review] = await Promise.all([
       loadPublicBundleDashboardFeed(),
       loadQualificationFeed().catch(() => null),
+      loadScoreReview().catch(() => null),
     ])
     if (!snapshot.loaded) throw new Error('PublicBundle dashboard snapshot missing')
     qualificationFeed.value = roles
+    scoreReview.value = review
     feed.value = snapshot
   } catch (e) {
     feed.value = null

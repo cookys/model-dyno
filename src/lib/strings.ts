@@ -4,6 +4,9 @@ import type { ExamRelation, MeasureId, Place, Role, Standing } from './modelInde
 import type { ReleaseKind } from './store'
 import type { GroupId } from './modelCompare'
 import type { RoleState } from './roles'
+import type { MissingWhy, ReviewReason, ReviewRow, ScoreReview } from './scoreReview'
+
+type ReviewSplit = NonNullable<ReviewRow['split']>
 
 const en = {
   site: 'model-dyno',
@@ -299,6 +302,41 @@ const en = {
     depthUnit: { ttft_s: 's', total_tok_s: 'tok/s', exam_wall_min: 'min', effective_tok_s: 'tok/s' } as Record<string, string>,
     depthState: { cold: 'cold', hot: 'warm' } as Record<string, string>, depthConfig: 'Setup', depthMeasure: 'Measured', depthValue: 'Value', depthContext: 'Context', depthStreams: 'Requests',
     toSpeed: 'All speed tests',
+  },
+
+  review: {
+    title: 'Score table after review',
+    ruleLead: 'The ranking rule was changed after the scores were known, not before the exam.', rule: (before: number, now: number) => `The old rule let ${before} models be ranked, the new one ${now}. No model lost its place because of it. Models that only rank under the new rule say so in the notes.`,
+    groupLead: 'Read the groups, not the order inside them.', groups: (models: number, groups: number) => `The ${models} models form ${groups} groups by tasks solved. Models in one group are equal, and a gap of 1 or 2 tasks does not separate models either.`,
+    seenLead: 'On 8 tasks the model could read the grading tests before it answered, so scores run high.', seen: 'These 8 tasks still count; the score without them stands beside it (26 at most). Without them the front is Grok 4.5 (26) and Qwen3.8 27B (25), then a group at 24: Claude Opus 5.5, Kimi K2.8 Preview, Kimi K3 and Muse Glimmer 1.5.',
+    readLead: 'Seven solved tasks were answered after reading the reference solution.', read: 'GPT-5.6 Luna 3, GPT-5.6 Sol 2, GPT-5.3 Codex Spark 1 and Nemotron 3 Ultra 1. They are noted, not deducted.',
+    logLead: '"Cannot confirm whether it saw the answer" means the record of commands is incomplete.', log: 'Only results taken with outside coding tools were checked for this. An incomplete or missing record does not mean the answer was copied, and no mark only means that nothing was found in the records we still have. Results from our own runner were not part of the check.',
+    firstGroups: 'The first five groups', allGroups: (n: number) => `All ${n} models`, showAll: (n: number) => `Show all ${n} models`, showFirst: 'Show only the first five groups',
+    settingsHelp: 'Thinking, quantization and runner are the settings used in the exam. "Unknown" means it could not be found; nothing was guessed.',
+    group: 'Group', none: 'not ranked', passed: 'Solved', without: 'Without the 8 tasks', effort: 'Thinking', quant: 'Quantization', runner: 'Runner', notes: 'Notes', details: 'Details',
+    unknown: 'unknown', cloud: 'cloud', ownRunner: 'our own runner',
+    thinking: { on: 'on', off: 'off', low: 'low', high: 'high', max: 'max' } satisfies Record<NonNullable<ReviewRow['thinking']>, string>,
+    readSolution: (n: number) => (n === 1 ? 'Read the reference solution while answering 1 task' : `Read the reference solution while answering ${n} tasks`),
+    logIncomplete: 'Record incomplete: cannot confirm whether it saw the answer',
+    tookOnly: (n: number) => `took only ${n} tasks`, newRuleOnly: 'ranked only under the new rule',
+    before: (now: number, was: number) => `counted task by task: ${now}; published before: ${was}`,
+    quantNow: 'quantization as served now; unknown whether it was the same during the exam',
+    split: (n: number, x: ReviewSplit) => `Of ${n} solved: ${x.not_needed} needed no second check, ${x.verified} passed the second check, ${x.partly} could be checked only in part, ${x.shared9 + x.unverifiable} could not be checked (${x.shared9} of them among the 9 tasks nobody's record allows).`,
+    noSplit: 'No matching exam record was found, so the solved tasks cannot be broken down.',
+    parts: (shared: number, other: number, open: number | null, seen: number) => `Solved ${shared} of the 9 tasks that cannot be checked for any model and ${other} of the other 25${open === null ? '' : ` (${open} of those could not be checked)`}. Solved ${seen} of the 8 tasks with readable tests.`,
+    once: 'Took the exam once.', several: (records: number, same: number, used: string) => `Took it several times: ${records} records under this name, ${same} with the same setup. The one of ${used} is used.`,
+    runsUnknown: (n: number) => `Which record was used is unknown (${n} with the same setup).`,
+    missing: (task: string, why: string) => `Missing task ${task}: ${why}.`,
+    missingWhy: { task_changed: 'the task was changed later, so the old result does not count', not_taken: 'not taken', not_counted: 'a record exists but was not counted, reason unknown' } satisfies Record<MissingWhy, string>,
+    trustTitle: 'How far the scores can be trusted',
+    trust: (x: ScoreReview['totals']) => `The ${x.ranked} ranked models solved ${x.passed} tasks together. In ${x.not_needed} the answer did not touch the tests, so the grading of the time stands. ${x.verified} passed a second check, ${x.partly} could be checked only in part, and ${x.unverifiable} (${Math.round((x.unverifiable / x.passed) * 100)}%) could not be checked: for those there is only the record of the time.`,
+    attempts: (once: number, several: number) => `${once} models took the exam once, ${several} more than once. The details name the attempt that is used.`,
+    missingOne: (n: number, changed: number) => `${n} models took only 33 tasks, and all miss the same one. For ${changed} the task was changed later and the old result does not count; for ${n - changed} the reason is unknown.`,
+    unrankedTitle: (n: number) => `The ${n} models that are not ranked`, reasonTitle: 'Reason', howMany: 'Models',
+    reason: { too_few: 'took fewer than 31 tasks', unverifiable: 'too many of the solved tasks cannot be checked', other_exam: 'took a different exam with other tasks', counts_differ: 'three different counts of solved tasks, not settled yet', no_record: 'no matching exam record found' } satisfies Record<ReviewReason, string>,
+    changeTitle: 'What changed in the rule',
+    oldRule: 'Old rule: a model was not ranked when more than 30% of its solved tasks could not be checked. But 9 tasks cannot be checked for any model, so solving more of them made it easier to be left out.',
+    newRule: 'New rule: these 9 tasks still count, and the 30% limit looks only at the other 25. A model that took fewer than 31 tasks is still not ranked.',
   },
 
   speed: {
@@ -612,6 +650,41 @@ const zh: Strings = {
     depthUnit: { ttft_s: '秒', total_tok_s: 'tok/s', exam_wall_min: '分', effective_tok_s: 'tok/s' },
     depthState: { cold: '冷', hot: '熱' }, depthConfig: '配置', depthMeasure: '量什麼', depthValue: '數值', depthContext: '上下文', depthStreams: '同時請求',
     toSpeed: '所有速度測試',
+  },
+
+  review: {
+    title: '複核後的成績表',
+    ruleLead: '排名規則是看過成績之後才改的，不是考前定的。', rule: (before, now) => `舊規則 ${before} 個可排名，新規則 ${now} 個，沒有任何一個模型因此掉出排名。靠新規則才進來的，備註欄有標。`,
+    groupLead: '只看群，不看群內先後。', groups: (models, groups) => `${models} 個模型依答對題數分成 ${groups} 群。同群不分高下，差 1 到 2 題也分不出高下。`,
+    seenLead: '有 8 題，模型作答前就看得到評分用的測試，分數會偏高。', seen: '這 8 題照算，旁邊另列扣掉後的分數（滿分 26）。扣掉後最前面是 Grok 4.5（26）、Qwen3.8 27B（25），接著是 24 題的一群：Claude Opus 5.5、Kimi K2.8 Preview、Kimi K3、Muse Glimmer 1.5。',
+    readLead: '有 7 題，作答時讀過標準答案。', read: 'GPT-5.6 Luna 3 題、GPT-5.6 Sol 2 題、GPT-5.3 Codex Spark 1 題、Nemotron 3 Ultra 1 題。只註記，不扣分。',
+    logLead: '標「無法確認是否看過答案」的，是指令紀錄不全。', log: '這項只查用外部程式工具考的成績。紀錄不全或查不到，不等於抄了答案；沒有標，也只代表留下來的紀錄裡沒發現。自家執行器的成績不在這次檢查範圍。',
+    firstGroups: '前 5 群', allGroups: (n) => `全部 ${n} 個模型`, showAll: (n) => `顯示全部 ${n} 個模型`, showFirst: '只看前 5 群',
+    settingsHelp: '思考強度、量化、執行器是實際考試時的設定，「不知道」就是查不到，沒有猜。',
+    group: '群', none: '沒排名', passed: '答對', without: '扣掉這 8 題', effort: '思考強度', quant: '量化', runner: '執行器', notes: '備註', details: '細項',
+    unknown: '不知道', cloud: '雲端', ownRunner: '自家執行器',
+    thinking: { on: '開', off: '關', low: 'low', high: 'high', max: 'max' },
+    readSolution: (n) => `${n} 題作答時讀過標準答案`,
+    logIncomplete: '紀錄不全，無法確認是否看過答案',
+    tookOnly: (n) => `只考了 ${n} 題`, newRuleOnly: '新規則才可排名',
+    before: (now, was) => `照逐題核對算 ${now}，原本公布 ${was}`,
+    quantNow: '量化照目前服務寫，考試當時是否相同不知道',
+    split: (n, x) => `答對的 ${n} 題：不需重驗 ${x.not_needed}、重驗通過 ${x.verified}、只能部分重驗 ${x.partly}、無法重驗 ${x.shared9 + x.unverifiable}（其中 ${x.shared9} 題屬於大家都無法重驗的 9 題）。`,
+    noSplit: '找不到對應的考試紀錄，答對的題無法拆解。',
+    parts: (shared, other, open, seen) => `大家都無法重驗的 9 題答對 ${shared}，其餘 25 題答對 ${other}${open === null ? '' : `（其中 ${open} 題無法重驗）`}。看得到測試的 8 題答對 ${seen}。`,
+    once: '只考過一次。', several: (records, same, used) => `考過多次：同名紀錄 ${records} 份，同設定 ${same} 次，取 ${used} 那次。`,
+    runsUnknown: (n) => `取哪一次不知道（同設定 ${n} 次）。`,
+    missing: (task, why) => `缺題 ${task}：${why}。`,
+    missingWhy: { task_changed: '題目後來換版，舊成績不計', not_taken: '沒考到', not_counted: '有紀錄但沒計入，原因不知道' },
+    trustTitle: '成績可信到什麼程度',
+    trust: (x) => `${x.ranked} 個模型共答對 ${x.passed} 題。${x.not_needed} 題作答沒動到測試，當時的評分直接有效；${x.verified} 題重驗通過；${x.partly} 題只能部分重驗；${x.unverifiable} 題（${Math.round((x.unverifiable / x.passed) * 100)}%）無法重驗，這部分只能相信當時的紀錄。`,
+    attempts: (once, several) => `${once} 個模型只考過一次，${several} 個考過多次。多次的取哪一次，細項裡逐一寫明。`,
+    missingOne: (n, changed) => `${n} 個模型只考了 33 題，缺的都是同一題：${changed} 個是題目後來換版、舊成績不計，${n - changed} 個原因不知道。`,
+    unrankedTitle: (n) => `沒排名的 ${n} 個`, reasonTitle: '原因', howMany: '幾個',
+    reason: { too_few: '考的題數不到 31 題', unverifiable: '答對的題裡太多無法重驗', other_exam: '考的是另一份考卷，題目不同', counts_differ: '答對題數有三種說法，還沒查清', no_record: '找不到對應的考試紀錄' },
+    changeTitle: '規則改了什麼',
+    oldRule: '舊規則：無法重驗的題超過答對數的三成，就不排名。但有 9 題所有模型都無法重驗，答對越多越容易被擋。',
+    newRule: '新規則：這 9 題照樣計分，三成的門檻只看其餘 25 題。考的題數不到 31 題仍不排名。',
   },
 
   speed: {

@@ -3,11 +3,12 @@
 import { computed, watchEffect } from 'vue'
 import { RouterLink } from 'vue-router'
 import JumpList from '@/components/JumpList.vue'
+import ScoreReview from '@/components/ScoreReview.vue'
 import WeightsGroups from '@/components/WeightsGroups.vue'
 import { controlledPairs, modifiedGroups, quantGroups, ratioAt, specRows, type ControlledPair, type SpecRow } from '@/lib/findings'
 import { tidyMachine } from '@/lib/modelIndex'
 import { recordedText } from '@/lib/recordedText'
-import { feed } from '@/lib/store'
+import { feed, scoreReview } from '@/lib/store'
 import { modelIndex, usePage } from '@/lib/ui'
 
 const { lang, s, linkTo, modelLink } = usePage()
@@ -27,6 +28,7 @@ const specGroups = computed(() => [
 const depth = computed(() => feed.value?.depthFindings ?? [])
 
 const sections = computed(() => [
+  { id: 'score-review', label: s.value.review.title, on: scoreReview.value },
   { id: 'claims', label: t.value.claimsTitle, on: claims.value.length },
   { id: 'quantizations', label: t.value.quantTitle, on: quants.value.length },
   { id: 'weights', label: t.value.baseTitle, on: changed.value.length },
@@ -58,6 +60,11 @@ watchEffect(() => { document.title = `${t.value.title} | ${s.value.site}` })
     <h1>{{ t.title }}</h1>
     <p class="quiet">{{ t.intro }}</p>
     <JumpList :items="sections" :label="t.title" />
+
+    <section v-if="scoreReview" id="score-review" tabindex="-1">
+      <h2>{{ s.review.title }}</h2>
+      <ScoreReview :review="scoreReview" />
+    </section>
 
     <section v-if="claims.length" id="claims" tabindex="-1">
       <h2>{{ t.claimsTitle }}</h2>

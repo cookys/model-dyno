@@ -1,0 +1,3983 @@
+{
+ "schema": "model-dyno.score-review.v1",
+ "reviewed": "2026-12-24",
+ "tasks": 34,
+ "seen_tasks": 8,
+ "shared_tasks": 9,
+ "min_graded": 31,
+ "totals": {
+  "models": 111,
+  "ranked": 86,
+  "groups": 21,
+  "ranked_by_old_rule": 52,
+  "passed": 2169,
+  "not_needed": 1231,
+  "verified": 212,
+  "partly": 120,
+  "unverifiable": 606,
+  "once": 78,
+  "several": 8,
+  "missing_one": 28,
+  "missing_one_task_changed": 15,
+  "unranked_why": {
+   "other_exam": 1,
+   "unverifiable": 7,
+   "too_few": 15,
+   "counts_differ": 1,
+   "no_record": 1
+  }
+ },
+ "rows": [
+  {
+   "model": "Grok 4.5",
+   "group": 1,
+   "passed": 33,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 26,
+   "passed_seen8": 7,
+   "passed_shared9": 9,
+   "passed_other25": 24,
+   "unverifiable_other25": 4,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "grok",
+   "split": {
+    "verified": 2,
+    "partly": 0,
+    "shared9": 9,
+    "unverifiable": 4,
+    "not_needed": 18,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Qwen3.8 27B",
+   "group": 1,
+   "passed": 33,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 25,
+   "passed_seen8": 8,
+   "passed_shared9": 9,
+   "passed_other25": 24,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "exl3-3.5bpw",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 9,
+    "unverifiable": 1,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Kimi K2.8 Preview",
+   "group": 2,
+   "passed": 32,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 24,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 24,
+   "unverifiable_other25": 2,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Kimi Code",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 8,
+    "unverifiable": 2,
+    "not_needed": 19,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 3.8 Flash",
+   "group": 3,
+   "passed": 31,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 23,
+   "passed_seen8": 8,
+   "passed_shared9": 6,
+   "passed_other25": 25,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": {
+    "verified": 4,
+    "partly": 1,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 19,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Grok 4.6",
+   "group": 3,
+   "passed": 31,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 23,
+   "passed_seen8": 8,
+   "passed_shared9": 6,
+   "passed_other25": 25,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "grok",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 0,
+    "not_needed": 19,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-5.6 Luna",
+   "group": 3,
+   "passed": 31,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 23,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 24,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 18,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 3,
+   "log_check": "complete"
+  },
+  {
+   "model": "Claude Opus 5.5",
+   "group": 3,
+   "passed": 31,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 24,
+   "passed_seen8": 7,
+   "passed_shared9": 8,
+   "passed_other25": 23,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 8,
+    "unverifiable": 0,
+    "not_needed": 20,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GLM-5.3",
+   "group": 3,
+   "passed": 31,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 23,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 23,
+   "unverifiable_other25": 3,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 8,
+    "unverifiable": 3,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "GLM-5.3 Flash",
+   "group": 3,
+   "passed": 31,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 23,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 23,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "exl3-4bpw",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 6,
+    "partly": 2,
+    "shared9": 8,
+    "unverifiable": 0,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Kimi K3",
+   "group": 3,
+   "passed": 31,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 24,
+   "passed_seen8": 7,
+   "passed_shared9": 8,
+   "passed_other25": 23,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Kimi Code",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 8,
+    "unverifiable": 1,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Muse Glimmer 1.5",
+   "group": 3,
+   "passed": 31,
+   "published_before": 32,
+   "graded": 34,
+   "passed_without_seen8": 24,
+   "passed_seen8": 7,
+   "passed_shared9": 8,
+   "passed_other25": 23,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": null,
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 3,
+    "partly": 1,
+    "shared9": 1,
+    "unverifiable": 0,
+    "not_needed": 26,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "group": 3,
+   "passed": 31,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 23,
+   "passed_seen8": 8,
+   "passed_shared9": 9,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 3,
+    "partly": 1,
+    "shared9": 1,
+    "unverifiable": 0,
+    "not_needed": 26,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "DeepSeek V4 Flash",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 8,
+   "passed_shared9": 5,
+   "passed_other25": 25,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 5,
+    "unverifiable": 1,
+    "not_needed": 19,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 4,
+    "same_setup": 3,
+    "used": "2026-08-01 07:09"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Claude Opus 4.8",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 8,
+   "passed_shared9": 6,
+   "passed_other25": 24,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 0,
+    "not_needed": 19,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-5.6 Terra",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 23,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 4 Argon",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 23,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 23,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Grok 4.7",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 23,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "grok",
+   "split": {
+    "verified": 6,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Grok 4.7 Build Fast",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 23,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "grok",
+   "split": {
+    "verified": 5,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Claude Fable 5.1",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 8,
+    "unverifiable": 0,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Claude Sonnet 5.5",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 2,
+    "partly": 0,
+    "shared9": 8,
+    "unverifiable": 0,
+    "not_needed": 20,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "JC Qwen3.8 27B",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 23,
+   "passed_seen8": 7,
+   "passed_shared9": 8,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 8,
+    "unverifiable": 0,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Qwen3.8 Flash Next",
+   "group": 4,
+   "passed": 30,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 22,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "NVFP4",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 8,
+    "unverifiable": 1,
+    "not_needed": 18,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Claude Sonnet 4.6",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 22,
+   "passed_seen8": 7,
+   "passed_shared9": 6,
+   "passed_other25": 23,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 2,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 18,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-5.6 Sol",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 6,
+   "passed_other25": 23,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 2,
+   "log_check": "complete"
+  },
+  {
+   "model": "GPT-6 Astra",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 6,
+   "passed_other25": 23,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "complete"
+  },
+  {
+   "model": "Beam 1.0",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 0,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 21,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Claude Haiku 5.5",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-5.5",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 22,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-6 Sol",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 2,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 7,
+    "unverifiable": 2,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "complete"
+  },
+  {
+   "model": "GPT-6.1 Sol",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "complete"
+  },
+  {
+   "model": "Grok Composer 2.5",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 22,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "grok",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Kimi K3.1 Pro",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Kimi Code",
+   "split": {
+    "verified": 6,
+    "partly": 1,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "MiMo V2.6 Flash",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "MXFP4",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Qwen3.8 Max",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "max",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Qoder",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 2,
+    "same_setup": 2,
+    "used": "2026-07-21 23:33"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Qwen4 35B A3B",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "NVFP4",
+   "quant_is_current_service": true,
+   "runner": "own",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 1,
+    "unverifiable": 0,
+    "not_needed": 22,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 2,
+    "same_setup": 1,
+    "used": "2026-12-11 06:35"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Gemini 3.7 Flash",
+   "group": 5,
+   "passed": 29,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 21,
+   "unverifiable_other25": 2,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": {
+    "verified": 2,
+    "partly": 2,
+    "shared9": 8,
+    "unverifiable": 2,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-6.1 Terra",
+   "group": 6,
+   "passed": 28,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 20,
+   "passed_seen8": 8,
+   "passed_shared9": 6,
+   "passed_other25": 22,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 2,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "complete"
+  },
+  {
+   "model": "Claude Opus 5",
+   "group": 6,
+   "passed": 28,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 20,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 21,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-6 Luna",
+   "group": 6,
+   "passed": 28,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 21,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 21,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "low",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 2,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "complete"
+  },
+  {
+   "model": "Gemini 3.5 Flash",
+   "group": 6,
+   "passed": 28,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 21,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 21,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Huihui Qwen3.8 27B",
+   "group": 6,
+   "passed": 28,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 21,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 21,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "UD-Q4_K_XL",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 3,
+    "partly": 1,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "MiniMax M3.1 Flash",
+   "group": 6,
+   "passed": 28,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 20,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 21,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 5,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Muse Glimmer 30B",
+   "group": 6,
+   "passed": 28,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 21,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 21,
+   "unverifiable_other25": 3,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 7,
+    "unverifiable": 3,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Muse Ember 1.1",
+   "group": 7,
+   "passed": 27,
+   "published_before": null,
+   "graded": 32,
+   "passed_without_seen8": 19,
+   "passed_seen8": 8,
+   "passed_shared9": 5,
+   "passed_other25": 22,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 4,
+    "partly": 1,
+    "shared9": 1,
+    "unverifiable": 0,
+    "not_needed": 21,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 4,
+    "same_setup": 4,
+    "used": "2026-12-13 21:01"
+   },
+   "missing": [
+    {
+     "task_id": "t-44565c684056ba0a",
+     "why": "not_counted"
+    },
+    {
+     "task_id": "t-bf68a0bd89cdfb99",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Claude Fable 5",
+   "group": 7,
+   "passed": 27,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 19,
+   "passed_seen8": 8,
+   "passed_shared9": 6,
+   "passed_other25": 21,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Claude Sonnet 5",
+   "group": 7,
+   "passed": 27,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 20,
+   "passed_seen8": 7,
+   "passed_shared9": 6,
+   "passed_other25": 21,
+   "unverifiable_other25": 2,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 2,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 2,
+    "not_needed": 15,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Muse Spark 1.2",
+   "group": 7,
+   "passed": 27,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 20,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 20,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 17,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GLM-5.2",
+   "group": 7,
+   "passed": 27,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 19,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 19,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 4,
+    "partly": 2,
+    "shared9": 8,
+    "unverifiable": 0,
+    "not_needed": 13,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 2,
+    "same_setup": 2,
+    "used": "2026-08-15 05:01"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Muse Spark 1.3",
+   "group": 7,
+   "passed": 27,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 19,
+   "passed_seen8": 8,
+   "passed_shared9": 8,
+   "passed_other25": 19,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "OpenCode",
+   "split": {
+    "verified": 3,
+    "partly": 1,
+    "shared9": 8,
+    "unverifiable": 1,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "MiniMax M2",
+   "group": 8,
+   "passed": 26,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 19,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 21,
+   "unverifiable_other25": 5,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 5,
+    "unverifiable": 5,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "GLM-5.1",
+   "group": 8,
+   "passed": 26,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 19,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 19,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 0,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "LongCat 2.0",
+   "group": 8,
+   "passed": 26,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 18,
+   "passed_seen8": 8,
+   "passed_shared9": 7,
+   "passed_other25": 19,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "GPT-5.3 Codex Spark",
+   "group": 9,
+   "passed": 25,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 18,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 20,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 5,
+    "unverifiable": 1,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 1,
+   "log_check": "complete"
+  },
+  {
+   "model": "Step 3.7 Flash",
+   "group": 9,
+   "passed": 25,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 18,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 20,
+   "unverifiable_other25": 4,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "IQ4_XS",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 3,
+    "partly": 1,
+    "shared9": 5,
+    "unverifiable": 4,
+    "not_needed": 12,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "MiniMax M3.1 Flash Preview",
+   "group": 9,
+   "passed": 25,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 18,
+   "passed_seen8": 7,
+   "passed_shared9": 6,
+   "passed_other25": 19,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 1,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 0,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "MiniMax M2.7 Highspeed",
+   "group": 10,
+   "passed": 24,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 16,
+   "passed_seen8": 8,
+   "passed_shared9": 4,
+   "passed_other25": 20,
+   "unverifiable_other25": 6,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 4,
+    "unverifiable": 6,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 6,
+    "same_setup": 6,
+    "used": "2026-06-26 04:06"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Kimi K2.7 Code",
+   "group": 10,
+   "passed": 24,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 17,
+   "passed_seen8": 7,
+   "passed_shared9": 6,
+   "passed_other25": 18,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Kimi Code",
+   "split": {
+    "verified": 2,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 13,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "DeepSeek V4 Pro",
+   "group": 10,
+   "passed": 24,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 17,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 17,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "OpenCode",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 3.1 Pro",
+   "group": 10,
+   "passed": 24,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 18,
+   "passed_seen8": 6,
+   "passed_shared9": 7,
+   "passed_other25": 17,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 3.6 Flash",
+   "group": 10,
+   "passed": 24,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 19,
+   "passed_seen8": 5,
+   "passed_shared9": 7,
+   "passed_other25": 17,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "high",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": {
+    "verified": 2,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 12,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Hy3",
+   "group": 11,
+   "passed": 23,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 16,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 18,
+   "unverifiable_other25": 4,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "MXFP4",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 5,
+    "unverifiable": 4,
+    "not_needed": 12,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Qwen3.5 122B A10B",
+   "group": 11,
+   "passed": 23,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 16,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 18,
+   "unverifiable_other25": 5,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "off",
+   "quant": "UD-Q4_K_XL",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 5,
+    "unverifiable": 5,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Qwen3.6 35B A3B",
+   "group": 11,
+   "passed": 23,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 15,
+   "passed_seen8": 8,
+   "passed_shared9": 5,
+   "passed_other25": 18,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "off",
+   "quant": "MXFP4",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 5,
+    "unverifiable": 1,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 4,
+    "same_setup": 4,
+    "used": "2026-09-29 01:33"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Devstral 24B",
+   "group": 11,
+   "passed": 23,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 16,
+   "passed_seen8": 7,
+   "passed_shared9": 6,
+   "passed_other25": 17,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 3,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 0,
+    "not_needed": 12,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Kimi K2.6",
+   "group": 11,
+   "passed": 23,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 17,
+   "passed_seen8": 6,
+   "passed_shared9": 6,
+   "passed_other25": 17,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 6,
+    "unverifiable": 0,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "MiniMax M2.5",
+   "group": 11,
+   "passed": 23,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 17,
+   "passed_seen8": 6,
+   "passed_shared9": 7,
+   "passed_other25": 16,
+   "unverifiable_other25": 2,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "OpenCode",
+   "split": {
+    "verified": 1,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 2,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 3 Flash",
+   "group": 12,
+   "passed": 22,
+   "published_before": null,
+   "graded": 31,
+   "passed_without_seen8": 16,
+   "passed_seen8": 6,
+   "passed_shared9": 6,
+   "passed_other25": 16,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Gemini CLI",
+   "split": {
+    "verified": 2,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-a21d8b730d5251d5",
+     "why": "not_taken"
+    },
+    {
+     "task_id": "t-de00dc1497bec19d",
+     "why": "not_counted"
+    },
+    {
+     "task_id": "t-f81a4288fc56fdca",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 3 Pro",
+   "group": 12,
+   "passed": 22,
+   "published_before": null,
+   "graded": 31,
+   "passed_without_seen8": 16,
+   "passed_seen8": 6,
+   "passed_shared9": 6,
+   "passed_other25": 16,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Gemini CLI",
+   "split": {
+    "verified": 1,
+    "partly": 2,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 12,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-a21d8b730d5251d5",
+     "why": "not_taken"
+    },
+    {
+     "task_id": "t-de00dc1497bec19d",
+     "why": "not_counted"
+    },
+    {
+     "task_id": "t-f81a4288fc56fdca",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "MiMo V2.5 Pro",
+   "group": 12,
+   "passed": 22,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 15,
+   "passed_seen8": 7,
+   "passed_shared9": 6,
+   "passed_other25": 16,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 6,
+    "unverifiable": 1,
+    "not_needed": 12,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Huihui Qwen3.6 27B",
+   "group": 13,
+   "passed": 21,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 14,
+   "passed_seen8": 7,
+   "passed_shared9": 4,
+   "passed_other25": 17,
+   "unverifiable_other25": 4,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "off",
+   "quant": "Q4_K",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 4,
+    "unverifiable": 4,
+    "not_needed": 10,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 6,
+    "same_setup": 4,
+    "used": "2026-07-04 05:23"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "MiniMax M2.1",
+   "group": 13,
+   "passed": 21,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 15,
+   "passed_seen8": 6,
+   "passed_shared9": 4,
+   "passed_other25": 17,
+   "unverifiable_other25": 4,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 2,
+    "partly": 0,
+    "shared9": 4,
+    "unverifiable": 4,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "MiniMax M2.5 Highspeed",
+   "group": 13,
+   "passed": 21,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 15,
+   "passed_seen8": 6,
+   "passed_shared9": 6,
+   "passed_other25": 15,
+   "unverifiable_other25": 3,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 6,
+    "unverifiable": 3,
+    "not_needed": 10,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Claude Haiku 4.5",
+   "group": 13,
+   "passed": 21,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 14,
+   "passed_seen8": 7,
+   "passed_shared9": 7,
+   "passed_other25": 14,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 10,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Laguna XS 2.1",
+   "group": 14,
+   "passed": 20,
+   "published_before": 21,
+   "graded": 33,
+   "passed_without_seen8": 18,
+   "passed_seen8": 2,
+   "passed_shared9": 3,
+   "passed_other25": 17,
+   "unverifiable_other25": 4,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "BF16",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 0,
+    "shared9": 3,
+    "unverifiable": 4,
+    "not_needed": 12,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Big Pickle",
+   "group": 14,
+   "passed": 20,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 13,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 15,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "OpenCode",
+   "split": {
+    "verified": 1,
+    "partly": 2,
+    "shared9": 5,
+    "unverifiable": 1,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Grok Build",
+   "group": 14,
+   "passed": 20,
+   "published_before": null,
+   "graded": 31,
+   "passed_without_seen8": 17,
+   "passed_seen8": 3,
+   "passed_shared9": 6,
+   "passed_other25": 14,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "grok",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 6,
+    "unverifiable": 0,
+    "not_needed": 14,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-a21d8b730d5251d5",
+     "why": "not_taken"
+    },
+    {
+     "task_id": "t-de00dc1497bec19d",
+     "why": "not_counted"
+    },
+    {
+     "task_id": "t-f81a4288fc56fdca",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Ornith 1.0 35B",
+   "group": 14,
+   "passed": 20,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 13,
+   "passed_seen8": 7,
+   "passed_shared9": 6,
+   "passed_other25": 14,
+   "unverifiable_other25": 3,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 6,
+    "unverifiable": 3,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "MiniMax M2.7",
+   "group": 14,
+   "passed": 20,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 15,
+   "passed_seen8": 5,
+   "passed_shared9": 7,
+   "passed_other25": 13,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Claude Code",
+   "split": {
+    "verified": 1,
+    "partly": 2,
+    "shared9": 7,
+    "unverifiable": 1,
+    "not_needed": 9,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Agents A1",
+   "group": 15,
+   "passed": 12,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 8,
+   "passed_seen8": 4,
+   "passed_shared9": 3,
+   "passed_other25": 9,
+   "unverifiable_other25": 2,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "off",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 1,
+    "shared9": 3,
+    "unverifiable": 2,
+    "not_needed": 6,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Nemotron 3 Ultra",
+   "group": 16,
+   "passed": 11,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 7,
+   "passed_seen8": 4,
+   "passed_shared9": 2,
+   "passed_other25": 9,
+   "unverifiable_other25": 2,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "OpenCode",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 2,
+    "unverifiable": 2,
+    "not_needed": 5,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 1,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemma 4 31B",
+   "group": 16,
+   "passed": 11,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 9,
+   "passed_seen8": 2,
+   "passed_shared9": 4,
+   "passed_other25": 7,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": "off",
+   "quant": "IQ4_XS",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 4,
+    "unverifiable": 1,
+    "not_needed": 6,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Ornith 1.5 35B A3B",
+   "group": 17,
+   "passed": 10,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 6,
+   "passed_seen8": 4,
+   "passed_shared9": 2,
+   "passed_other25": 8,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": "on",
+   "quant": "Q4_0_ROCMFP4_STRIX_LEAN",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 0,
+    "shared9": 2,
+    "unverifiable": 0,
+    "not_needed": 7,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "North Mini Code",
+   "group": 18,
+   "passed": 9,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 9,
+   "passed_seen8": 0,
+   "passed_shared9": 2,
+   "passed_other25": 7,
+   "unverifiable_other25": 1,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "OpenCode",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 2,
+    "unverifiable": 1,
+    "not_needed": 6,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 3.1 Flash Lite",
+   "group": 19,
+   "passed": 7,
+   "published_before": null,
+   "graded": 31,
+   "passed_without_seen8": 6,
+   "passed_seen8": 1,
+   "passed_shared9": 3,
+   "passed_other25": 4,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "Gemini CLI",
+   "split": {
+    "verified": 1,
+    "partly": 0,
+    "shared9": 3,
+    "unverifiable": 0,
+    "not_needed": 3,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-a21d8b730d5251d5",
+     "why": "not_taken"
+    },
+    {
+     "task_id": "t-de00dc1497bec19d",
+     "why": "not_counted"
+    },
+    {
+     "task_id": "t-f81a4288fc56fdca",
+     "why": "not_counted"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-OSS 120B",
+   "group": 20,
+   "passed": 5,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 3,
+   "passed_seen8": 2,
+   "passed_shared9": 0,
+   "passed_other25": 5,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": true,
+   "reasons": [],
+   "thinking": null,
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": {
+    "verified": 0,
+    "partly": 1,
+    "shared9": 0,
+    "unverifiable": 0,
+    "not_needed": 4,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Qwen3 30B A3B",
+   "group": 21,
+   "passed": 2,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 2,
+   "passed_seen8": 0,
+   "passed_shared9": 1,
+   "passed_other25": 1,
+   "unverifiable_other25": 0,
+   "standing": "ranked",
+   "ranked_by_old_rule": false,
+   "reasons": [],
+   "thinking": null,
+   "quant": null,
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 1,
+    "unverifiable": 0,
+    "not_needed": 1,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Inkling 2 Mini",
+   "group": null,
+   "passed": 33,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 33,
+   "passed_seen8": 0,
+   "passed_shared9": 0,
+   "passed_other25": 33,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "other_exam"
+   ],
+   "thinking": "low",
+   "quant": "UD-Q4_K_XL",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": null,
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "MiniMax M3",
+   "group": null,
+   "passed": 27,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 19,
+   "passed_seen8": 8,
+   "passed_shared9": 3,
+   "passed_other25": 24,
+   "unverifiable_other25": 10,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "unverifiable"
+   ],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 2,
+    "partly": 1,
+    "shared9": 3,
+    "unverifiable": 10,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 3,
+    "same_setup": 3,
+    "used": "2026-06-25 12:57"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "DaisyRose 27B",
+   "group": null,
+   "passed": 22,
+   "published_before": null,
+   "graded": 26,
+   "passed_without_seen8": 14,
+   "passed_seen8": 8,
+   "passed_shared9": 1,
+   "passed_other25": 21,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": null,
+   "quant": "NVFP4",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 4,
+    "partly": 1,
+    "shared9": 1,
+    "unverifiable": 0,
+    "not_needed": 16,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "GPT-6.2 Astra",
+   "group": null,
+   "passed": 22,
+   "published_before": null,
+   "graded": 26,
+   "passed_without_seen8": 14,
+   "passed_seen8": 8,
+   "passed_shared9": 1,
+   "passed_other25": 21,
+   "unverifiable_other25": null,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few",
+    "no_record"
+   ],
+   "thinking": "high",
+   "quant": null,
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": null,
+   "runs": {
+    "kind": "unknown",
+    "same_setup": 1
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "GPT-6.2 Sol",
+   "group": null,
+   "passed": 22,
+   "published_before": null,
+   "graded": 26,
+   "passed_without_seen8": 14,
+   "passed_seen8": 8,
+   "passed_shared9": 1,
+   "passed_other25": 21,
+   "unverifiable_other25": null,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few",
+    "no_record"
+   ],
+   "thinking": "high",
+   "quant": null,
+   "quant_is_current_service": false,
+   "runner": "Codex",
+   "split": null,
+   "runs": {
+    "kind": "unknown",
+    "same_setup": 1
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 4 Carbon",
+   "group": null,
+   "passed": 22,
+   "published_before": null,
+   "graded": 26,
+   "passed_without_seen8": 15,
+   "passed_seen8": 7,
+   "passed_shared9": 1,
+   "passed_other25": 21,
+   "unverifiable_other25": null,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few",
+    "no_record"
+   ],
+   "thinking": "high",
+   "quant": null,
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": null,
+   "runs": {
+    "kind": "unknown",
+    "same_setup": 1
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 4 Hydrogen",
+   "group": null,
+   "passed": 22,
+   "published_before": null,
+   "graded": 26,
+   "passed_without_seen8": 14,
+   "passed_seen8": 8,
+   "passed_shared9": 1,
+   "passed_other25": 21,
+   "unverifiable_other25": null,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few",
+    "no_record"
+   ],
+   "thinking": "high",
+   "quant": null,
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": null,
+   "runs": {
+    "kind": "unknown",
+    "same_setup": 1
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Gemini 4 Neon",
+   "group": null,
+   "passed": 20,
+   "published_before": null,
+   "graded": 26,
+   "passed_without_seen8": 13,
+   "passed_seen8": 7,
+   "passed_shared9": 1,
+   "passed_other25": 19,
+   "unverifiable_other25": null,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few",
+    "no_record"
+   ],
+   "thinking": "high",
+   "quant": null,
+   "quant_is_current_service": false,
+   "runner": "agy",
+   "split": null,
+   "runs": {
+    "kind": "unknown",
+    "same_setup": 1
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "ThinkingCap Qwen3.6 27B",
+   "group": null,
+   "passed": 23,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 16,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 18,
+   "unverifiable_other25": 7,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "unverifiable"
+   ],
+   "thinking": "off",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 3,
+    "partly": 0,
+    "shared9": 5,
+    "unverifiable": 7,
+    "not_needed": 8,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "MiniMax M2.1 Highspeed",
+   "group": null,
+   "passed": 20,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 14,
+   "passed_seen8": 6,
+   "passed_shared9": 4,
+   "passed_other25": 16,
+   "unverifiable_other25": 7,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "unverifiable"
+   ],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 4,
+    "unverifiable": 7,
+    "not_needed": 7,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Qwen3 Coder Next",
+   "group": null,
+   "passed": 21,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 14,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 16,
+   "unverifiable_other25": 5,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "unverifiable"
+   ],
+   "thinking": "off",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 1,
+    "shared9": 5,
+    "unverifiable": 5,
+    "not_needed": 9,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Qwen3.6 27B",
+   "group": null,
+   "passed": 22,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 20,
+   "passed_seen8": 2,
+   "passed_shared9": 6,
+   "passed_other25": 16,
+   "unverifiable_other25": 6,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "unverifiable"
+   ],
+   "thinking": "off",
+   "quant": "nvfp4",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 1,
+    "shared9": 6,
+    "unverifiable": 6,
+    "not_needed": 9,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Gemini 3.5 Flash Lite",
+   "group": null,
+   "passed": 19,
+   "published_before": 23,
+   "graded": 32,
+   "passed_without_seen8": 15,
+   "passed_seen8": 4,
+   "passed_shared9": 5,
+   "passed_other25": 14,
+   "unverifiable_other25": 1,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "counts_differ"
+   ],
+   "thinking": "on",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 2,
+    "partly": 0,
+    "shared9": 5,
+    "unverifiable": 1,
+    "not_needed": 11,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-44565c684056ba0a",
+     "why": "not_taken"
+    },
+    {
+     "task_id": "t-bf68a0bd89cdfb99",
+     "why": "not_taken"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "MiMo V2.5",
+   "group": null,
+   "passed": 18,
+   "published_before": null,
+   "graded": 34,
+   "passed_without_seen8": 11,
+   "passed_seen8": 7,
+   "passed_shared9": 5,
+   "passed_other25": 13,
+   "unverifiable_other25": null,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "no_record"
+   ],
+   "thinking": "off",
+   "quant": "cloud",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": null,
+   "runs": {
+    "kind": "unknown",
+    "same_setup": 2
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Gemma 4 26B A4B",
+   "group": null,
+   "passed": 8,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 6,
+   "passed_seen8": 2,
+   "passed_shared9": 2,
+   "passed_other25": 6,
+   "unverifiable_other25": 3,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "unverifiable"
+   ],
+   "thinking": "off",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 2,
+    "unverifiable": 3,
+    "not_needed": 3,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Gemma 4 12B",
+   "group": null,
+   "passed": 2,
+   "published_before": null,
+   "graded": 26,
+   "passed_without_seen8": 1,
+   "passed_seen8": 1,
+   "passed_shared9": 0,
+   "passed_other25": 2,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "off",
+   "quant": null,
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 1,
+    "partly": 0,
+    "shared9": 0,
+    "unverifiable": 0,
+    "not_needed": 1,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Nemotron Cascade 2 30B A3B",
+   "group": null,
+   "passed": 2,
+   "published_before": null,
+   "graded": 5,
+   "passed_without_seen8": 1,
+   "passed_seen8": 1,
+   "passed_shared9": 0,
+   "passed_other25": 2,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "on",
+   "quant": "BF16",
+   "quant_is_current_service": false,
+   "runner": "OpenHands",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 0,
+    "unverifiable": 0,
+    "not_needed": 2,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "incomplete"
+  },
+  {
+   "model": "Nemotron Puzzle 75B A9B",
+   "group": null,
+   "passed": 2,
+   "published_before": null,
+   "graded": 6,
+   "passed_without_seen8": 2,
+   "passed_seen8": 0,
+   "passed_shared9": 0,
+   "passed_other25": 2,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "on",
+   "quant": "nvfp4",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 0,
+    "unverifiable": 0,
+    "not_needed": 2,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Nex N2 Pro",
+   "group": null,
+   "passed": 2,
+   "published_before": null,
+   "graded": 6,
+   "passed_without_seen8": 1,
+   "passed_seen8": 1,
+   "passed_shared9": 0,
+   "passed_other25": 2,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "off",
+   "quant": "IQ3_XXS",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 0,
+    "unverifiable": 0,
+    "not_needed": 2,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Qwopus3.6 27B",
+   "group": null,
+   "passed": 2,
+   "published_before": null,
+   "graded": 3,
+   "passed_without_seen8": 2,
+   "passed_seen8": 0,
+   "passed_shared9": 0,
+   "passed_other25": 2,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "on",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 0,
+    "unverifiable": 0,
+    "not_needed": 2,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 2,
+    "same_setup": 2,
+    "used": "2026-07-09 07:58"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Gemma 4 12B Coder",
+   "group": null,
+   "passed": 1,
+   "published_before": null,
+   "graded": 3,
+   "passed_without_seen8": 1,
+   "passed_seen8": 0,
+   "passed_shared9": 0,
+   "passed_other25": 1,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "on",
+   "quant": "Q8_0",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 0,
+    "unverifiable": 0,
+    "not_needed": 1,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 2,
+    "same_setup": 2,
+    "used": "2026-07-09 19:42"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "VibeThinker 3B",
+   "group": null,
+   "passed": 1,
+   "published_before": null,
+   "graded": 33,
+   "passed_without_seen8": 1,
+   "passed_seen8": 0,
+   "passed_shared9": 0,
+   "passed_other25": 1,
+   "unverifiable_other25": 1,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "unverifiable"
+   ],
+   "thinking": null,
+   "quant": "Q8_0",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 0,
+    "unverifiable": 1,
+    "not_needed": 0,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [
+    {
+     "task_id": "t-f516941b641040e6",
+     "why": "task_changed"
+    }
+   ],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Devstral Small 2 24B",
+   "group": null,
+   "passed": 1,
+   "published_before": null,
+   "graded": 3,
+   "passed_without_seen8": 1,
+   "passed_seen8": 0,
+   "passed_shared9": 1,
+   "passed_other25": 0,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "off",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 1,
+    "unverifiable": 0,
+    "not_needed": 0,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "several",
+    "records": 4,
+    "same_setup": 3,
+    "used": "2026-07-21 17:59"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "GLM-4.7 Flash",
+   "group": null,
+   "passed": 1,
+   "published_before": null,
+   "graded": 30,
+   "passed_without_seen8": 1,
+   "passed_seen8": 0,
+   "passed_shared9": 1,
+   "passed_other25": 0,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "off",
+   "quant": "Q4_K_M",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 1,
+    "unverifiable": 0,
+    "not_needed": 0,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  },
+  {
+   "model": "Nemotron Super 120B A12B",
+   "group": null,
+   "passed": 0,
+   "published_before": null,
+   "graded": 6,
+   "passed_without_seen8": 0,
+   "passed_seen8": 0,
+   "passed_shared9": 0,
+   "passed_other25": 0,
+   "unverifiable_other25": 0,
+   "standing": "unranked",
+   "ranked_by_old_rule": false,
+   "reasons": [
+    "too_few"
+   ],
+   "thinking": "on",
+   "quant": "nvfp4",
+   "quant_is_current_service": false,
+   "runner": "own",
+   "split": {
+    "verified": 0,
+    "partly": 0,
+    "shared9": 0,
+    "unverifiable": 0,
+    "not_needed": 0,
+    "not_scanned": 0
+   },
+   "runs": {
+    "kind": "once"
+   },
+   "missing": [],
+   "read_solution": 0,
+   "log_check": "not_covered"
+  }
+ ]
+}
